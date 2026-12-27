@@ -1,0 +1,345 @@
+{
+  "id": "d-agent-topo-005a",
+  "title": "Agent 部署拓扑架构",
+  "source_intent_ids": [
+    "i-agent-001"
+  ],
+  "elements": [
+    {
+      "id": "n-platform",
+      "type": "node",
+      "label": "EasyOps 平台",
+      "layout": {
+        "x": 420,
+        "y": 36,
+        "width": 320,
+        "height": 84
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "控制中心",
+        "font_size": 18
+      }
+    },
+    {
+      "id": "n-proxy",
+      "type": "node",
+      "label": "Proxy 代理节点",
+      "layout": {
+        "x": 184,
+        "y": 212,
+        "width": 220,
+        "height": 68
+      },
+      "style": {
+        "variant": "teal_header",
+        "font_size": 16
+      }
+    },
+    {
+      "id": "zone-proxy",
+      "type": "container",
+      "label": "代理接入区（隔离网络）",
+      "layout": {
+        "x": 48,
+        "y": 340,
+        "width": 492,
+        "height": 164
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 28,
+        "title_size": 15
+      }
+    },
+    {
+      "id": "h-p1",
+      "type": "node",
+      "label": "目标主机 A\n(Agent)",
+      "layout": {
+        "x": 80,
+        "y": 384,
+        "width": 196,
+        "height": 98
+      },
+      "style": {
+        "variant": "vm_tile",
+        "icon": "server",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "h-p2",
+      "type": "node",
+      "label": "目标主机 B\n(Agent)",
+      "layout": {
+        "x": 312,
+        "y": 384,
+        "width": 196,
+        "height": 98
+      },
+      "style": {
+        "variant": "vm_tile",
+        "icon": "server",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "zone-direct",
+      "type": "container",
+      "label": "直连主机区",
+      "layout": {
+        "x": 620,
+        "y": 340,
+        "width": 492,
+        "height": 164
+      },
+      "style": {
+        "variant": "band_slate",
+        "title_align": "center",
+        "title_offset_y": 28,
+        "title_size": 15
+      }
+    },
+    {
+      "id": "h-d1",
+      "type": "node",
+      "label": "目标主机 C\n(Agent)",
+      "layout": {
+        "x": 652,
+        "y": 384,
+        "width": 196,
+        "height": 98
+      },
+      "style": {
+        "variant": "vm_tile",
+        "icon": "server",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "h-d2",
+      "type": "node",
+      "label": "目标主机 D\n(Agent)",
+      "layout": {
+        "x": 884,
+        "y": 384,
+        "width": 196,
+        "height": 98
+      },
+      "style": {
+        "variant": "vm_tile",
+        "icon": "server",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "c-plat-proxy",
+      "type": "connector",
+      "label": "代理转发 / 上报",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "bidirectional": true,
+        "points": [
+          [
+            520,
+            126
+          ],
+          [
+            520,
+            166
+          ],
+          [
+            294,
+            166
+          ],
+          [
+            294,
+            206
+          ]
+        ],
+        "label_pos": [
+          380,
+          166
+        ],
+        "label_width": 138,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-proxy-h1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "bidirectional": true,
+        "points": [
+          [
+            294,
+            286
+          ],
+          [
+            294,
+            312
+          ],
+          [
+            178,
+            312
+          ],
+          [
+            178,
+            378
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-proxy-h2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "bidirectional": true,
+        "points": [
+          [
+            294,
+            286
+          ],
+          [
+            294,
+            312
+          ],
+          [
+            410,
+            312
+          ],
+          [
+            410,
+            378
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-plat-d1",
+      "type": "connector",
+      "label": "直连下发 / 上报",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "bidirectional": true,
+        "points": [
+          [
+            640,
+            126
+          ],
+          [
+            640,
+            240
+          ],
+          [
+            750,
+            240
+          ],
+          [
+            750,
+            378
+          ]
+        ],
+        "label_pos": [
+          640,
+          178
+        ],
+        "label_width": 138,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-plat-d2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "bidirectional": false,
+        "points": [
+          [
+            640,
+            240
+          ],
+          [
+            982,
+            240
+          ],
+          [
+            982,
+            378
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bar-os",
+      "type": "container",
+      "label": "跨平台兼容",
+      "layout": {
+        "x": 48,
+        "y": 532,
+        "width": 1064,
+        "height": 84
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#2563EB",
+        "title_offset_y": 47
+      }
+    },
+    {
+      "id": "os-1",
+      "type": "node",
+      "label": "Windows 服务器",
+      "layout": {
+        "x": 220,
+        "y": 550,
+        "width": 256,
+        "height": 48
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "os-2",
+      "type": "node",
+      "label": "Linux 服务器",
+      "layout": {
+        "x": 512,
+        "y": 550,
+        "width": 256,
+        "height": 48
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "os-3",
+      "type": "node",
+      "label": "国产 ARM 服务器",
+      "layout": {
+        "x": 804,
+        "y": 550,
+        "width": 256,
+        "height": 48
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15
+      }
+    }
+  ]
+}

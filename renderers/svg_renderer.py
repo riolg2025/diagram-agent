@@ -125,6 +125,29 @@ def render_icon(icon_name: str, cx: float, cy: float, color: str = "#2563EB") ->
             '<line x1="13" y1="17" x2="24" y2="17"/>'
             '</g>'
         )
+    if icon_name == "user_check":
+        return (
+            f'<g transform="translate({cx - 13:.1f},{cy - 13:.1f})" fill="none" stroke="{color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+            '<circle cx="11" cy="8" r="4"/>'
+            '<path d="M3.5,21 C3.5,16.8 6.8,14.5 11,14.5 C15.2,14.5 18.5,16.8 18.5,21"/>'
+            '<polyline points="17.5,12 19.8,14.2 24,9.8"/>'
+            '</g>'
+        )
+    if icon_name == "wrench":
+        return (
+            f'<g transform="translate({cx - 13:.1f},{cy - 13:.1f})" fill="none" stroke="{color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M18.5,4.5 C16.2,4.5 14.3,6.4 14.3,8.7 C14.3,9.3 14.4,9.8 14.6,10.3 L5.2,19.7 C4.4,20.5 4.4,21.8 5.2,22.6 C6,23.4 7.3,23.4 8.1,22.6 L17.5,13.2 C18,13.4 18.5,13.5 19.1,13.5 C21.4,13.5 23.3,11.6 23.3,9.3 C23.3,8.5 23.1,7.8 22.7,7.2 L20.1,9.8 L17.9,7.6 L20.5,5 C19.9,4.7 19.2,4.5 18.5,4.5 Z"/>'
+            '</g>'
+        )
+    if icon_name == "subflow":
+        return (
+            f'<g transform="translate({cx - 14:.1f},{cy - 13:.1f})" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="2" y="9" width="7" height="6" rx="1.5" fill="#EFF6FF"/>'
+            '<rect x="17" y="3" width="8" height="6" rx="1.5" fill="#EFF6FF"/>'
+            '<rect x="17" y="15" width="8" height="6" rx="1.5" fill="#EFF6FF"/>'
+            '<path d="M9,12 H13 V6 H17 M13,12 V18 H17"/>'
+            '</g>'
+        )
     return ""
 
 
@@ -203,10 +226,24 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
             f'fill="none" stroke="{cfg["ring"]}" stroke-width="2.5" opacity="0.9"/>'
         )
 
-    parts.append(
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
-        f'stroke="{stroke}" stroke-width="1.2"{shadow_attr}/>'
-    )
+    shape_kind = style.get("shape", "rect")
+    if shape_kind == "diamond":
+        mx, my = x + w / 2, y + h / 2
+        pts = f"{mx:.1f},{y:.1f} {x + w:.1f},{my:.1f} {mx:.1f},{y + h:.1f} {x:.1f},{my:.1f}"
+        parts.append(
+            f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="1.4"{shadow_attr}/>'
+        )
+    elif shape_kind == "circle":
+        mx, my = x + w / 2, y + h / 2
+        r = min(w, h) / 2
+        parts.append(
+            f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="{r:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.4"{shadow_attr}/>'
+        )
+    else:
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="1.2"{shadow_attr}/>'
+        )
 
     icon = style.get("icon")
     label = el.get("label", "")
@@ -353,9 +390,11 @@ def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
         if len(pts) >= 2:
             d = f"M {pts[0][0]} {pts[0][1]} " + " ".join(f"L {p[0]} {p[1]}" for p in pts[1:])
             m_start = ' marker-start="url(#arrowHead)"' if style.get("bidirectional") else ""
-            m_end = ' marker-end="url(#arrowHead)"'
+            m_end = "" if style.get("no_arrow") else ' marker-end="url(#arrowHead)"'
+            dash_attr = ' stroke-dasharray="6 4"' if style.get("dashed") else ""
+            sw = style.get("stroke_width", 2.2)
             parts.append(
-                f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"{m_start}{m_end}/>'
+                f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"{dash_attr}{m_start}{m_end}/>'
             )
             if label:
                 lp = style.get("label_pos")

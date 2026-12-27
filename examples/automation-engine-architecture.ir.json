@@ -1,0 +1,941 @@
+{
+  "id": "d-auto-engine-005b",
+  "title": "自动化平台四层引擎架构",
+  "source_intent_ids": [
+    "i-auto-engine-001"
+  ],
+  "elements": [
+    {
+      "id": "l-gui",
+      "type": "container",
+      "label": "流程 GUI 编排层（面向用户）",
+      "layout": {
+        "x": 44,
+        "y": 32,
+        "width": 1332,
+        "height": 116
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#1E3A8A",
+        "title_offset_y": 64
+      }
+    },
+    {
+      "id": "gui-1",
+      "type": "node",
+      "label": "流程 1",
+      "layout": {
+        "x": 380,
+        "y": 52,
+        "width": 280,
+        "height": 76
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "subflow",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "gui-2",
+      "type": "node",
+      "label": "流程 2",
+      "layout": {
+        "x": 700,
+        "y": 52,
+        "width": 280,
+        "height": 76
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "subflow",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "gui-3",
+      "type": "node",
+      "label": "流程 3",
+      "layout": {
+        "x": 1020,
+        "y": 52,
+        "width": 280,
+        "height": 76
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "subflow",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "l-eng",
+      "type": "container",
+      "label": "流程引擎层（Process Engine）",
+      "layout": {
+        "x": 44,
+        "y": 172,
+        "width": 1332,
+        "height": 292
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_offset_y": 30,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "pe-start",
+      "type": "node",
+      "label": "开始",
+      "layout": {
+        "x": 104,
+        "y": 254,
+        "width": 56,
+        "height": 56
+      },
+      "style": {
+        "variant": "portal",
+        "shape": "circle",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "pe-n1",
+      "type": "node",
+      "label": "触发 / 编排",
+      "layout": {
+        "x": 220,
+        "y": 258,
+        "width": 136,
+        "height": 48
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "pe-p1",
+      "type": "node",
+      "label": "并行任务 A",
+      "layout": {
+        "x": 424,
+        "y": 220,
+        "width": 132,
+        "height": 44
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "pe-p2",
+      "type": "node",
+      "label": "并行任务 B",
+      "layout": {
+        "x": 424,
+        "y": 298,
+        "width": 132,
+        "height": 44
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "pe-d1",
+      "type": "node",
+      "label": "判断",
+      "layout": {
+        "x": 620,
+        "y": 250,
+        "width": 64,
+        "height": 64
+      },
+      "style": {
+        "variant": "standard",
+        "shape": "diamond",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "pe-n2",
+      "type": "node",
+      "label": "审批 / 校验",
+      "layout": {
+        "x": 744,
+        "y": 258,
+        "width": 136,
+        "height": 48
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "pe-d2",
+      "type": "node",
+      "label": "判断",
+      "layout": {
+        "x": 940,
+        "y": 250,
+        "width": 64,
+        "height": 64
+      },
+      "style": {
+        "variant": "standard",
+        "shape": "diamond",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "pe-p3",
+      "type": "node",
+      "label": "执行分支 C",
+      "layout": {
+        "x": 1068,
+        "y": 220,
+        "width": 132,
+        "height": 44
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "pe-p4",
+      "type": "node",
+      "label": "执行分支 D",
+      "layout": {
+        "x": 1068,
+        "y": 298,
+        "width": 132,
+        "height": 44
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "pe-end",
+      "type": "node",
+      "label": "结束",
+      "layout": {
+        "x": 1264,
+        "y": 254,
+        "width": 56,
+        "height": 56
+      },
+      "style": {
+        "variant": "portal",
+        "shape": "circle",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "cf-1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            160,
+            282
+          ],
+          [
+            214,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-2a",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            356,
+            282
+          ],
+          [
+            390,
+            282
+          ],
+          [
+            390,
+            242
+          ],
+          [
+            418,
+            242
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-2b",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            356,
+            282
+          ],
+          [
+            390,
+            282
+          ],
+          [
+            390,
+            320
+          ],
+          [
+            418,
+            320
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-3a",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            556,
+            242
+          ],
+          [
+            588,
+            242
+          ],
+          [
+            588,
+            282
+          ],
+          [
+            614,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-3b",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            556,
+            320
+          ],
+          [
+            588,
+            320
+          ],
+          [
+            588,
+            282
+          ],
+          [
+            614,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-4",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            684,
+            282
+          ],
+          [
+            738,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-5",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            880,
+            282
+          ],
+          [
+            934,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-6a",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            1004,
+            282
+          ],
+          [
+            1036,
+            282
+          ],
+          [
+            1036,
+            242
+          ],
+          [
+            1062,
+            242
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-6b",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            1004,
+            282
+          ],
+          [
+            1036,
+            282
+          ],
+          [
+            1036,
+            320
+          ],
+          [
+            1062,
+            320
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-7a",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            1200,
+            242
+          ],
+          [
+            1232,
+            242
+          ],
+          [
+            1232,
+            282
+          ],
+          [
+            1258,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-7b",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            1200,
+            320
+          ],
+          [
+            1232,
+            320
+          ],
+          [
+            1232,
+            282
+          ],
+          [
+            1258,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cap-sub",
+      "type": "node",
+      "label": "子流程",
+      "layout": {
+        "x": 204,
+        "y": 366,
+        "width": 168,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "subflow",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "cap-human",
+      "type": "node",
+      "label": "人工审核",
+      "layout": {
+        "x": 728,
+        "y": 366,
+        "width": 168,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "user_check",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "cap-tool",
+      "type": "node",
+      "label": "自动化工具",
+      "layout": {
+        "x": 1050,
+        "y": 366,
+        "width": 168,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "wrench",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "cf-cap1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "dashed": true,
+        "points": [
+          [
+            288,
+            366
+          ],
+          [
+            288,
+            312
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-cap2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "dashed": true,
+        "points": [
+          [
+            812,
+            366
+          ],
+          [
+            812,
+            312
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-cap3",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "dashed": true,
+        "points": [
+          [
+            1134,
+            366
+          ],
+          [
+            1134,
+            348
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cf-eng-svc",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E3A8A",
+        "stroke_width": 3,
+        "points": [
+          [
+            710,
+            464
+          ],
+          [
+            710,
+            500
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l-svc",
+      "type": "container",
+      "label": "工具服务层（Command Service）",
+      "layout": {
+        "x": 44,
+        "y": 506,
+        "width": 1332,
+        "height": 116
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#0F766E",
+        "title_offset_y": 28
+      }
+    },
+    {
+      "id": "cs-1",
+      "type": "node",
+      "label": "Python 工具服务",
+      "layout": {
+        "x": 76,
+        "y": 552,
+        "width": 236,
+        "height": 48
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "cs-2",
+      "type": "node",
+      "label": "Shell 工具服务",
+      "layout": {
+        "x": 334,
+        "y": 552,
+        "width": 236,
+        "height": 48
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "cs-3",
+      "type": "node",
+      "label": "PowerShell 服务",
+      "layout": {
+        "x": 592,
+        "y": 552,
+        "width": 236,
+        "height": 48
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "cs-4",
+      "type": "node",
+      "label": "dbscript",
+      "layout": {
+        "x": 850,
+        "y": 552,
+        "width": 236,
+        "height": 48
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "cs-5",
+      "type": "node",
+      "label": "其他工具",
+      "layout": {
+        "x": 1108,
+        "y": 552,
+        "width": 236,
+        "height": 48
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "c-bus-top",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "no_arrow": true,
+        "points": [
+          [
+            194,
+            600
+          ],
+          [
+            194,
+            634
+          ],
+          [
+            710,
+            634
+          ],
+          [
+            710,
+            600
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-bus-mid",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "bidirectional": true,
+        "stroke_width": 2.8,
+        "points": [
+          [
+            452,
+            638
+          ],
+          [
+            452,
+            678
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-bus-bot",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#334155",
+        "no_arrow": true,
+        "points": [
+          [
+            162,
+            706
+          ],
+          [
+            162,
+            682
+          ],
+          [
+            736,
+            682
+          ],
+          [
+            736,
+            706
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-db-sql",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "bidirectional": true,
+        "points": [
+          [
+            968,
+            606
+          ],
+          [
+            968,
+            754
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-oth-api",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "bidirectional": true,
+        "points": [
+          [
+            1226,
+            606
+          ],
+          [
+            1226,
+            754
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l-exec",
+      "type": "container",
+      "label": "工具执行层（Command Executor）",
+      "layout": {
+        "x": 44,
+        "y": 708,
+        "width": 1332,
+        "height": 124
+      },
+      "style": {
+        "variant": "tech_layer",
+        "accent_bar": true,
+        "accent_color": "#334155",
+        "title_offset_y": 28
+      }
+    },
+    {
+      "id": "ce-1",
+      "type": "node",
+      "label": "SSH",
+      "layout": {
+        "x": 76,
+        "y": 760,
+        "width": 172,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "ce-2",
+      "type": "node",
+      "label": "优维 Agent",
+      "layout": {
+        "x": 268,
+        "y": 760,
+        "width": 172,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "ce-3",
+      "type": "node",
+      "label": "Ansible",
+      "layout": {
+        "x": 460,
+        "y": 760,
+        "width": 172,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "ce-4",
+      "type": "node",
+      "label": "SaltStack",
+      "layout": {
+        "x": 652,
+        "y": 760,
+        "width": 172,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "ce-5",
+      "type": "node",
+      "label": "SQL Client",
+      "layout": {
+        "x": 850,
+        "y": 760,
+        "width": 236,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "ce-6",
+      "type": "node",
+      "label": "对应接口",
+      "layout": {
+        "x": 1108,
+        "y": 760,
+        "width": 236,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    }
+  ]
+}

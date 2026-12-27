@@ -1,0 +1,2092 @@
+{
+  "id": "d-cmdb-model-003",
+  "title": "CMDB 模型设计",
+  "source_intent_ids": [
+    "i-cmdb-model-001"
+  ],
+  "elements": [
+    {
+      "id": "band-app",
+      "type": "container",
+      "label": "",
+      "layout": {
+        "x": 32,
+        "y": 28,
+        "width": 1446,
+        "height": 116
+      },
+      "style": {
+        "variant": "band_blue"
+      }
+    },
+    {
+      "id": "lbl-app",
+      "type": "node",
+      "label": "应\n用\n资\n源",
+      "layout": {
+        "x": 44,
+        "y": 40,
+        "width": 46,
+        "height": 92
+      },
+      "style": {
+        "variant": "side_label",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "band-plat",
+      "type": "container",
+      "label": "",
+      "layout": {
+        "x": 32,
+        "y": 164,
+        "width": 1446,
+        "height": 372
+      },
+      "style": {
+        "variant": "band_slate"
+      }
+    },
+    {
+      "id": "lbl-plat",
+      "type": "node",
+      "label": "平\n台\n资\n源",
+      "layout": {
+        "x": 44,
+        "y": 176,
+        "width": 46,
+        "height": 348
+      },
+      "style": {
+        "variant": "side_label",
+        "fill": "#1E40AF",
+        "stroke": "#1E40AF",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "band-infra",
+      "type": "container",
+      "label": "",
+      "layout": {
+        "x": 32,
+        "y": 556,
+        "width": 1446,
+        "height": 392
+      },
+      "style": {
+        "variant": "band_slate"
+      }
+    },
+    {
+      "id": "lbl-infra",
+      "type": "node",
+      "label": "基\n础\n设\n施",
+      "layout": {
+        "x": 44,
+        "y": 568,
+        "width": 46,
+        "height": 368
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "band-dc",
+      "type": "container",
+      "label": "",
+      "layout": {
+        "x": 32,
+        "y": 968,
+        "width": 1446,
+        "height": 140
+      },
+      "style": {
+        "variant": "band_indigo"
+      }
+    },
+    {
+      "id": "lbl-dc",
+      "type": "node",
+      "label": "机\n房\n设\n施",
+      "layout": {
+        "x": 44,
+        "y": 980,
+        "width": 46,
+        "height": 116
+      },
+      "style": {
+        "variant": "side_label",
+        "fill": "#3730A3",
+        "stroke": "#3730A3",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "side-org",
+      "type": "container",
+      "label": "组织管理",
+      "layout": {
+        "x": 1496,
+        "y": 28,
+        "width": 152,
+        "height": 636
+      },
+      "style": {
+        "variant": "sidebar",
+        "title_align": "center",
+        "title_offset_y": 32,
+        "title_size": 15
+      }
+    },
+    {
+      "id": "side-asset",
+      "type": "container",
+      "label": "资产管理",
+      "layout": {
+        "x": 1496,
+        "y": 684,
+        "width": 152,
+        "height": 424
+      },
+      "style": {
+        "variant": "sidebar",
+        "title_align": "center",
+        "title_offset_y": 32,
+        "title_size": 15
+      }
+    },
+    {
+      "id": "n-biz",
+      "type": "node",
+      "label": "业务系统",
+      "layout": {
+        "x": 134,
+        "y": 58,
+        "width": 176,
+        "height": 56
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心",
+        "font_size": 16
+      }
+    },
+    {
+      "id": "n-subsys",
+      "type": "node",
+      "label": "子系统",
+      "layout": {
+        "x": 414,
+        "y": 60,
+        "width": 156,
+        "height": 52
+      },
+      "style": {
+        "variant": "portal",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "n-app",
+      "type": "node",
+      "label": "应用",
+      "layout": {
+        "x": 674,
+        "y": 58,
+        "width": 176,
+        "height": 56
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心",
+        "font_size": 16
+      }
+    },
+    {
+      "id": "n-cluster",
+      "type": "node",
+      "label": "集群",
+      "layout": {
+        "x": 964,
+        "y": 58,
+        "width": 176,
+        "height": 56
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心",
+        "font_size": 16
+      }
+    },
+    {
+      "id": "c-biz-sub",
+      "type": "connector",
+      "label": "包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            310,
+            86
+          ],
+          [
+            408,
+            86
+          ]
+        ],
+        "label_pos": [
+          362,
+          86
+        ],
+        "label_width": 52,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-sub-app",
+      "type": "connector",
+      "label": "包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            570,
+            86
+          ],
+          [
+            668,
+            86
+          ]
+        ],
+        "label_pos": [
+          622,
+          86
+        ],
+        "label_width": 52,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-app-clu",
+      "type": "connector",
+      "label": "包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            850,
+            86
+          ],
+          [
+            958,
+            86
+          ]
+        ],
+        "label_pos": [
+          907,
+          86
+        ],
+        "label_width": 52,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "grp-mw",
+      "type": "container",
+      "label": "中间件服务",
+      "layout": {
+        "x": 116,
+        "y": 208,
+        "width": 416,
+        "height": 176
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 26,
+        "title_size": 14,
+        "z_index": 2
+      }
+    },
+    {
+      "id": "grp-db",
+      "type": "container",
+      "label": "数据库服务",
+      "layout": {
+        "x": 556,
+        "y": 208,
+        "width": 416,
+        "height": 176
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 26,
+        "title_size": 14,
+        "z_index": 2
+      }
+    },
+    {
+      "id": "grp-paas",
+      "type": "container",
+      "label": "云平台 PaaS 服务",
+      "layout": {
+        "x": 996,
+        "y": 208,
+        "width": 462,
+        "height": 176
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 26,
+        "title_size": 14,
+        "z_index": 2
+      }
+    },
+    {
+      "id": "n-ipseg",
+      "type": "node",
+      "label": "IP 网段",
+      "layout": {
+        "x": 116,
+        "y": 454,
+        "width": 132,
+        "height": 48
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "n-ip",
+      "type": "node",
+      "label": "IP 地址",
+      "layout": {
+        "x": 344,
+        "y": 454,
+        "width": 144,
+        "height": 48
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "n-host",
+      "type": "node",
+      "label": "主机（OS）",
+      "layout": {
+        "x": 626,
+        "y": 448,
+        "width": 276,
+        "height": 58
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心",
+        "font_size": 16
+      }
+    },
+    {
+      "id": "c-app-bus",
+      "type": "connector",
+      "label": "所属 / 包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            762,
+            114
+          ],
+          [
+            762,
+            180
+          ]
+        ],
+        "no_arrow": true,
+        "label_pos": [
+          762,
+          150
+        ],
+        "label_width": 90,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-app-mw",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            762,
+            180
+          ],
+          [
+            324,
+            180
+          ],
+          [
+            324,
+            204
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-app-db",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            762,
+            180
+          ],
+          [
+            762,
+            204
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-app-paas",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            762,
+            180
+          ],
+          [
+            1227,
+            180
+          ],
+          [
+            1227,
+            204
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-mw-host",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            324,
+            384
+          ],
+          [
+            324,
+            414
+          ],
+          [
+            764,
+            414
+          ]
+        ],
+        "no_arrow": true
+      }
+    },
+    {
+      "id": "c-paas-host",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            1227,
+            384
+          ],
+          [
+            1227,
+            414
+          ],
+          [
+            764,
+            414
+          ]
+        ],
+        "no_arrow": true
+      }
+    },
+    {
+      "id": "c-db-host",
+      "type": "connector",
+      "label": "所属",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            764,
+            384
+          ],
+          [
+            764,
+            442
+          ]
+        ],
+        "label_pos": [
+          764,
+          414
+        ],
+        "label_width": 52,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-clu-host",
+      "type": "connector",
+      "label": "包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            1140,
+            86
+          ],
+          [
+            1468,
+            86
+          ],
+          [
+            1468,
+            477
+          ],
+          [
+            908,
+            477
+          ]
+        ],
+        "label_pos": [
+          1260,
+          477
+        ],
+        "label_width": 54,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-ipseg-ip",
+      "type": "connector",
+      "label": "所属/包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            248,
+            478
+          ],
+          [
+            338,
+            478
+          ]
+        ],
+        "label_pos": [
+          296,
+          478
+        ],
+        "label_width": 72,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-host-ip",
+      "type": "connector",
+      "label": "包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            626,
+            478
+          ],
+          [
+            494,
+            478
+          ]
+        ],
+        "label_pos": [
+          560,
+          478
+        ],
+        "label_width": 52,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "n-leased",
+      "type": "node",
+      "label": "专线",
+      "layout": {
+        "x": 116,
+        "y": 584,
+        "width": 124,
+        "height": 46
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "n-switch",
+      "type": "node",
+      "label": "网络交换机",
+      "layout": {
+        "x": 324,
+        "y": 584,
+        "width": 164,
+        "height": 46
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "grp-netsec",
+      "type": "container",
+      "label": "网络与安全设备",
+      "layout": {
+        "x": 116,
+        "y": 656,
+        "width": 372,
+        "height": 268
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 26,
+        "title_size": 14,
+        "z_index": 2
+      }
+    },
+    {
+      "id": "n-phy",
+      "type": "node",
+      "label": "物理服务器",
+      "layout": {
+        "x": 626,
+        "y": 592,
+        "width": 208,
+        "height": 54
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "n-port",
+      "type": "node",
+      "label": "端口映射",
+      "layout": {
+        "x": 626,
+        "y": 748,
+        "width": 208,
+        "height": 54
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "grp-cloud",
+      "type": "container",
+      "label": "云资源池",
+      "layout": {
+        "x": 918,
+        "y": 576,
+        "width": 540,
+        "height": 244
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 26,
+        "title_size": 14,
+        "z_index": 2
+      }
+    },
+    {
+      "id": "grp-storage",
+      "type": "container",
+      "label": "存储管理",
+      "layout": {
+        "x": 918,
+        "y": 838,
+        "width": 540,
+        "height": 90
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 24,
+        "title_size": 14,
+        "z_index": 2
+      }
+    },
+    {
+      "id": "c-leased-sw",
+      "type": "connector",
+      "label": "关联",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            240,
+            607
+          ],
+          [
+            318,
+            607
+          ]
+        ],
+        "label_pos": [
+          281,
+          607
+        ],
+        "label_width": 48,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-ip-sw",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            416,
+            502
+          ],
+          [
+            416,
+            578
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-host-phy",
+      "type": "connector",
+      "label": "所属 / 包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            730,
+            506
+          ],
+          [
+            730,
+            586
+          ]
+        ],
+        "label_pos": [
+          730,
+          546
+        ],
+        "label_width": 86,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-host-cloud",
+      "type": "connector",
+      "label": "属于",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            860,
+            506
+          ],
+          [
+            860,
+            542
+          ],
+          [
+            1080,
+            542
+          ],
+          [
+            1080,
+            572
+          ]
+        ],
+        "label_pos": [
+          975,
+          542
+        ],
+        "label_width": 52,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-cloud-phy",
+      "type": "connector",
+      "label": "部署",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            918,
+            619
+          ],
+          [
+            840,
+            619
+          ]
+        ],
+        "label_pos": [
+          878,
+          619
+        ],
+        "label_width": 48,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-phy-port",
+      "type": "connector",
+      "label": "连接",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            730,
+            646
+          ],
+          [
+            730,
+            742
+          ]
+        ],
+        "label_pos": [
+          730,
+          694
+        ],
+        "label_width": 48,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-sw-port",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            488,
+            607
+          ],
+          [
+            556,
+            607
+          ],
+          [
+            556,
+            764
+          ],
+          [
+            620,
+            764
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c-netsec-port",
+      "type": "connector",
+      "label": "连接",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            488,
+            782
+          ],
+          [
+            620,
+            782
+          ]
+        ],
+        "label_pos": [
+          554,
+          782
+        ],
+        "label_width": 48,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-cloud-port",
+      "type": "connector",
+      "label": "连接",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            918,
+            775
+          ],
+          [
+            840,
+            775
+          ]
+        ],
+        "label_pos": [
+          878,
+          775
+        ],
+        "label_width": 48,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "c-phy-storage",
+      "type": "connector",
+      "label": "所属",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            730,
+            802
+          ],
+          [
+            730,
+            882
+          ],
+          [
+            912,
+            882
+          ]
+        ],
+        "label_pos": [
+          826,
+          882
+        ],
+        "label_width": 48,
+        "font_size": 11
+      }
+    },
+    {
+      "id": "n-rack",
+      "type": "node",
+      "label": "机柜",
+      "layout": {
+        "x": 626,
+        "y": 1012,
+        "width": 176,
+        "height": 54
+      },
+      "style": {
+        "variant": "portal",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "n-room",
+      "type": "node",
+      "label": "机房",
+      "layout": {
+        "x": 886,
+        "y": 1012,
+        "width": 164,
+        "height": 54
+      },
+      "style": {
+        "variant": "portal",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "grp-dcinfra",
+      "type": "container",
+      "label": "机房基础设施",
+      "layout": {
+        "x": 1136,
+        "y": 982,
+        "width": 322,
+        "height": 112
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 24,
+        "title_size": 14,
+        "z_index": 2
+      }
+    },
+    {
+      "id": "c-netsec-rack",
+      "type": "connector",
+      "label": "所属",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            302,
+            924
+          ],
+          [
+            302,
+            1039
+          ],
+          [
+            620,
+            1039
+          ]
+        ],
+        "label_pos": [
+          460,
+          1039
+        ],
+        "label_width": 52,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-phy-rack",
+      "type": "connector",
+      "label": "所属",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [
+            714,
+            802
+          ],
+          [
+            714,
+            1006
+          ]
+        ],
+        "label_pos": [
+          714,
+          948
+        ],
+        "label_width": 52,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-rack-room",
+      "type": "connector",
+      "label": "所属",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            802,
+            1039
+          ],
+          [
+            880,
+            1039
+          ]
+        ],
+        "label_pos": [
+          843,
+          1039
+        ],
+        "label_width": 48,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "c-room-dcinfra",
+      "type": "connector",
+      "label": "包含",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [
+            1050,
+            1039
+          ],
+          [
+            1130,
+            1039
+          ]
+        ],
+        "label_pos": [
+          1092,
+          1039
+        ],
+        "label_width": 48,
+        "font_size": 12
+      }
+    },
+    {
+      "id": "mw-1",
+      "type": "node",
+      "label": "Kafka",
+      "layout": {
+        "x": 132,
+        "y": 246,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "mw-2",
+      "type": "node",
+      "label": "ZooKeeper",
+      "layout": {
+        "x": 264,
+        "y": 246,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "mw-3",
+      "type": "node",
+      "label": "Weblogic",
+      "layout": {
+        "x": 396,
+        "y": 246,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "mw-4",
+      "type": "node",
+      "label": "JVM",
+      "layout": {
+        "x": 132,
+        "y": 292,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "mw-5",
+      "type": "node",
+      "label": "RabbitMQ",
+      "layout": {
+        "x": 264,
+        "y": 292,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "mw-6",
+      "type": "node",
+      "label": "Tomcat",
+      "layout": {
+        "x": 396,
+        "y": 292,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "mw-7",
+      "type": "node",
+      "label": "Redis",
+      "layout": {
+        "x": 132,
+        "y": 338,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "mw-8",
+      "type": "node",
+      "label": "Nginx",
+      "layout": {
+        "x": 264,
+        "y": 338,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "mw-9",
+      "type": "node",
+      "label": "其他",
+      "layout": {
+        "x": 396,
+        "y": 338,
+        "width": 120,
+        "height": 36
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "db-1",
+      "type": "node",
+      "label": "Oracle",
+      "layout": {
+        "x": 572,
+        "y": 254,
+        "width": 120,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "db-2",
+      "type": "node",
+      "label": "MongoDB",
+      "layout": {
+        "x": 704,
+        "y": 254,
+        "width": 120,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "db-3",
+      "type": "node",
+      "label": "Elasticsearch",
+      "layout": {
+        "x": 836,
+        "y": 254,
+        "width": 120,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "db-4",
+      "type": "node",
+      "label": "GoldenDB",
+      "layout": {
+        "x": 572,
+        "y": 312,
+        "width": 120,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "db-5",
+      "type": "node",
+      "label": "MySQL",
+      "layout": {
+        "x": 704,
+        "y": 312,
+        "width": 120,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "db-6",
+      "type": "node",
+      "label": "其他",
+      "layout": {
+        "x": 836,
+        "y": 312,
+        "width": 120,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "paas-1",
+      "type": "node",
+      "label": "Redis",
+      "layout": {
+        "x": 1012,
+        "y": 254,
+        "width": 100,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "paas-2",
+      "type": "node",
+      "label": "SQL",
+      "layout": {
+        "x": 1122,
+        "y": 254,
+        "width": 100,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "paas-3",
+      "type": "node",
+      "label": "MongoDB",
+      "layout": {
+        "x": 1232,
+        "y": 254,
+        "width": 100,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "paas-4",
+      "type": "node",
+      "label": "MQ",
+      "layout": {
+        "x": 1342,
+        "y": 254,
+        "width": 100,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "paas-5",
+      "type": "node",
+      "label": "Kafka",
+      "layout": {
+        "x": 1012,
+        "y": 312,
+        "width": 100,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "paas-6",
+      "type": "node",
+      "label": "APIGW",
+      "layout": {
+        "x": 1122,
+        "y": 312,
+        "width": 100,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "paas-7",
+      "type": "node",
+      "label": "其他",
+      "layout": {
+        "x": 1232,
+        "y": 312,
+        "width": 100,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "ns-1",
+      "type": "node",
+      "label": "路由器",
+      "layout": {
+        "x": 136,
+        "y": 696,
+        "width": 158,
+        "height": 58
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "ns-2",
+      "type": "node",
+      "label": "负载均衡设备",
+      "layout": {
+        "x": 310,
+        "y": 696,
+        "width": 158,
+        "height": 58
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "ns-3",
+      "type": "node",
+      "label": "防火墙",
+      "layout": {
+        "x": 136,
+        "y": 768,
+        "width": 158,
+        "height": 58
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "ns-4",
+      "type": "node",
+      "label": "安全设备",
+      "layout": {
+        "x": 310,
+        "y": 768,
+        "width": 158,
+        "height": 58
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "ns-5",
+      "type": "node",
+      "label": "其他设备",
+      "layout": {
+        "x": 136,
+        "y": 840,
+        "width": 158,
+        "height": 58
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "cl-1",
+      "type": "node",
+      "label": "云主机",
+      "layout": {
+        "x": 934,
+        "y": 614,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-2",
+      "type": "node",
+      "label": "IP 网段",
+      "layout": {
+        "x": 1064,
+        "y": 614,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-3",
+      "type": "node",
+      "label": "可用区",
+      "layout": {
+        "x": 1194,
+        "y": 614,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-4",
+      "type": "node",
+      "label": "镜像",
+      "layout": {
+        "x": 1324,
+        "y": 614,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-5",
+      "type": "node",
+      "label": "VPC",
+      "layout": {
+        "x": 934,
+        "y": 664,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-6",
+      "type": "node",
+      "label": "网络设备",
+      "layout": {
+        "x": 1064,
+        "y": 664,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-7",
+      "type": "node",
+      "label": "网络设备端口",
+      "layout": {
+        "x": 1194,
+        "y": 664,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-8",
+      "type": "node",
+      "label": "云主机机型",
+      "layout": {
+        "x": 1324,
+        "y": 664,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-9",
+      "type": "node",
+      "label": "负载均衡",
+      "layout": {
+        "x": 934,
+        "y": 714,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-10",
+      "type": "node",
+      "label": "IP 资源",
+      "layout": {
+        "x": 1064,
+        "y": 714,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-11",
+      "type": "node",
+      "label": "私有云存储",
+      "layout": {
+        "x": 1194,
+        "y": 714,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-12",
+      "type": "node",
+      "label": "云硬盘",
+      "layout": {
+        "x": 1324,
+        "y": 714,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-13",
+      "type": "node",
+      "label": "物理机",
+      "layout": {
+        "x": 934,
+        "y": 764,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-14",
+      "type": "node",
+      "label": "私有网络",
+      "layout": {
+        "x": 1064,
+        "y": 764,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-15",
+      "type": "node",
+      "label": "Region",
+      "layout": {
+        "x": 1194,
+        "y": 764,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "cl-16",
+      "type": "node",
+      "label": "磁盘",
+      "layout": {
+        "x": 1324,
+        "y": 764,
+        "width": 120,
+        "height": 40
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 12
+      }
+    },
+    {
+      "id": "st-1",
+      "type": "node",
+      "label": "存储设备",
+      "layout": {
+        "x": 938,
+        "y": 872,
+        "width": 156,
+        "height": 42
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "st-2",
+      "type": "node",
+      "label": "存储池",
+      "layout": {
+        "x": 1110,
+        "y": 872,
+        "width": 156,
+        "height": 42
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "st-3",
+      "type": "node",
+      "label": "存储 LUN",
+      "layout": {
+        "x": 1282,
+        "y": 872,
+        "width": 156,
+        "height": 42
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "dc-1",
+      "type": "node",
+      "label": "空调",
+      "layout": {
+        "x": 1154,
+        "y": 1016,
+        "width": 136,
+        "height": 30
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "dc-2",
+      "type": "node",
+      "label": "UPS",
+      "layout": {
+        "x": 1304,
+        "y": 1016,
+        "width": 136,
+        "height": 30
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "dc-3",
+      "type": "node",
+      "label": "消防设施",
+      "layout": {
+        "x": 1154,
+        "y": 1056,
+        "width": 136,
+        "height": 30
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "dc-4",
+      "type": "node",
+      "label": "发电机",
+      "layout": {
+        "x": 1304,
+        "y": 1056,
+        "width": 136,
+        "height": 30
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13
+      }
+    },
+    {
+      "id": "org-1",
+      "type": "node",
+      "label": "用户",
+      "layout": {
+        "x": 1516,
+        "y": 84,
+        "width": 112,
+        "height": 72
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "org-2",
+      "type": "node",
+      "label": "用户组",
+      "layout": {
+        "x": 1516,
+        "y": 194,
+        "width": 112,
+        "height": 72
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "org-3",
+      "type": "node",
+      "label": "负责人",
+      "layout": {
+        "x": 1516,
+        "y": 304,
+        "width": 112,
+        "height": 72
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "org-4",
+      "type": "node",
+      "label": "职员",
+      "layout": {
+        "x": 1516,
+        "y": 414,
+        "width": 112,
+        "height": 72
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "org-5",
+      "type": "node",
+      "label": "供应商",
+      "layout": {
+        "x": 1516,
+        "y": 524,
+        "width": 112,
+        "height": 72
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "c-org-1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#94A3B8",
+        "points": [
+          [
+            1572,
+            156
+          ],
+          [
+            1572,
+            194
+          ]
+        ],
+        "no_arrow": true
+      }
+    },
+    {
+      "id": "c-org-2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#94A3B8",
+        "points": [
+          [
+            1572,
+            266
+          ],
+          [
+            1572,
+            304
+          ]
+        ],
+        "no_arrow": true
+      }
+    },
+    {
+      "id": "c-org-3",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#94A3B8",
+        "points": [
+          [
+            1572,
+            376
+          ],
+          [
+            1572,
+            414
+          ]
+        ],
+        "no_arrow": true
+      }
+    },
+    {
+      "id": "ast-1",
+      "type": "node",
+      "label": "机房资产",
+      "layout": {
+        "x": 1516,
+        "y": 744,
+        "width": 112,
+        "height": 84
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "ast-2",
+      "type": "node",
+      "label": "办公资产",
+      "layout": {
+        "x": 1516,
+        "y": 860,
+        "width": 112,
+        "height": 84
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "ast-3",
+      "type": "node",
+      "label": "软件资产",
+      "layout": {
+        "x": 1516,
+        "y": 976,
+        "width": 112,
+        "height": 84
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15
+      }
+    }
+  ]
+}
