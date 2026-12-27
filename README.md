@@ -42,6 +42,7 @@ All examples below are validated against `schemas/diagram-ir.schema.json` and co
 | **Platform Product Architecture** | Multi-layer matrix, bracketed portal groups, overlapping labels | [easyops-platform-architecture.ir.json](examples/easyops-platform-architecture.ir.json) | ![Platform Architecture](docs/assets/easyops-platform-architecture.svg) |
 | **CMDB Functional Architecture** | In-group visual emphasis (`应用管理`), duplicated & misspelled labels | [cmdb-functional-architecture.ir.json](examples/cmdb-functional-architecture.ir.json) | ![CMDB Functional](docs/assets/cmdb-functional-architecture.svg) |
 | **CMDB Model Design** | Pure static screenshot (38% slide area), spaghetti cross-lines | [cmdb-model-design.ir.json](examples/cmdb-model-design.ir.json) | ![CMDB Model](docs/assets/cmdb-model-design.svg) |
+| **Hyperconverged Monitoring** | 4-tier layered matrix, color normalization (amber/neon-green -> blue-slate), CJK wrap fix | [hyperconverged-monitoring-architecture.ir.json](examples/hyperconverged-monitoring-architecture.ir.json) | ![Hyperconverged Monitoring](docs/assets/hyperconverged-monitoring-architecture.svg) |
 | **Agent Deployment Topology** | Split from a crowded 2-in-1 slide into an independent network topology | [agent-deployment-topology.ir.json](examples/agent-deployment-topology.ir.json) | ![Agent Topology](docs/assets/agent-deployment-topology.svg) |
 | **Automation Engine Architecture** | Split 4-layer engine with decision diamonds, parallel flows, and group buses | [automation-engine-architecture.ir.json](examples/automation-engine-architecture.ir.json) | ![Automation Engine](docs/assets/automation-engine-architecture.svg) |
 | **DevOps CI/CD Flow** | Duplicate nodes, orphan icon, mixed flow and UI screenshots | [devops-cicd-flow.ir.json](examples/devops-cicd-flow.ir.json) | ![DevOps CI/CD](docs/assets/devops-cicd-flow.svg) |
@@ -103,15 +104,16 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 ├── examples/                    # Real-world validated Diagram IR examples
 ├── knowledge/
 ├── skills/
+│   └── diagram-reconstruct/     # Reusable Agent Skill (SKILL.md + visual primitives guide)
 └── benchmark/
 ```
 
 ## Current Status
 
 - **V0.1 Spec**: Completed — core concepts, agent loop, confidence gate, and 7 draft JSON Schemas.
-- **V0.2 Prototype (In Progress)**:
+- **V0.2 Working Skill & Engine (Active)**:
   - [x] PPTX evidence extractor & automated diagram health checker (`tools/extract_ppt_evidence.py`)
   - [x] Deterministic SVG renderer with unified visual building blocks (`renderers/svg_renderer.py`)
-  - [x] 6 real-world enterprise diagram examples reconstructed and validated (including pure-screenshot reconstruction and 2-in-1 slide splitting)
-  - [ ] End-to-end automated pipeline for Scenario 1 (PPTX -> Evidence -> Clarification -> IR -> SVG/PNG)
-  - [ ] Scenario 2 prototype (Text / Document -> Diagram IR -> SVG/PNG)
+  - [x] 7 real-world enterprise diagram examples reconstructed and validated across a full 6-slide test deck (including pure-screenshot reconstruction and 2-in-1 slide splitting)
+  - [x] Packaged Scenario 1 workflow as a reusable Agent Skill (`skills/diagram-reconstruct/SKILL.md`)
+  - [ ] Scenario 2 Skill (`diagram-generate`: Text / Document -> Diagram IR -> SVG/PNG)

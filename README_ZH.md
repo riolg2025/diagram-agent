@@ -35,13 +35,14 @@
 
 ## 真实样本成果展示
 
-以下 6 张图均来自真实企业级 PPT 测试样本，全部通过规范校验，并由 `renderers/svg_renderer.py` 确定性渲染生成：
+以下 7 张图完整覆盖了 6 页真实企业级 PPT 测试样本，全部通过规范校验，并由 `renderers/svg_renderer.py` 确定性渲染生成：
 
 | 样例名称 | 原图难点与处理亮点 | 标准底稿 | 效果预览 |
 | --- | --- | --- | --- |
 | **EasyOps 平台产品架构** | 多层矩阵、门户括号分组、文字错别字修正 | [easyops-platform-architecture.ir.json](examples/easyops-platform-architecture.ir.json) | ![平台产品架构](docs/assets/easyops-platform-architecture.svg) |
 | **CMDB 功能架构** | 保留组内核心高亮（`应用管理`）、清理重复与错字 | [cmdb-functional-architecture.ir.json](examples/cmdb-functional-architecture.ir.json) | ![CMDB 功能架构](docs/assets/cmdb-functional-architecture.svg) |
 | **CMDB 模型设计** | 纯静态截图（占页面 38% 面积）全量还原、核心模型高亮、杂乱连线分组收敛 | [cmdb-model-design.ir.json](examples/cmdb-model-design.ir.json) | ![CMDB 模型设计](docs/assets/cmdb-model-design.svg) |
+| **超融合监控功能架构** | 四层功能矩阵、亮黄/荧光绿配色收敛、修正副标题折行与命名规范 | [hyperconverged-monitoring-architecture.ir.json](examples/hyperconverged-monitoring-architecture.ir.json) | ![超融合监控功能架构](docs/assets/hyperconverged-monitoring-architecture.svg) |
 | **Agent 部署拓扑架构** | 从拥挤的“一页两图”拆分为独立网络拓扑图，清晰区分代理隔离区与直连区 | [agent-deployment-topology.ir.json](examples/agent-deployment-topology.ir.json) | ![Agent 部署拓扑](docs/assets/agent-deployment-topology.svg) |
 | **自动化平台四层引擎架构** | 四层联动、判断菱形、并行分支与分组总线，修正拼写并移除多余孤立箭头 | [automation-engine-architecture.ir.json](examples/automation-engine-architecture.ir.json) | ![自动化引擎架构](docs/assets/automation-engine-architecture.svg) |
 | **DevOps 持续集成/部署流程** | 清理重复节点与孤立图标、剥离右侧界面截图、保留双向流转 | [devops-cicd-flow.ir.json](examples/devops-cicd-flow.ir.json) | ![DevOps CI/CD 流程](docs/assets/devops-cicd-flow.svg) |
@@ -80,11 +81,11 @@ python3 -m venv .venv
 ## 当前进度
 
 - **V0.1 规范定义**：已完成核心概念、Agent 循环、置信度闸门与 7 份核心规范定义。
-- **V0.2 原型验证（进行中）**：
+- **V0.2 可复用 Skill 与画图引擎（当前）**：
   - [x] PPT 自动证据提取与架构图体检器（`tools/extract_ppt_evidence.py`）
   - [x] 企业蓝灰配色体系与通用视觉积木画图引擎（`renderers/svg_renderer.py`）
-  - [x] 完成 6 张真实企业级架构/流程图重绘与人工验收（含纯截图还原与一页两图拆分）
-  - [ ] 串联场景 1 端到端自动化流程（PPT -> 体检确认 -> 底稿 -> 出图）
-  - [ ] 启动场景 2 原型验证（文字/文档直接生图）
+  - [x] 完整跑通 6 页测试 PPT、产出 7 张企业级架构/流程图并通过验收（含纯截图还原与一页两图拆分）
+  - [x] 将场景 1 全套工作流封装为标准可复用 Skill（[`skills/diagram-reconstruct/SKILL.md`](skills/diagram-reconstruct/SKILL.md)）
+  - [ ] 封装场景 2 Skill（`diagram-generate`：文字/文档直接生图）
 
 更多已确认的产品边界与视觉规范，请查看 [docs/product-decisions.md](docs/product-decisions.md)。
