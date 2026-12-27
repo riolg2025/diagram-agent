@@ -1,0 +1,854 @@
+{
+  "id": "d-cmdb-002",
+  "title": "CMDB 功能架构说明",
+  "source_intent_ids": [
+    "i-cmdb-001"
+  ],
+  "elements": [
+    {
+      "id": "layer-portal",
+      "type": "container",
+      "label": "CMDB 门户管理",
+      "children": [
+        "portal-1",
+        "portal-2",
+        "portal-3",
+        "portal-4"
+      ],
+      "layout": {
+        "x": 48,
+        "y": 32,
+        "width": 1220,
+        "height": 114
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#1E3A8A"
+      }
+    },
+    {
+      "id": "portal-1",
+      "type": "node",
+      "label": "数据角色管理",
+      "layout": {
+        "x": 76,
+        "y": 78,
+        "width": 268,
+        "height": 48
+      },
+      "style": {
+        "variant": "portal"
+      }
+    },
+    {
+      "id": "portal-2",
+      "type": "node",
+      "label": "资源可视化展示",
+      "layout": {
+        "x": 374,
+        "y": 78,
+        "width": 268,
+        "height": 48
+      },
+      "style": {
+        "variant": "portal"
+      }
+    },
+    {
+      "id": "portal-3",
+      "type": "node",
+      "label": "统计大屏",
+      "layout": {
+        "x": 672,
+        "y": 78,
+        "width": 268,
+        "height": 48
+      },
+      "style": {
+        "variant": "portal"
+      }
+    },
+    {
+      "id": "portal-4",
+      "type": "node",
+      "label": "报表可视化",
+      "layout": {
+        "x": 970,
+        "y": 78,
+        "width": 268,
+        "height": 48
+      },
+      "style": {
+        "variant": "portal"
+      }
+    },
+    {
+      "id": "zone-model-instance",
+      "type": "container",
+      "label": "",
+      "children": [
+        "group-model",
+        "group-instance"
+      ],
+      "layout": {
+        "x": 48,
+        "y": 170,
+        "width": 476,
+        "height": 392
+      },
+      "style": {
+        "variant": "dashed_zone"
+      }
+    },
+    {
+      "id": "group-model",
+      "type": "container",
+      "label": "资源模型",
+      "children": [
+        "m-1",
+        "m-2",
+        "m-3",
+        "m-4",
+        "m-5"
+      ],
+      "layout": {
+        "x": 68,
+        "y": 190,
+        "width": 210,
+        "height": 352
+      },
+      "style": {
+        "variant": "sub_group",
+        "title_align": "center",
+        "title_offset_y": 30
+      }
+    },
+    {
+      "id": "m-1",
+      "type": "node",
+      "label": "行业标准模型",
+      "layout": {
+        "x": 86,
+        "y": 240,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "m-2",
+      "type": "node",
+      "label": "模型关系",
+      "layout": {
+        "x": 86,
+        "y": 298,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "m-3",
+      "type": "node",
+      "label": "模型属性",
+      "layout": {
+        "x": 86,
+        "y": 356,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "m-4",
+      "type": "node",
+      "label": "模型分类",
+      "layout": {
+        "x": 86,
+        "y": 414,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "m-5",
+      "type": "node",
+      "label": "模型可视化",
+      "layout": {
+        "x": 86,
+        "y": 472,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "group-instance",
+      "type": "container",
+      "label": "资源实例",
+      "children": [
+        "i-1",
+        "i-2",
+        "i-3",
+        "i-4",
+        "i-5"
+      ],
+      "layout": {
+        "x": 294,
+        "y": 190,
+        "width": 210,
+        "height": 352
+      },
+      "style": {
+        "variant": "sub_group",
+        "title_align": "center",
+        "title_offset_y": 30
+      }
+    },
+    {
+      "id": "i-1",
+      "type": "node",
+      "label": "实例维护能力",
+      "layout": {
+        "x": 312,
+        "y": 240,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "i-2",
+      "type": "node",
+      "label": "实例导入导出",
+      "layout": {
+        "x": 312,
+        "y": 298,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "i-3",
+      "type": "node",
+      "label": "实例批量操作",
+      "layout": {
+        "x": 312,
+        "y": 356,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "i-4",
+      "type": "node",
+      "label": "实例关系管理",
+      "layout": {
+        "x": 312,
+        "y": 414,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "i-5",
+      "type": "node",
+      "label": "实例校验操作",
+      "layout": {
+        "x": 312,
+        "y": 472,
+        "width": 174,
+        "height": 44
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "conn-ops-cycle",
+      "type": "connector",
+      "from": "zone-model-instance",
+      "to": "zone-classification",
+      "label": "持续运营",
+      "layout": {
+        "x": 528,
+        "y": 304,
+        "width": 112,
+        "height": 124
+      },
+      "style": {
+        "kind": "cycle",
+        "color": "#1E40AF"
+      }
+    },
+    {
+      "id": "zone-classification",
+      "type": "container",
+      "label": "资源分类管理",
+      "children": [
+        "c-1",
+        "c-2",
+        "c-3",
+        "c-4",
+        "c-5",
+        "c-core-app",
+        "c-7",
+        "c-8",
+        "c-9",
+        "c-10",
+        "c-11",
+        "c-12"
+      ],
+      "layout": {
+        "x": 644,
+        "y": 170,
+        "width": 624,
+        "height": 392
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_align": "center",
+        "title_offset_y": 34,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "c-1",
+      "type": "node",
+      "label": "业务管理",
+      "layout": {
+        "x": 672,
+        "y": 230,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-2",
+      "type": "node",
+      "label": "数据库管理",
+      "layout": {
+        "x": 672,
+        "y": 308,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-3",
+      "type": "node",
+      "label": "中间件管理",
+      "layout": {
+        "x": 672,
+        "y": 386,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-4",
+      "type": "node",
+      "label": "缓存管理",
+      "layout": {
+        "x": 672,
+        "y": 464,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-5",
+      "type": "node",
+      "label": "集群管理",
+      "layout": {
+        "x": 868,
+        "y": 230,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-core-app",
+      "type": "node",
+      "label": "应用管理",
+      "layout": {
+        "x": 868,
+        "y": 308,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心"
+      }
+    },
+    {
+      "id": "c-7",
+      "type": "node",
+      "label": "服务器管理",
+      "layout": {
+        "x": 868,
+        "y": 386,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-8",
+      "type": "node",
+      "label": "主机管理",
+      "layout": {
+        "x": 868,
+        "y": 464,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-9",
+      "type": "node",
+      "label": "交换机管理",
+      "layout": {
+        "x": 1064,
+        "y": 230,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-10",
+      "type": "node",
+      "label": "路由器管理",
+      "layout": {
+        "x": 1064,
+        "y": 308,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-11",
+      "type": "node",
+      "label": "防火墙管理",
+      "layout": {
+        "x": 1064,
+        "y": 386,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "c-12",
+      "type": "node",
+      "label": "存储管理",
+      "layout": {
+        "x": 1064,
+        "y": 464,
+        "width": 176,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard"
+      }
+    },
+    {
+      "id": "layer-tech",
+      "type": "container",
+      "label": "CMDB 技术层",
+      "children": [
+        "tech-1",
+        "tech-2",
+        "tech-3",
+        "tech-4",
+        "tech-5"
+      ],
+      "layout": {
+        "x": 48,
+        "y": 586,
+        "width": 1220,
+        "height": 114
+      },
+      "style": {
+        "variant": "tech_layer",
+        "accent_bar": true,
+        "accent_color": "#334155"
+      }
+    },
+    {
+      "id": "tech-1",
+      "type": "node",
+      "label": "EasyCore 图数据库",
+      "layout": {
+        "x": 76,
+        "y": 632,
+        "width": 224,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech"
+      }
+    },
+    {
+      "id": "tech-2",
+      "type": "node",
+      "label": "自动采集通道",
+      "layout": {
+        "x": 322,
+        "y": 632,
+        "width": 212,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech"
+      }
+    },
+    {
+      "id": "tech-3",
+      "type": "node",
+      "label": "拓扑引擎支持",
+      "layout": {
+        "x": 556,
+        "y": 632,
+        "width": 212,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech"
+      }
+    },
+    {
+      "id": "tech-4",
+      "type": "node",
+      "label": "全文搜索能力",
+      "layout": {
+        "x": 790,
+        "y": 632,
+        "width": 212,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech"
+      }
+    },
+    {
+      "id": "tech-5",
+      "type": "node",
+      "label": "权限系统",
+      "layout": {
+        "x": 1024,
+        "y": 632,
+        "width": 216,
+        "height": 48
+      },
+      "style": {
+        "variant": "tech"
+      }
+    },
+    {
+      "id": "conn-up-left",
+      "type": "connector",
+      "from": "layer-objects",
+      "to": "layer-tech",
+      "layout": {
+        "x": 340,
+        "y": 706,
+        "width": 36,
+        "height": 38
+      },
+      "style": {
+        "kind": "up_arrow",
+        "color": "#334155"
+      }
+    },
+    {
+      "id": "conn-up-right",
+      "type": "connector",
+      "from": "layer-objects",
+      "to": "layer-tech",
+      "layout": {
+        "x": 940,
+        "y": 706,
+        "width": 36,
+        "height": 38
+      },
+      "style": {
+        "kind": "up_arrow",
+        "color": "#334155"
+      }
+    },
+    {
+      "id": "layer-objects",
+      "type": "container",
+      "label": "资源对象层",
+      "children": [
+        "obj-1",
+        "obj-2",
+        "obj-3",
+        "obj-4",
+        "obj-5",
+        "obj-6"
+      ],
+      "layout": {
+        "x": 48,
+        "y": 752,
+        "width": 1220,
+        "height": 106
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#2563EB",
+        "title_offset_y": 58
+      }
+    },
+    {
+      "id": "obj-1",
+      "type": "node",
+      "label": "业务",
+      "layout": {
+        "x": 198,
+        "y": 766,
+        "width": 154,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "business",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "obj-2",
+      "type": "node",
+      "label": "中间件",
+      "layout": {
+        "x": 374,
+        "y": 766,
+        "width": 154,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "middleware",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "obj-3",
+      "type": "node",
+      "label": "应用",
+      "layout": {
+        "x": 550,
+        "y": 766,
+        "width": 154,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "application",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "obj-4",
+      "type": "node",
+      "label": "数据库",
+      "layout": {
+        "x": 726,
+        "y": 766,
+        "width": 154,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "database",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "obj-5",
+      "type": "node",
+      "label": "云资源",
+      "layout": {
+        "x": 902,
+        "y": 766,
+        "width": 154,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "cloud",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "obj-6",
+      "type": "node",
+      "label": "VMware",
+      "layout": {
+        "x": 1078,
+        "y": 766,
+        "width": 154,
+        "height": 78
+      },
+      "style": {
+        "variant": "object_tile",
+        "icon": "vmware",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "conn-integration",
+      "type": "connector",
+      "from": "zone-classification",
+      "to": "sidebar-integration",
+      "label": "系统对接",
+      "layout": {
+        "x": 1276,
+        "y": 358,
+        "width": 98,
+        "height": 96
+      },
+      "style": {
+        "kind": "bidirectional_pair",
+        "color": "#1E40AF"
+      }
+    },
+    {
+      "id": "sidebar-integration",
+      "type": "container",
+      "label": "系统对接",
+      "children": [
+        "ext-1",
+        "ext-2",
+        "ext-3",
+        "ext-4"
+      ],
+      "layout": {
+        "x": 1382,
+        "y": 32,
+        "width": 170,
+        "height": 826
+      },
+      "style": {
+        "variant": "sidebar",
+        "title_align": "center",
+        "title_offset_y": 38,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "ext-1",
+      "type": "node",
+      "label": "统一监控",
+      "layout": {
+        "x": 1404,
+        "y": 134,
+        "width": 126,
+        "height": 86
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 16
+      }
+    },
+    {
+      "id": "ext-2",
+      "type": "node",
+      "label": "ITSM",
+      "layout": {
+        "x": 1404,
+        "y": 312,
+        "width": 126,
+        "height": 86
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 16
+      }
+    },
+    {
+      "id": "ext-3",
+      "type": "node",
+      "label": "自动化",
+      "layout": {
+        "x": 1404,
+        "y": 490,
+        "width": 126,
+        "height": 86
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 16
+      }
+    },
+    {
+      "id": "ext-4",
+      "type": "node",
+      "label": "其他系统",
+      "layout": {
+        "x": 1404,
+        "y": 668,
+        "width": 126,
+        "height": 86
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 16
+      }
+    }
+  ]
+}
