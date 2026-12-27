@@ -1,0 +1,43 @@
+# Product Decisions & Design Principles
+
+This document records the product boundaries, workflow rules, and visual design standards validated through real-world enterprise slide reconstruction.
+
+## 1. Two-Stage Product Scope
+
+1. **Stage 1 (Primary MVP) — Legacy Diagram Reconstruction & Standardization**
+   - Input: Existing PPTX slides containing messy, inconsistent, or screenshot-based architecture, flow, topology, or swimlane diagrams.
+   - Output: Clean, standardized, visually coherent standalone diagrams backed by an AI-editable Diagram IR.
+2. **Stage 2 — Text / Document to Diagram**
+   - Input: Plain-text descriptions, product specs, or technical design docs.
+   - Output: Standardized diagrams generated via the same Diagram IR and deterministic renderer.
+
+## 2. Confirmed Product Boundaries
+
+### Diagram-Only Focus (No Full-Slide Beautification)
+- The agent focuses strictly on understanding and redrawing the **diagram itself** as a standalone image.
+- Surrounding slide text (titles, bullet points, callouts, footers) is extracted and used as **context evidence** to disambiguate intent, not redesigned into a full slide layout.
+
+### No Slide Title Inside Rendered Diagrams by Default
+- Presentation slides almost always already have a page title. Rendering the title inside the diagram creates visual duplication when the user pastes the new image back into their deck.
+- Rule: Keep the title in Diagram IR metadata (`title`) for context and indexing, and default `show_title=False` in the renderer (opt-in via `--show-title`).
+
+### Confirm Before Fixing Errors or Ambiguities
+- Real-world diagrams frequently contain typos (e.g., `APIGateway`, `Commad service`, `资源分类管理管理`), duplicate nodes, orphan arrows, or ambiguous color highlights.
+- Rule: Never silently alter author intent or hide fixes. Always surface detected issues and confirm with the user before compiling the final diagram.
+
+### Split Overloaded Slides When Appropriate
+- When a single slide packs two logically independent diagrams (e.g., a network deployment topology + an internal 4-layer execution engine), offer to split them into two clean, focused diagrams rather than cramping them onto one canvas.
+
+## 3. Architecture & Visual System Decisions
+
+### Unified Visual Building Blocks Over Rigid Diagram Types
+- Real enterprise diagrams rarely fit cleanly into textbook categories (e.g., "pure flowchart" vs. "pure layered architecture").
+- Rule: Represent every diagram with unified visual primitives—nodes (standard, core focus, sub-card, tech tile, diamond, circle), containers (layers, dashed zones, slate bands, bracket groups), connectors (polylines, bidirectional/dashed/bus lines, labeled pills), icons, and annotations.
+
+### AI-Editable First
+- Rather than prioritizing manual drag-and-drop PPTX shape editing in early milestones, prioritize a clean, schema-validated Diagram IR (`*.ir.json`) compiled by a deterministic SVG renderer (`renderers/svg_renderer.py`).
+- Visual baseline: **Enterprise Blue-Slate** palette with clear visual hierarchy (`core_focus` deep blue for primary emphasis, teal/indigo/slate accents for secondary tiers, generous whitespace, and strict non-overlapping connector routing).
+
+### Mandatory Visual Inspection Gate
+- Schema validation alone cannot catch label/connector overlaps or cramped typography.
+- Every newly compiled diagram must be rendered to a raster preview and visually inspected before delivery.

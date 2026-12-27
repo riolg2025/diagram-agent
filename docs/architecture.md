@@ -73,10 +73,15 @@ This lets the system start with generic diagram understanding and later add doma
 
 Renderers compile Diagram IR into concrete outputs.
 
-Potential output formats include SVG and PPTX, but V0.1 does not choose or implement a renderer.
+- **Current implementation**: `renderers/svg_renderer.py` provides a deterministic SVG renderer using an Enterprise Blue-Slate visual system and unified building blocks (layers, containers, dashed zones, brackets, cards, diamonds, circles, icons, and routed polylines), with `show_title=False` by default.
+- **Evidence extraction**: `tools/extract_ppt_evidence.py` extracts native PPTX shapes, geometry, styling, surrounding slide context, and embedded images into `schemas/evidence.schema.json` format, while flagging common diagram defects for human confirmation.
+- Potential future renderers include native PPTX export and interactive web views.
 
 ## Validation
 
 Validation is part of the architecture, not an optional finishing step.
 
-The result should be checked against evidence, semantic claims, intent, and rendering expectations.
+The result should be checked against:
+1. Schema contracts (`tools/validate-fixtures.py`),
+2. Evidence, semantic claims, and user-confirmed intent, and
+3. Visual rendering quality (layout balance, legibility, and zero connector/text overlaps).
