@@ -1,0 +1,467 @@
+{
+  "id": "d-easyops-001",
+  "title": "优维科技 EasyOps 平台产品架构",
+  "source_intent_ids": ["i-easyops-001"],
+  "elements": [
+    {
+      "id": "br-front",
+      "type": "connector",
+      "label": "前台\n业务",
+      "layout": { "x": 28, "y": 36, "width": 116, "height": 144 },
+      "style": { "kind": "bracket", "color": "#2563EB", "font_size": 18 }
+    },
+    {
+      "id": "br-open",
+      "type": "connector",
+      "label": "开放\n平台",
+      "layout": { "x": 28, "y": 204, "width": 116, "height": 438 },
+      "style": { "kind": "bracket", "color": "#1E3A8A", "font_size": 18 }
+    },
+    {
+      "id": "br-base",
+      "type": "connector",
+      "label": "基础\n平台",
+      "layout": { "x": 28, "y": 666, "width": 116, "height": 152 },
+      "style": { "kind": "bracket", "color": "#4338CA", "font_size": 18 }
+    },
+
+    {
+      "id": "scn-digital",
+      "type": "container",
+      "label": "",
+      "children": ["scn-digital-h", "sd-1", "sd-2", "sd-3", "sd-4"],
+      "layout": { "x": 156, "y": 36, "width": 456, "height": 144 },
+      "style": { "variant": "band_blue" }
+    },
+    {
+      "id": "scn-digital-h",
+      "type": "node",
+      "label": "业务数字化场景",
+      "layout": { "x": 170, "y": 48, "width": 428, "height": 44 },
+      "style": { "variant": "header_bar", "font_size": 16 }
+    },
+    {
+      "id": "sd-1",
+      "type": "node",
+      "label": "业务全景视图",
+      "layout": { "x": 170, "y": 106, "width": 118, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "sd-2",
+      "type": "node",
+      "label": "架构可视化",
+      "layout": { "x": 298, "y": 106, "width": 112, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "sd-3",
+      "type": "node",
+      "label": "可观测",
+      "layout": { "x": 420, "y": 106, "width": 100, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "sd-4",
+      "type": "node",
+      "label": "...",
+      "layout": { "x": 530, "y": 106, "width": 68, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 16 }
+    },
+
+    {
+      "id": "scn-itops",
+      "type": "container",
+      "label": "",
+      "children": ["scn-itops-h", "si-1", "si-2", "si-3", "si-4"],
+      "layout": { "x": 628, "y": 36, "width": 456, "height": 144 },
+      "style": { "variant": "band_blue" }
+    },
+    {
+      "id": "scn-itops-h",
+      "type": "node",
+      "label": "IT 资源运营场景",
+      "layout": { "x": 642, "y": 48, "width": 428, "height": 44 },
+      "style": { "variant": "header_bar", "font_size": 16 }
+    },
+    {
+      "id": "si-1",
+      "type": "node",
+      "label": "容量管理",
+      "layout": { "x": 642, "y": 106, "width": 110, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "si-2",
+      "type": "node",
+      "label": "报表可视化",
+      "layout": { "x": 762, "y": 106, "width": 114, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "si-3",
+      "type": "node",
+      "label": "数据治理",
+      "layout": { "x": 886, "y": 106, "width": 106, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "si-4",
+      "type": "node",
+      "label": "...",
+      "layout": { "x": 1002, "y": 106, "width": 68, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 16 }
+    },
+
+    {
+      "id": "scn-bcm",
+      "type": "container",
+      "label": "",
+      "children": ["scn-bcm-h", "sb-1", "sb-2", "sb-3"],
+      "layout": { "x": 1100, "y": 36, "width": 456, "height": 144 },
+      "style": { "variant": "band_blue" }
+    },
+    {
+      "id": "scn-bcm-h",
+      "type": "node",
+      "label": "业务连续性管理场景",
+      "layout": { "x": 1114, "y": 48, "width": 428, "height": 44 },
+      "style": { "variant": "header_bar", "font_size": 16 }
+    },
+    {
+      "id": "sb-1",
+      "type": "node",
+      "label": "变更管理",
+      "layout": { "x": 1114, "y": 106, "width": 134, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "sb-2",
+      "type": "node",
+      "label": "应急管理",
+      "layout": { "x": 1261, "y": 106, "width": 134, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "sb-3",
+      "type": "node",
+      "label": "故障处置",
+      "layout": { "x": 1408, "y": 106, "width": 134, "height": 58 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+
+    {
+      "id": "layer-service",
+      "type": "container",
+      "label": "",
+      "children": ["lbl-service", "svc-gw", "svc-1", "svc-2", "svc-3", "svc-4"],
+      "layout": { "x": 156, "y": 204, "width": 1126, "height": 136 },
+      "style": { "variant": "band_slate" }
+    },
+    {
+      "id": "lbl-service",
+      "type": "node",
+      "label": "服务层",
+      "layout": { "x": 170, "y": 218, "width": 116, "height": 108 },
+      "style": { "variant": "side_label", "font_size": 16 }
+    },
+    {
+      "id": "svc-gw",
+      "type": "node",
+      "label": "API Gateway",
+      "layout": { "x": 302, "y": 218, "width": 964, "height": 42 },
+      "style": { "variant": "portal", "font_size": 16 }
+    },
+    {
+      "id": "svc-1",
+      "type": "node",
+      "label": "CMDB 配置服务",
+      "layout": { "x": 302, "y": 272, "width": 229, "height": 54 },
+      "style": { "variant": "standard", "font_size": 15 }
+    },
+    {
+      "id": "svc-2",
+      "type": "node",
+      "label": "超融合监控服务",
+      "layout": { "x": 547, "y": 272, "width": 229, "height": 54 },
+      "style": { "variant": "standard", "font_size": 15 }
+    },
+    {
+      "id": "svc-3",
+      "type": "node",
+      "label": "自动化服务",
+      "layout": { "x": 792, "y": 272, "width": 229, "height": 54 },
+      "style": { "variant": "standard", "font_size": 15 }
+    },
+    {
+      "id": "svc-4",
+      "type": "node",
+      "label": "流程工单服务",
+      "layout": { "x": 1037, "y": 272, "width": 229, "height": 54 },
+      "style": { "variant": "standard", "font_size": 15 }
+    },
+
+    {
+      "id": "layer-data",
+      "type": "container",
+      "label": "",
+      "children": ["lbl-data", "sub-graph", "sub-metric"],
+      "layout": { "x": 156, "y": 356, "width": 1126, "height": 286 },
+      "style": { "variant": "band_slate" }
+    },
+    {
+      "id": "lbl-data",
+      "type": "node",
+      "label": "数据层",
+      "layout": { "x": 170, "y": 370, "width": 116, "height": 258 },
+      "style": { "variant": "side_label", "fill": "#1E40AF", "stroke": "#1E40AF", "font_size": 16 }
+    },
+    {
+      "id": "sub-graph",
+      "type": "container",
+      "label": "业务全景图谱",
+      "children": ["dg-1", "dg-2", "dg-3", "dg-4", "dg-5", "dg-6"],
+      "layout": { "x": 302, "y": 370, "width": 964, "height": 102 },
+      "style": { "variant": "sub_group", "title_align": "center", "title_offset_y": 26, "title_size": 15, "z_index": 2 }
+    },
+    {
+      "id": "dg-1",
+      "type": "node",
+      "label": "业务系统",
+      "layout": { "x": 322, "y": 412, "width": 144, "height": 44 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dg-2",
+      "type": "node",
+      "label": "系统模块",
+      "layout": { "x": 478, "y": 412, "width": 144, "height": 44 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dg-3",
+      "type": "node",
+      "label": "应用",
+      "layout": { "x": 634, "y": 412, "width": 144, "height": 44 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dg-4",
+      "type": "node",
+      "label": "服务",
+      "layout": { "x": 790, "y": 412, "width": 144, "height": 44 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dg-5",
+      "type": "node",
+      "label": "人员组织",
+      "layout": { "x": 946, "y": 412, "width": 144, "height": 44 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dg-6",
+      "type": "node",
+      "label": "...",
+      "layout": { "x": 1102, "y": 412, "width": 144, "height": 44 },
+      "style": { "variant": "standard", "font_size": 16 }
+    },
+
+    {
+      "id": "sub-metric",
+      "type": "container",
+      "label": "资源指标数据",
+      "children": ["dm-1", "dm-2", "dm-3", "dm-4", "dm-5", "dm-6", "dm-onemodel"],
+      "layout": { "x": 302, "y": 484, "width": 964, "height": 144 },
+      "style": { "variant": "sub_group", "title_align": "center", "title_offset_y": 26, "title_size": 15, "z_index": 2 }
+    },
+    {
+      "id": "dm-1",
+      "type": "node",
+      "label": "中间件",
+      "layout": { "x": 322, "y": 524, "width": 144, "height": 42 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dm-2",
+      "type": "node",
+      "label": "数据库",
+      "layout": { "x": 478, "y": 524, "width": 144, "height": 42 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dm-3",
+      "type": "node",
+      "label": "网络设备",
+      "layout": { "x": 634, "y": 524, "width": 144, "height": 42 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dm-4",
+      "type": "node",
+      "label": "安全设备",
+      "layout": { "x": 790, "y": 524, "width": 144, "height": 42 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dm-5",
+      "type": "node",
+      "label": "存储设备",
+      "layout": { "x": 946, "y": 524, "width": 144, "height": 42 },
+      "style": { "variant": "standard", "font_size": 14 }
+    },
+    {
+      "id": "dm-6",
+      "type": "node",
+      "label": "...",
+      "layout": { "x": 1102, "y": 524, "width": 144, "height": 42 },
+      "style": { "variant": "standard", "font_size": 16 }
+    },
+    {
+      "id": "dm-onemodel",
+      "type": "node",
+      "label": "统一资源模型（OneModel）",
+      "layout": { "x": 322, "y": 578, "width": 924, "height": 38 },
+      "style": { "variant": "foundation_bar", "font_size": 14 }
+    },
+
+    {
+      "id": "panel-lowcode",
+      "type": "container",
+      "label": "",
+      "children": ["lc-header", "lc-1", "lc-2", "lc-3", "lc-4", "lc-5", "lc-scene"],
+      "layout": { "x": 1300, "y": 204, "width": 256, "height": 438 },
+      "style": { "variant": "band_teal" }
+    },
+    {
+      "id": "lc-header",
+      "type": "node",
+      "label": "低代码开发",
+      "layout": { "x": 1314, "y": 218, "width": 228, "height": 44 },
+      "style": { "variant": "teal_header", "font_size": 16 }
+    },
+    {
+      "id": "lc-1",
+      "type": "node",
+      "label": "服务编排",
+      "layout": { "x": 1314, "y": 276, "width": 146, "height": 58 },
+      "style": { "variant": "teal_card", "font_size": 14 }
+    },
+    {
+      "id": "lc-2",
+      "type": "node",
+      "label": "构件编排",
+      "layout": { "x": 1314, "y": 347, "width": 146, "height": 58 },
+      "style": { "variant": "teal_card", "font_size": 14 }
+    },
+    {
+      "id": "lc-3",
+      "type": "node",
+      "label": "契约中心",
+      "layout": { "x": 1314, "y": 418, "width": 146, "height": 58 },
+      "style": { "variant": "teal_card", "font_size": 14 }
+    },
+    {
+      "id": "lc-4",
+      "type": "node",
+      "label": "构件调试",
+      "layout": { "x": 1314, "y": 489, "width": 146, "height": 58 },
+      "style": { "variant": "teal_card", "font_size": 14 }
+    },
+    {
+      "id": "lc-5",
+      "type": "node",
+      "label": "数据模型",
+      "layout": { "x": 1314, "y": 560, "width": 146, "height": 58 },
+      "style": { "variant": "teal_card", "font_size": 14 }
+    },
+    {
+      "id": "lc-scene",
+      "type": "node",
+      "label": "场\n景\n中\n心",
+      "layout": { "x": 1474, "y": 276, "width": 68, "height": 342 },
+      "style": { "variant": "teal_header", "font_size": 17 }
+    },
+
+    {
+      "id": "layer-base",
+      "type": "container",
+      "label": "",
+      "children": ["lbl-base", "bs-1", "bs-2", "bs-3", "bs-4", "bs-5"],
+      "layout": { "x": 156, "y": 666, "width": 1126, "height": 152 },
+      "style": { "variant": "band_indigo" }
+    },
+    {
+      "id": "lbl-base",
+      "type": "node",
+      "label": "基础能力",
+      "layout": { "x": 170, "y": 680, "width": 116, "height": 124 },
+      "style": { "variant": "tech", "font_size": 16 }
+    },
+    {
+      "id": "bs-1",
+      "type": "node",
+      "label": "命令通道",
+      "layout": { "x": 302, "y": 680, "width": 180, "height": 124 },
+      "style": { "variant": "indigo_card", "font_size": 15 }
+    },
+    {
+      "id": "bs-2",
+      "type": "node",
+      "label": "图存储、\n时序存储",
+      "layout": { "x": 498, "y": 680, "width": 180, "height": 124 },
+      "style": { "variant": "indigo_card", "font_size": 15 }
+    },
+    {
+      "id": "bs-3",
+      "type": "node",
+      "label": "文件分发",
+      "layout": { "x": 694, "y": 680, "width": 180, "height": 124 },
+      "style": { "variant": "indigo_card", "font_size": 15 }
+    },
+    {
+      "id": "bs-4",
+      "type": "node",
+      "label": "权限管理",
+      "layout": { "x": 890, "y": 680, "width": 180, "height": 124 },
+      "style": { "variant": "indigo_card", "font_size": 15 }
+    },
+    {
+      "id": "bs-5",
+      "type": "node",
+      "label": "安全审计",
+      "layout": { "x": 1086, "y": 680, "width": 180, "height": 124 },
+      "style": { "variant": "indigo_card", "font_size": 15 }
+    },
+
+    {
+      "id": "panel-collect",
+      "type": "container",
+      "label": "",
+      "children": ["col-header", "col-1", "col-2"],
+      "layout": { "x": 1300, "y": 666, "width": 256, "height": 152 },
+      "style": { "variant": "band_blue" }
+    },
+    {
+      "id": "col-header",
+      "type": "node",
+      "label": "采控平台",
+      "layout": { "x": 1314, "y": 680, "width": 228, "height": 42 },
+      "style": { "variant": "portal", "font_size": 16 }
+    },
+    {
+      "id": "col-1",
+      "type": "node",
+      "label": "统一 Agent",
+      "layout": { "x": 1314, "y": 734, "width": 108, "height": 70 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    },
+    {
+      "id": "col-2",
+      "type": "node",
+      "label": "指标中心",
+      "layout": { "x": 1434, "y": 734, "width": 108, "height": 70 },
+      "style": { "variant": "sub_card", "font_size": 14 }
+    }
+  ]
+}

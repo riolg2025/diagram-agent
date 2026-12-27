@@ -23,6 +23,12 @@ THEMES: dict[str, dict[str, Any]] = {
             "sub_group": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "stroke_width": 1.3, "rx": 10, "title_color": "#1E293B"},
             "sidebar": {"fill": "#F1F5F9", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 14, "title_color": "#0F172A"},
             "tech_layer": {"fill": "#F1F5F9", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 14, "title_color": "#0F172A"},
+            "band_blue": {"fill": "#F0F7FF", "stroke": "#BFDBFE", "stroke_width": 1.5, "rx": 12, "title_color": "#1E3A8A"},
+            "band_slate": {"fill": "#F8FAFC", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 12, "title_color": "#0F172A"},
+            "band_teal": {"fill": "#F0FDFA", "stroke": "#99F6E4", "stroke_width": 1.5, "rx": 12, "title_color": "#115E59"},
+            "band_indigo": {"fill": "#EEF2FF", "stroke": "#C7D2FE", "stroke_width": 1.5, "rx": 12, "title_color": "#312E81"},
+            "channel_bar": {"fill": "#0F766E", "stroke": "#0F766E", "stroke_width": 1.5, "rx": 14, "title_color": "#FFFFFF"},
+            "env_box": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 14, "title_color": "#0F172A"},
         },
         "nodes": {
             "portal": {"fill": "#1E3A8A", "stroke": "#1E3A8A", "text": "#FFFFFF", "font_weight": "600", "rx": 8, "shadow": True},
@@ -31,6 +37,18 @@ THEMES: dict[str, dict[str, Any]] = {
             "tech": {"fill": "#334155", "stroke": "#334155", "text": "#FFFFFF", "font_weight": "600", "rx": 8, "shadow": True},
             "external": {"fill": "#475569", "stroke": "#475569", "text": "#FFFFFF", "font_weight": "600", "rx": 8, "shadow": True},
             "object_tile": {"fill": "#F8FAFC", "stroke": "#E2E8F0", "text": "#1E293B", "font_weight": "600", "rx": 10, "shadow": False},
+            "header_bar": {"fill": "#1D4ED8", "stroke": "#1D4ED8", "text": "#FFFFFF", "font_weight": "700", "rx": 8, "shadow": False},
+            "side_label": {"fill": "#1E3A8A", "stroke": "#1E3A8A", "text": "#FFFFFF", "font_weight": "700", "rx": 10, "shadow": False},
+            "sub_card": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "text": "#1E293B", "font_weight": "600", "rx": 8, "shadow": False},
+            "teal_header": {"fill": "#0F766E", "stroke": "#0F766E", "text": "#FFFFFF", "font_weight": "700", "rx": 8, "shadow": False},
+            "teal_card": {"fill": "#FFFFFF", "stroke": "#99F6E4", "text": "#115E59", "font_weight": "600", "rx": 8, "shadow": False},
+            "channel_item": {"fill": "#F0FDFA", "stroke": "#5EEAD4", "text": "#115E59", "font_weight": "700", "rx": 8, "shadow": False},
+            "indigo_card": {"fill": "#FFFFFF", "stroke": "#C7D2FE", "text": "#312E81", "font_weight": "600", "rx": 8, "shadow": False},
+            "foundation_bar": {"fill": "#1E40AF", "stroke": "#1E40AF", "text": "#FFFFFF", "font_weight": "600", "rx": 7, "shadow": False},
+            "system_primary": {"fill": "#1D4ED8", "stroke": "#1D4ED8", "text": "#FFFFFF", "font_weight": "700", "rx": 12, "shadow": True},
+            "system_cmdb": {"fill": "#0F766E", "stroke": "#0F766E", "text": "#FFFFFF", "font_weight": "700", "rx": 12, "shadow": True},
+            "system_itsm": {"fill": "#475569", "stroke": "#475569", "text": "#FFFFFF", "font_weight": "700", "rx": 12, "shadow": True},
+            "vm_tile": {"fill": "#F8FAFC", "stroke": "#E2E8F0", "text": "#1E293B", "font_weight": "600", "rx": 10, "shadow": False},
         },
     }
 }
@@ -95,6 +113,18 @@ def render_icon(icon_name: str, cx: float, cy: float, color: str = "#2563EB") ->
             '<rect x="10" y="10" width="13" height="12" rx="2.5" fill="#F8FAFC"/>'
             '</g>'
         )
+    if icon_name == "server":
+        return (
+            f'<g transform="translate({cx - 16:.1f},{cy - 16:.1f})" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="3" y="3" width="26" height="8" rx="2" fill="#EFF6FF"/>'
+            '<rect x="3" y="13" width="26" height="8" rx="2" fill="#EFF6FF"/>'
+            '<rect x="3" y="23" width="26" height="6" rx="2" fill="#EFF6FF"/>'
+            f'<circle cx="7.5" cy="7" r="1.2" fill="{color}" stroke="none"/>'
+            f'<circle cx="7.5" cy="17" r="1.2" fill="{color}" stroke="none"/>'
+            '<line x1="13" y1="7" x2="24" y2="7"/>'
+            '<line x1="13" y1="17" x2="24" y2="17"/>'
+            '</g>'
+        )
     return ""
 
 
@@ -115,6 +145,14 @@ def render_container(el: dict[str, Any], theme: dict[str, Any]) -> str:
     parts = [
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{dash_attr}/>'
     ]
+
+    if style.get("top_band_color"):
+        bh = style.get("top_band_height", 44)
+        bc = style["top_band_color"]
+        parts.append(
+            f'<path d="M {x} {y + rx} Q {x} {y} {x + rx} {y} L {x + w - rx} {y} Q {x + w} {y} {x + w} {y + rx} '
+            f'L {x + w} {y + bh} L {x} {y + bh} Z" fill="{bc}"/>'
+        )
 
     label = el.get("label", "")
     ty = y + style.get("title_offset_y", 29)
@@ -155,7 +193,7 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
     fw = style.get("font_weight", cfg["font_weight"])
     rx = style.get("rx", cfg["rx"])
     font_size = style.get("font_size", 15 if variant != "core_focus" else 16)
-    shadow_attr = ' filter="url(#cardShadow)"' if cfg.get("shadow") else ""
+    shadow_attr = ' filter="url(#cardShadow)"' if style.get("shadow", cfg.get("shadow")) else ""
 
     parts: list[str] = []
 
@@ -173,11 +211,22 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
     icon = style.get("icon")
     label = el.get("label", "")
     if icon:
-        parts.append(render_icon(icon, x + w / 2, y + h * 0.37, color="#2563EB"))
-        parts.append(
-            f'<text x="{x + w / 2}" y="{y + h * 0.78}" text-anchor="middle" dominant-baseline="central" '
-            f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="{fw}" fill="{text_color}">{esc(label)}</text>'
-        )
+        icon_color = style.get("icon_color", "#2563EB")
+        parts.append(render_icon(icon, x + w / 2, y + h * 0.37, color=icon_color))
+        lines = label.split("\n")
+        if len(lines) == 1:
+            parts.append(
+                f'<text x="{x + w / 2}" y="{y + h * 0.78}" text-anchor="middle" dominant-baseline="central" '
+                f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="{fw}" fill="{text_color}">{esc(label)}</text>'
+            )
+        else:
+            line_h = font_size * 1.28
+            start_y = y + h * 0.72 - (len(lines) - 1) * line_h / 2
+            for idx, line in enumerate(lines):
+                parts.append(
+                    f'<text x="{x + w / 2}" y="{start_y + idx * line_h}" text-anchor="middle" dominant-baseline="central" '
+                    f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="{fw}" fill="{text_color}">{esc(line)}</text>'
+                )
     else:
         lines = label.split("\n")
         if len(lines) == 1:
@@ -186,7 +235,7 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
                 f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="{fw}" fill="{text_color}">{esc(label)}</text>'
             )
         else:
-            line_h = font_size * 1.32
+            line_h = font_size * 1.38
             start_y = y + h / 2 - (len(lines) - 1) * line_h / 2
             for idx, line in enumerate(lines):
                 parts.append(
@@ -211,9 +260,29 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
     return "\n  ".join(parts)
 
 
+def render_pill_label(label: str, cx: float, cy: float, width: float | None = None, font_size: int = 13) -> str:
+    lines = label.split("\n")
+    max_chars = max(len(line) for line in lines)
+    w = width if width is not None else max(96, max_chars * (font_size * 0.92) + 22)
+    h = len(lines) * (font_size * 1.45) + 14
+    x = cx - w / 2
+    y = cy - h / 2
+    parts = [
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>'
+    ]
+    line_h = font_size * 1.4
+    start_y = cy - (len(lines) - 1) * line_h / 2
+    for idx, line in enumerate(lines):
+        parts.append(
+            f'<text x="{cx:.1f}" y="{start_y + idx * line_h:.1f}" text-anchor="middle" dominant-baseline="central" '
+            f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="600" fill="#334155">{esc(line)}</text>'
+        )
+    return "\n  ".join(parts)
+
+
 def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
     layout = el.get("layout", {})
-    x, y, w, h = layout["x"], layout["y"], layout["width"], layout["height"]
+    x, y, w, h = layout.get("x", 0), layout.get("y", 0), layout.get("width", 0), layout.get("height", 0)
     style = el.get("style", {})
     kind = style.get("kind", "up_arrow")
     color = style.get("color", theme["arrow_color"])
@@ -260,6 +329,42 @@ def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
             f'<line x1="{cx}" y1="{y + h}" x2="{cx}" y2="{y + 4}" '
             f'stroke="{color}" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowHeadLarge)"/>'
         )
+    elif kind == "bracket":
+        bx = x + w - 4
+        arm = 16
+        parts.append(
+            f'<path d="M {bx} {y + 2} L {bx - arm} {y + 2} Q {bx - arm - 6} {y + 2} {bx - arm - 6} {y + 10} '
+            f'L {bx - arm - 6} {y + h - 10} Q {bx - arm - 6} {y + h - 2} {bx - arm} {y + h - 2} L {bx} {y + h - 2}" '
+            f'fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round"/>'
+        )
+        if label:
+            lines = label.split("\n")
+            font_size = style.get("font_size", 18)
+            line_h = font_size * 1.35
+            start_y = y + h / 2 - (len(lines) - 1) * line_h / 2
+            tx = x + (w - arm - 18) / 2
+            for idx, line in enumerate(lines):
+                parts.append(
+                    f'<text x="{tx:.1f}" y="{start_y + idx * line_h:.1f}" text-anchor="middle" dominant-baseline="central" '
+                    f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="700" fill="#0F172A">{esc(line)}</text>'
+                )
+    elif kind == "polyline":
+        pts = style.get("points", [])
+        if len(pts) >= 2:
+            d = f"M {pts[0][0]} {pts[0][1]} " + " ".join(f"L {p[0]} {p[1]}" for p in pts[1:])
+            m_start = ' marker-start="url(#arrowHead)"' if style.get("bidirectional") else ""
+            m_end = ' marker-end="url(#arrowHead)"'
+            parts.append(
+                f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"{m_start}{m_end}/>'
+            )
+            if label:
+                lp = style.get("label_pos")
+                if lp:
+                    lx, ly = lp[0], lp[1]
+                else:
+                    lx = (pts[0][0] + pts[-1][0]) / 2
+                    ly = (pts[0][1] + pts[-1][1]) / 2
+                parts.append(render_pill_label(label, lx, ly, width=style.get("label_width"), font_size=style.get("font_size", 13)))
     return "\n  ".join(parts)
 
 
@@ -277,7 +382,13 @@ def render_text(el: dict[str, Any], theme: dict[str, Any]) -> str:
     )
 
 
-def render_svg(ir: dict[str, Any], width: int = 1600, height: int | None = None, theme_name: str = "enterprise_blue", show_title: bool = False) -> str:
+def render_svg(
+    ir: dict[str, Any],
+    width: int = 1600,
+    height: int | None = None,
+    theme_name: str = "enterprise_blue",
+    show_title: bool = False,
+) -> str:
     theme = THEMES[theme_name]
     elements = ir.get("elements", [])
 
@@ -287,8 +398,7 @@ def render_svg(ir: dict[str, Any], width: int = 1600, height: int | None = None,
     texts = [e for e in elements if e["type"] == "text"]
 
     def container_order(el: dict[str, Any]) -> int:
-        v = el.get("style", {}).get("variant", "layer")
-        return 1 if v == "sub_group" else 0
+        return int(el.get("style", {}).get("z_index", 1 if el.get("style", {}).get("variant") == "sub_group" else 0))
 
     containers.sort(key=container_order)
 
@@ -327,10 +437,10 @@ def render_svg(ir: dict[str, Any], width: int = 1600, height: int | None = None,
 
     for el in containers:
         svg_lines.append("  " + render_container(el, theme))
-    for el in connectors:
-        svg_lines.append("  " + render_connector(el, theme))
     for el in nodes:
         svg_lines.append("  " + render_node(el, theme))
+    for el in connectors:
+        svg_lines.append("  " + render_connector(el, theme))
     for el in texts:
         svg_lines.append("  " + render_text(el, theme))
 
