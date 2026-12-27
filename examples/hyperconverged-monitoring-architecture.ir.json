@@ -1,0 +1,567 @@
+{
+  "id": "d-monitoring-arch-004",
+  "title": "超融合监控能力功能架构",
+  "source_intent_ids": [
+    "i-monitoring-001"
+  ],
+  "elements": [
+    {
+      "id": "l-scenarios",
+      "type": "container",
+      "label": "应用场景",
+      "layout": {
+        "x": 44,
+        "y": 32,
+        "width": 1512,
+        "height": 88
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#2563EB",
+        "title_offset_y": 50,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "sc-1",
+      "type": "node",
+      "label": "系统地图",
+      "layout": {
+        "x": 216,
+        "y": 50,
+        "width": 206,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sc-2",
+      "type": "node",
+      "label": "故障分析",
+      "layout": {
+        "x": 438,
+        "y": 50,
+        "width": 206,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sc-3",
+      "type": "node",
+      "label": "根因分析",
+      "layout": {
+        "x": 660,
+        "y": 50,
+        "width": 206,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sc-4",
+      "type": "node",
+      "label": "主动拨测",
+      "layout": {
+        "x": 882,
+        "y": 50,
+        "width": 206,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sc-5",
+      "type": "node",
+      "label": "可用性管理",
+      "layout": {
+        "x": 1104,
+        "y": 50,
+        "width": 206,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sc-6",
+      "type": "node",
+      "label": "容量管理",
+      "layout": {
+        "x": 1326,
+        "y": 50,
+        "width": 206,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-viz",
+      "type": "container",
+      "label": "可视化",
+      "layout": {
+        "x": 44,
+        "y": 138,
+        "width": 1512,
+        "height": 134
+      },
+      "style": {
+        "variant": "band_blue",
+        "accent_bar": true,
+        "accent_color": "#1D4ED8",
+        "title_offset_y": 72,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "g-dash",
+      "type": "container",
+      "label": "统一 Dashboard（七大视图）",
+      "layout": {
+        "x": 216,
+        "y": 152,
+        "width": 1316,
+        "height": 106
+      },
+      "style": {
+        "variant": "sub_group",
+        "title_offset_y": 26,
+        "title_color": "#1E3A8A",
+        "title_size": 15
+      }
+    },
+    {
+      "id": "v-1",
+      "type": "node",
+      "label": "资源健康视图",
+      "layout": {
+        "x": 232,
+        "y": 190,
+        "width": 174,
+        "height": 54
+      },
+      "style": {
+        "variant": "header_bar",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "v-2",
+      "type": "node",
+      "label": "事件分析视图",
+      "layout": {
+        "x": 417,
+        "y": 190,
+        "width": 174,
+        "height": 54
+      },
+      "style": {
+        "variant": "header_bar",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "v-3",
+      "type": "node",
+      "label": "拓扑分析视图",
+      "layout": {
+        "x": 602,
+        "y": 190,
+        "width": 174,
+        "height": 54
+      },
+      "style": {
+        "variant": "header_bar",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "v-4",
+      "type": "node",
+      "label": "关联资源视图",
+      "layout": {
+        "x": 787,
+        "y": 190,
+        "width": 174,
+        "height": 54
+      },
+      "style": {
+        "variant": "header_bar",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "v-5",
+      "type": "node",
+      "label": "告警策略视图",
+      "layout": {
+        "x": 972,
+        "y": 190,
+        "width": 174,
+        "height": 54
+      },
+      "style": {
+        "variant": "header_bar",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "v-6",
+      "type": "node",
+      "label": "数据查询视图",
+      "layout": {
+        "x": 1157,
+        "y": 190,
+        "width": 174,
+        "height": 54
+      },
+      "style": {
+        "variant": "header_bar",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "v-7",
+      "type": "node",
+      "label": "自定义\nDashboard",
+      "layout": {
+        "x": 1342,
+        "y": 190,
+        "width": 174,
+        "height": 54
+      },
+      "style": {
+        "variant": "header_bar",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "l-proc",
+      "type": "container",
+      "label": "数据处理",
+      "layout": {
+        "x": 44,
+        "y": 290,
+        "width": 1512,
+        "height": 204
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#1E40AF",
+        "title_offset_y": 108,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "g-data-proc",
+      "type": "container",
+      "label": "统一数据处理",
+      "layout": {
+        "x": 216,
+        "y": 306,
+        "width": 516,
+        "height": 172
+      },
+      "style": {
+        "variant": "sub_group",
+        "title_offset_y": 28,
+        "title_color": "#1E3A8A",
+        "title_size": 15
+      }
+    },
+    {
+      "id": "dp-1",
+      "type": "node",
+      "label": "实时聚合计算",
+      "layout": {
+        "x": 232,
+        "y": 350,
+        "width": 233,
+        "height": 110
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 16,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "dp-2",
+      "type": "node",
+      "label": "聚合加工",
+      "layout": {
+        "x": 483,
+        "y": 350,
+        "width": 233,
+        "height": 110
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 16,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "g-event-proc",
+      "type": "container",
+      "label": "统一事件处理",
+      "layout": {
+        "x": 752,
+        "y": 306,
+        "width": 780,
+        "height": 172
+      },
+      "style": {
+        "variant": "sub_group",
+        "title_offset_y": 28,
+        "title_color": "#1E3A8A",
+        "title_size": 15
+      }
+    },
+    {
+      "id": "ep-1",
+      "type": "node",
+      "label": "告警升级",
+      "layout": {
+        "x": 768,
+        "y": 348,
+        "width": 240,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ep-2",
+      "type": "node",
+      "label": "事件丰富\n基于 CMDB 资源信息",
+      "layout": {
+        "x": 1022,
+        "y": 348,
+        "width": 240,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ep-3",
+      "type": "node",
+      "label": "自动化动作",
+      "layout": {
+        "x": 1276,
+        "y": 348,
+        "width": 240,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ep-4",
+      "type": "node",
+      "label": "告警屏蔽",
+      "layout": {
+        "x": 768,
+        "y": 412,
+        "width": 240,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ep-5",
+      "type": "node",
+      "label": "事件压缩\n基于 CMDB 资源关系",
+      "layout": {
+        "x": 1022,
+        "y": 412,
+        "width": 240,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ep-6",
+      "type": "node",
+      "label": "告警通知",
+      "layout": {
+        "x": 1276,
+        "y": 412,
+        "width": 240,
+        "height": 52
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 15,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-ingest",
+      "type": "container",
+      "label": "数据接入",
+      "layout": {
+        "x": 44,
+        "y": 512,
+        "width": 1512,
+        "height": 236
+      },
+      "style": {
+        "variant": "band_slate",
+        "accent_bar": true,
+        "accent_color": "#0F766E",
+        "title_offset_y": 124,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "in-p1",
+      "type": "node",
+      "label": "指标管理",
+      "layout": {
+        "x": 216,
+        "y": 528,
+        "width": 324,
+        "height": 58
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "in-p2",
+      "type": "node",
+      "label": "指标采集管理",
+      "layout": {
+        "x": 554,
+        "y": 528,
+        "width": 324,
+        "height": 58
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "in-p3",
+      "type": "node",
+      "label": "告警策略管理\n动态阈值、异常预测",
+      "layout": {
+        "x": 892,
+        "y": 528,
+        "width": 324,
+        "height": 58
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "in-enrich",
+      "type": "node",
+      "label": "数据加工\nCMDB 资源信息",
+      "layout": {
+        "x": 216,
+        "y": 600,
+        "width": 1000,
+        "height": 58
+      },
+      "style": {
+        "variant": "portal",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "in-collector",
+      "type": "node",
+      "label": "数据采集器（Metric / Log / Tracing）\nPrometheus、EasyOps Agent、Filebeat …",
+      "layout": {
+        "x": 216,
+        "y": 672,
+        "width": 1000,
+        "height": 60
+      },
+      "style": {
+        "variant": "portal",
+        "font_size": 14
+      }
+    },
+    {
+      "id": "in-thirdparty",
+      "type": "node",
+      "label": "第三方事件接入\n\n事件标准化\nCMDB 资源信息加工",
+      "layout": {
+        "x": 1234,
+        "y": 528,
+        "width": 298,
+        "height": 204
+      },
+      "style": {
+        "variant": "portal",
+        "font_size": 15
+      }
+    },
+    {
+      "id": "bar-infra",
+      "type": "node",
+      "label": "IT 基础设施：服务器、云平台、容器、网络、存储、操作系统、中间件、数据库、服务、应用",
+      "layout": {
+        "x": 44,
+        "y": 766,
+        "width": 1512,
+        "height": 64
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 15,
+        "rx": 12
+      }
+    }
+  ]
+}
