@@ -28,6 +28,7 @@ Observe faithfully -> Audit & confirm -> Author Diagram IR -> Compile SVG -> Vis
   ```
 - Inspect the health report for the target slide(s): typos, duplicate text, isolated/orphan shapes, in-group color highlights, and large embedded static screenshots.
 - Visually inspect the original slide (render via LibreOffice -> PDF -> PNG, or inspect the extracted screenshot directly) so layout intent, visual hierarchy, and non-native arrows are faithfully observed.
+- **Verify Faint & Overlapping Connectors**: Never silently drop faint, dashed, or text-crossing lines as visual noise. Always inspect their exact start/end anchors in the source file (XML/vector/OLE) first, verify their business meaning, and confirm at Step 2 whether to keep, reroute, or remove them.
 
 ### Step 2: Audit & Confirm with the User
 - Summarize your understanding of the diagram structure briefly and list **only genuine issues or ambiguities** (typically 1–4 numbered items):
