@@ -4,9 +4,12 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
+import zipfile
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -101,7 +104,77 @@ def flatten_shapes(shapes: Any, offset_x: int = 0, offset_y: int = 0, group_path
     return items
 
 
-def analyze_slide(slide: Any, slide_num: int, slide_w: float, slide_h: float, filename: str) -> dict[str, Any]:
+def extract_embedded_assets(pptx_path: Path, slide_num: int) -> tuple[list[dict[str, Any]], list[str]]:
+    """Inspect slide rels inside the PPTX ZIP for embedded Visio (.vsdx) OLE objects and legacy WMF/EMF images."""
+    visio_records: list[dict[str, Any]] = []
+    legacy_images: list[str] = []
+    rels_path = f"ppt/slides/_rels/slide{slide_num}.xml.rels"
+    try:
+        with zipfile.ZipFile(pptx_path, "r") as zf:
+            names = set(zf.namelist())
+            if rels_path not in names:
+                return visio_records, legacy_images
+            root = ET.fromstring(zf.read(rels_path))
+            for rel in root:
+                target = rel.attrib.get("Target", "")
+                rel_type = rel.attrib.get("Type", "").lower()
+                if not target:
+                    continue
+                norm_target = str(Path("ppt/slides", target)).replace("\\", "/")
+                parts: list[str] = []
+                for p in norm_target.split("/"):
+                    if p == "..":
+                        if parts:
+                            parts.pop()
+                    elif p and p != ".":
+                        parts.append(p)
+                zip_member = "/".join(parts)
+
+                if zip_member.lower().endswith((".wmf", ".emf")) and zip_member in names:
+                    legacy_images.append(Path(zip_member).name)
+                    continue
+
+                if "oleobject" in rel_type and zip_member in names:
+                    blob = zf.read(zip_member)
+                    if not blob.startswith(b"PK\x03\x04"):
+                        continue
+                    extracted_texts: list[str] = []
+                    seen: set[str] = set()
+                    try:
+                        with zipfile.ZipFile(io.BytesIO(blob), "r") as ole_zip:
+                            page_xmls = sorted(
+                                n for n in ole_zip.namelist()
+                                if n.startswith("visio/pages/page") and n.endswith(".xml")
+                            )
+                            for page_name in page_xmls:
+                                p_root = ET.fromstring(ole_zip.read(page_name))
+                                for elem in p_root.iter():
+                                    tag = elem.tag.rsplit("}", 1)[-1]
+                                    if tag == "Text":
+                                        raw_t = normalize_text("".join(elem.itertext()))
+                                        if raw_t and raw_t not in seen:
+                                            seen.add(raw_t)
+                                            extracted_texts.append(raw_t)
+                    except zipfile.BadZipFile:
+                        continue
+                    if extracted_texts:
+                        visio_records.append({
+                            "embedding": Path(zip_member).name,
+                            "texts": extracted_texts,
+                        })
+    except (zipfile.BadZipFile, ET.ParseError, OSError):
+        pass
+    return visio_records, sorted(set(legacy_images))
+
+
+def analyze_slide(
+    slide: Any,
+    slide_num: int,
+    slide_w: float,
+    slide_h: float,
+    filename: str,
+    pptx_path: Path | None = None,
+) -> dict[str, Any]:
     slide_area = slide_w * slide_h
     raw_items = flatten_shapes(slide.shapes)
     raw_items.sort(key=lambda i: (i["region"]["y"], i["region"]["x"]))
@@ -263,11 +336,59 @@ def analyze_slide(slide: Any, slide_num: int, slide_w: float, slide_h: float, fi
         checks.append({
             "kind": "auxiliary_screenshots",
             "severity": "info",
-            "message": f"本页包含 {len(large_pictures)} 张大尺寸配图/界面截图，重画架构图时通常无需把软件截图画进图内。",
+            "message": f"本页包含 {len(large_pictures)} 张大尺寸配图/产品界面截图；默认应保留真实产品截图并做干净装框，如需替换为矢量示意图须先与用户确认。",
             "evidence_ids": [p["evidence_id"] for p in large_pictures],
         })
     else:
         mode = "native"
+
+    # Check H: Embedded Visio OLE objects (.vsdx inside .bin)
+    if pptx_path is not None:
+        visio_records, legacy_images = extract_embedded_assets(pptx_path, slide_num)
+        for vrec in visio_records:
+            eid = next_id()
+            evidence.append({
+                "id": eid,
+                "type": "context",
+                "source": "embedded_visio",
+                "content": {"embedding": vrec["embedding"], "texts": vrec["texts"]},
+                "confidence": 0.96,
+                "artifact_ref": f"slide-{slide_num}/{vrec['embedding']}",
+                "provenance": {"method": "zipfile+xml", "artifact": filename, "region": {}},
+            })
+            preview = "、".join(vrec["texts"][:8])
+            suffix = f" 等共 {len(vrec['texts'])} 条文字" if len(vrec["texts"]) > 8 else ""
+            checks.append({
+                "kind": "embedded_visio_object",
+                "severity": "info",
+                "message": f"检测到嵌入 Visio 对象（{vrec['embedding']}），已直接解压提取标签：{preview}{suffix}。",
+                "evidence_ids": [eid],
+            })
+        if legacy_images:
+            checks.append({
+                "kind": "wmf_or_emf_images",
+                "severity": "info",
+                "message": f"本页引用了 {len(legacy_images)} 个传统矢量图（{', '.join(legacy_images[:5])}），建议通过高清 PDF 渲染后按区域裁剪以保持比例与清晰度。",
+                "evidence_ids": [],
+            })
+
+    # Check I: Dashed or faint connectors with explicit start/end coordinates
+    dashed_connectors = [
+        i for i in raw_items
+        if ("LINE" in i["shape_type"] or "箭头" in i["name"] or "arrow" in i["name"].lower())
+        and i["line"].get("border_style") == "dashed"
+    ]
+    if dashed_connectors:
+        coords_preview = [
+            f"({c['region']['x']},{c['region']['y']})→({round(c['region']['x'] + c['region']['width'], 3)},{round(c['region']['y'] + c['region']['height'], 3)})"
+            for c in dashed_connectors[:6]
+        ]
+        checks.append({
+            "kind": "faint_or_dashed_connectors",
+            "severity": "warn",
+            "message": f"本页存在 {len(dashed_connectors)} 条虚线连接线（起止坐标：{'; '.join(coords_preview)}），请核实业务含义后再决定保留或删减，切勿静默丢失。",
+            "evidence_ids": [],
+        })
 
     # Check B: Repeated Chinese characters/words (e.g. "管理管理")
     for eid, txt, _ in text_items:
@@ -421,7 +542,7 @@ def main() -> int:
     for idx, slide in enumerate(prs.slides, 1):
         if args.slide is not None and idx != args.slide:
             continue
-        slides_out.append(analyze_slide(slide, idx, slide_w, slide_h, args.pptx_path.name))
+        slides_out.append(analyze_slide(slide, idx, slide_w, slide_h, args.pptx_path.name, pptx_path=args.pptx_path))
 
     report = {
         "source_file": args.pptx_path.name,

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -148,6 +149,69 @@ def render_icon(icon_name: str, cx: float, cy: float, color: str = "#2563EB") ->
             '<path d="M9,12 H13 V6 H17 M13,12 V18 H17"/>'
             '</g>'
         )
+    if icon_name == "equipment":
+        return (
+            f'<g transform="translate({x:.1f},{y:.1f})" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="2.5" y="4" width="21" height="14" rx="2.5" fill="#EFF6FF"/>'
+            '<rect x="6" y="7" width="9" height="6" rx="1" fill="#FFFFFF"/>'
+            f'<circle cx="19" cy="9" r="1.2" fill="{color}" stroke="none"/>'
+            f'<circle cx="19" cy="12.5" r="1.2" fill="{color}" stroke="none"/>'
+            '<line x1="7" y1="21.5" x2="19" y2="21.5"/>'
+            '<line x1="13" y1="18" x2="13" y2="21.5"/>'
+            '</g>'
+        )
+    if icon_name == "storage_box":
+        return (
+            f'<g transform="translate({x:.1f},{y:.1f})" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            '<polygon points="13,3 23,8 23,18 13,23 3,18 3,8" fill="#EFF6FF"/>'
+            '<polyline points="3,8 13,13 23,8"/>'
+            '<line x1="13" y1="13" x2="13" y2="23"/>'
+            '</g>'
+        )
+    if icon_name == "ring":
+        return (
+            f'<g transform="translate({x:.1f},{y:.1f})" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<circle cx="13" cy="13" r="9" fill="#EFF6FF"/>'
+            '<circle cx="13" cy="13" r="4" fill="#FFFFFF"/>'
+            '</g>'
+        )
+    if icon_name == "double_ring":
+        return (
+            f'<g transform="translate({x:.1f},{y:.1f})" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            '<circle cx="9.5" cy="13" r="6.5" fill="#EFF6FF"/>'
+            '<circle cx="9.5" cy="13" r="2.2" fill="#FFFFFF"/>'
+            '<circle cx="16.5" cy="13" r="6.5" fill="#EFF6FF"/>'
+            '<circle cx="16.5" cy="13" r="2.2" fill="#FFFFFF"/>'
+            '</g>'
+        )
+    if icon_name == "grid_tray":
+        return (
+            f'<g transform="translate({x:.1f},{y:.1f})" fill="none" stroke="{color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="3" y="4" width="20" height="18" rx="2" fill="#EFF6FF"/>'
+            '<line x1="9.6" y1="4" x2="9.6" y2="22"/>'
+            '<line x1="16.3" y1="4" x2="16.3" y2="22"/>'
+            '<line x1="3" y1="10" x2="23" y2="10"/>'
+            '<line x1="3" y1="16" x2="23" y2="16"/>'
+            '</g>'
+        )
+    if icon_name == "chip_array":
+        return (
+            f'<g transform="translate({x:.1f},{y:.1f})" fill="none" stroke="{color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="4" y="4" width="18" height="18" rx="2" fill="#EFF6FF"/>'
+            '<rect x="8" y="8" width="4" height="4" rx="0.6" fill="#FFFFFF"/>'
+            '<rect x="14" y="8" width="4" height="4" rx="0.6" fill="#FFFFFF"/>'
+            '<rect x="8" y="14" width="4" height="4" rx="0.6" fill="#FFFFFF"/>'
+            '<rect x="14" y="14" width="4" height="4" rx="0.6" fill="#FFFFFF"/>'
+            '</g>'
+        )
+    if icon_name == "alert_badge":
+        return (
+            f'<g transform="translate({x:.1f},{y:.1f})" fill="none" stroke="{color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+            '<polygon points="13,3 23,21 3,21" fill="#FEF3C7" stroke="#D97706"/>'
+            '<line x1="13" y1="9.5" x2="13" y2="14.5" stroke="#B45309"/>'
+            '<circle cx="13" cy="17.8" r="0.9" fill="#B45309" stroke="none"/>'
+            '</g>'
+        )
     return ""
 
 
@@ -239,6 +303,49 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
         parts.append(
             f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="{r:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.4"{shadow_attr}/>'
         )
+    elif shape_kind == "cylinder":
+        ry = max(5.0, min(11.0, h * 0.16))
+        cx = x + w / 2
+        parts.append(
+            f'<path d="M {x:.1f} {y + ry:.1f} L {x:.1f} {y + h - ry:.1f} '
+            f'A {w / 2:.1f} {ry:.1f} 0 0 0 {x + w:.1f} {y + h - ry:.1f} '
+            f'L {x + w:.1f} {y + ry:.1f} Z" fill="{fill}" stroke="{stroke}" stroke-width="1.4"{shadow_attr}/>'
+        )
+        parts.append(
+            f'<ellipse cx="{cx:.1f}" cy="{y + ry:.1f}" rx="{w / 2:.1f}" ry="{ry:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>'
+        )
+    elif shape_kind == "image_card":
+        cap = style.get("caption", el.get("label", ""))
+        cap_h = 26 if cap else 0
+        img_href = style.get("image_href", "")
+        dark_cap = bool(style.get("dark_caption", False))
+        cap_bg = "#1E293B" if dark_cap else "#F1F5F9"
+        cap_fg = "#FFFFFF" if dark_cap else "#334155"
+        pad = 6
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="#FFFFFF" '
+            f'stroke="{stroke}" stroke-width="1.3"{shadow_attr}/>'
+        )
+        if img_href:
+            iw = max(1, w - pad * 2)
+            ih = max(1, h - cap_h - pad * 2)
+            parts.append(
+                f'<image x="{x + pad}" y="{y + pad}" width="{iw}" height="{ih}" '
+                f'href="{esc(img_href)}" preserveAspectRatio="xMidYMid meet"/>'
+            )
+        if cap:
+            cy_bar = y + h - cap_h
+            parts.append(
+                f'<rect x="{x + 1}" y="{cy_bar}" width="{w - 2}" height="{cap_h - 1}" rx="{max(0, rx - 2)}" fill="{cap_bg}"/>'
+            )
+            parts.append(
+                f'<rect x="{x + 1}" y="{cy_bar}" width="{w - 2}" height="{cap_h * 0.45:.1f}" fill="{cap_bg}"/>'
+            )
+            parts.append(
+                f'<text x="{x + w / 2}" y="{cy_bar + cap_h / 2}" text-anchor="middle" dominant-baseline="central" '
+                f'font-family="{FONT_FAMILY}" font-size="{style.get("font_size", 11.5)}" font-weight="600" fill="{cap_fg}">{esc(cap)}</text>'
+            )
+        return "\n  ".join(parts)
     else:
         parts.append(
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
@@ -404,7 +511,39 @@ def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
                     lx = (pts[0][0] + pts[-1][0]) / 2
                     ly = (pts[0][1] + pts[-1][1]) / 2
                 parts.append(render_pill_label(label, lx, ly, width=style.get("label_width"), font_size=style.get("font_size", 13)))
+    elif kind == "span_bar":
+        fill = style.get("fill", "#EFF6FF")
+        stroke = style.get("stroke", "#93C5FD")
+        tc = style.get("text_color", "#1E3A8A")
+        rx = style.get("rx", min(8, h / 2))
+        sw = style.get("stroke_width", 1.2)
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+        )
+        if label:
+            fs = style.get("font_size", 12)
+            parts.append(
+                f'<text x="{x + w / 2}" y="{y + h / 2}" text-anchor="middle" dominant-baseline="central" '
+                f'font-family="{FONT_FAMILY}" font-size="{fs}" font-weight="600" fill="{tc}">{esc(label)}</text>'
+            )
     return "\n  ".join(parts)
+
+
+def check_readability(ir: dict[str, Any], width: int) -> list[str]:
+    """Emit non-blocking readability warnings for wide canvases with small explicit font sizes."""
+    warnings: list[str] = []
+    if width < 1500:
+        return warnings
+    for el in ir.get("elements", []):
+        style = el.get("style", {})
+        fs = style.get("font_size")
+        if isinstance(fs, (int, float)) and fs < 11:
+            lbl = (el.get("label") or el.get("id", "")).replace("\n", " ")[:24]
+            warnings.append(
+                f"[readability] 画布宽度 {width}px 上「{lbl}」字号为 {fs}px（< 11px），"
+                "建议改用不定宽紧凑排版或拆分为总览+详图。"
+            )
+    return warnings
 
 
 def render_text(el: dict[str, Any], theme: dict[str, Any]) -> str:
@@ -497,6 +636,8 @@ def main() -> int:
     args = parser.parse_args()
 
     ir = json.loads(args.input_ir.read_text(encoding="utf-8"))
+    for w_msg in check_readability(ir, args.width):
+        print(w_msg, file=sys.stderr)
     svg = render_svg(ir, width=args.width, height=args.height, show_title=args.show_title)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(svg, encoding="utf-8")

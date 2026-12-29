@@ -43,8 +43,12 @@ Useful container style options:
 | `object_tile` / `vm_tile` | Soft neutral tile (`#F8FAFC`) | Icon-topped tiles (hosts, subflows, objects) |
 
 Useful node style options:
-- `"shape": "rect" | "diamond" | "circle"` (default `"rect"`).
-- `"icon": "business" | "middleware" | "application" | "database" | "cloud" | "vmware" | "server" | "user_check" | "wrench" | "subflow"`.
+- `"shape": "rect" | "diamond" | "circle" | "cylinder" | "image_card"` (default `"rect"`).
+  - `"cylinder"` — vertical cylinder for warehouses, storage bins, or databases.
+  - `"image_card"` — rounded frame for real product UI screenshots or reference graphics (`"image_href"`, optional `"caption"`, `"dark_caption": true/false`).
+- `"icon"`:
+  - Software & IT: `"business" | "middleware" | "application" | "database" | "cloud" | "vmware" | "server" | "user_check" | "wrench" | "subflow"`.
+  - Industrial & generic schematic: `"equipment" | "storage_box" | "ring" | "double_ring" | "grid_tray" | "chip_array" | "alert_badge"`.
 - `"badge": "核心"` — pill badge on top-right corner.
 - `"font_size": 14`, `"font_weight": "600"`. Use `\n` in `"label"` for multi-line text.
 
@@ -52,7 +56,16 @@ Useful node style options:
 
 - `"kind": "polyline"` — orthogonal or multi-segment routed line using `"points": [[x1, y1], [x2, y2], ...]`.
   - Options: `"color"`, `"stroke_width"`, `"bidirectional": true/false`, `"dashed": true/false`, `"no_arrow": true/false`, `"label_pos": [x, y]`, `"label_width": 138`, `"font_size": 12`.
+- `"kind": "span_bar"` — horizontal pill bar spanning columns in a matrix/timeline (uses `layout.x`, `y`, `width`, `height`, optional `"fill"`, `"stroke"`, `"text_color"`, `"font_size"`).
 - `"kind": "bracket"` — left-facing grouping bracket with centered multi-line label.
 - `"kind": "up_arrow"` — bold upward layer-to-layer arrow.
 - `"kind": "bidirectional_pair"` — parallel two-way horizontal arrows with centered label.
 - `"kind": "cycle"` — dual curved feedback loop with centered label.
+
+## 4. Readability & PPT Evidence Checks
+
+- `renderers/svg_renderer.py` emits a non-blocking stderr warning when a wide canvas (`width >= 1500`) contains elements with `font_size < 11`, prompting a variable-width compact layout or multi-diagram split.
+- `tools/extract_ppt_evidence.py` automatically:
+  - Unpacks embedded Visio OLE objects (`.vsdx` ZIP inside `ppt/embeddings/*.bin`) to extract exact labels.
+  - Reports dashed/faint connectors with start/end coordinates so none are silently dropped.
+  - Flags embedded `.wmf`/`.emf` images (recommend high-DPI PDF render + crop) and reminds to preserve real product UI screenshots by default unless the user confirms replacing them.
