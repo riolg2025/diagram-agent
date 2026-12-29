@@ -29,6 +29,9 @@ Observe faithfully -> Audit & confirm -> Author Diagram IR -> Compile SVG -> Vis
 - Inspect the health report for the target slide(s): typos, duplicate text, isolated/orphan shapes, in-group color highlights, and large embedded static screenshots.
 - Visually inspect the original slide (render via LibreOffice -> PDF -> PNG, or inspect the extracted screenshot directly) so layout intent, visual hierarchy, and non-native arrows are faithfully observed.
 - **Verify Faint & Overlapping Connectors**: Never silently drop faint, dashed, or text-crossing lines as visual noise. Always inspect their exact start/end anchors in the source file (XML/vector/OLE) first, verify their business meaning, and confirm at Step 2 whether to keep, reroute, or remove them.
+- **Preserve Real Product Screenshots by Default**: Embedded real product UI screenshots serve as customer credibility and proof. Default to cleanly cropping and framing them inside unified rounded cards; only replace them with vector wireframes after explicit user confirmation.
+- **Respect Coupled Multi-Panel Units**: Before proposing to split a slide into multiple diagrams, verify whether the panels are linked by shared narrative arrows or progression logic (e.g., 3 pillars of one topic). Keep coupled panels together and align them in a clear reading order.
+- **Projected Readability & Variable-Width Layout**: For dense matrices or wide blueprints, check whether body labels remain legible at standard 16:9 viewing scale. Flag tiny fonts at Step 2 and offer a **variable-width compact layout** (narrow sparse columns, widen dense columns, tighten padding, raise font size) or a natural business-seam split.
 
 ### Step 2: Audit & Confirm with the User
 - Summarize your understanding of the diagram structure briefly and list **only genuine issues or ambiguities** (typically 1–4 numbered items):
