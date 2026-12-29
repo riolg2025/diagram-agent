@@ -35,7 +35,7 @@
 
 ## 真实样本成果展示
 
-以下 7 张图完整覆盖了 6 页真实企业级 PPT 测试样本，全部通过规范校验，并由 `renderers/svg_renderer.py` 确定性渲染生成：
+以下 11 张图覆盖了 **场景 1（6 页真实 PPT 全部 7 张）+ 场景 2（文字与长白皮书 4 张）**，全部通过规范校验，并由 `renderers/svg_renderer.py` 确定性渲染生成：
 
 | 样例名称 | 原图难点与处理亮点 | 标准底稿 | 效果预览 |
 | --- | --- | --- | --- |
@@ -46,6 +46,10 @@
 | **Agent 部署拓扑架构** | 从拥挤的“一页两图”拆分为独立网络拓扑图，清晰区分代理隔离区与直连区 | [agent-deployment-topology.ir.json](examples/agent-deployment-topology.ir.json) | ![Agent 部署拓扑](docs/assets/agent-deployment-topology.svg) |
 | **自动化平台四层引擎架构** | 四层联动、判断菱形、并行分支与分组总线，修正拼写并移除多余孤立箭头 | [automation-engine-architecture.ir.json](examples/automation-engine-architecture.ir.json) | ![自动化引擎架构](docs/assets/automation-engine-architecture.svg) |
 | **DevOps 持续集成/部署流程** | 清理重复节点与孤立图标、剥离右侧界面截图、保留双向流转 | [devops-cicd-flow.ir.json](examples/devops-cicd-flow.ir.json) | ![DevOps CI/CD 流程](docs/assets/devops-cicd-flow.svg) |
+| **diagram-agent 产品架构** | 场景 2 样板：双核心高亮、已落地 Skill 与规划外壳虚线区分 | [diagram-agent-architecture.ir.json](examples/diagram-agent-architecture.ir.json) | ![diagram-agent 架构](docs/assets/diagram-agent-architecture.svg) |
+| **Elevo 产品功能总架构（1/3）** | 长白皮书成套拆图：面向客户的平台全景与双核心卖点 | [elevo-functional-architecture.ir.json](examples/elevo-functional-architecture.ir.json) | ![Elevo 功能总架构](docs/assets/elevo-functional-architecture.svg) |
+| **Elevo AI 编程工程闭环（2/3）** | 面向研发团队：痛点、五步规约闭环、独立验证与 Harness 保障 | [elevo-ai-coding-loop.ir.json](examples/elevo-ai-coding-loop.ir.json) | ![Elevo AI 编程闭环](docs/assets/elevo-ai-coding-loop.svg) |
+| **Elevo 部署与开放生态（3/3）** | 面向技术/运维：容器组件端口、三类插件、MCP 与内网镜像 | [elevo-deployment-ecosystem.ir.json](examples/elevo-deployment-ecosystem.ir.json) | ![Elevo 部署与生态](docs/assets/elevo-deployment-ecosystem.svg) |
 
 ## 快速上手
 
@@ -84,8 +88,8 @@ python3 -m venv .venv
 - **V0.2 可复用 Skill 与画图引擎（当前）**：
   - [x] PPT 自动证据提取与架构图体检器（`tools/extract_ppt_evidence.py`）
   - [x] 企业蓝灰配色体系与通用视觉积木画图引擎（`renderers/svg_renderer.py`）
-  - [x] 完整跑通 6 页测试 PPT、产出 7 张企业级架构/流程图并通过验收（含纯截图还原与一页两图拆分）
+  - [x] 场景 1 & 2 双闭环验收：累计产出 11 张企业级架构/流程图（PPT 旧图重绘 7 张 + 文字/长白皮书成套生图 4 张）
   - [x] 将场景 1 全套工作流封装为标准可复用 Skill（[`skills/diagram-reconstruct/SKILL.md`](skills/diagram-reconstruct/SKILL.md)）
-  - [ ] 封装场景 2 Skill（`diagram-generate`：文字/文档直接生图）
+  - [x] 封装场景 2 Skill（[`skills/diagram-generate/SKILL.md`](skills/diagram-generate/SKILL.md)）：含领域专家推荐与长文档成套拆图规则
 
 更多已确认的产品边界与视觉规范，请查看 [docs/product-decisions.md](docs/product-decisions.md)。

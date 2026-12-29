@@ -36,6 +36,7 @@ Observe faithfully -> Audit & confirm -> Author Diagram IR -> Compile SVG -> Vis
   - Ambiguous color highlights (confirm which nodes are core emphasis).
   - Overloaded slides containing two independent diagrams (propose splitting into two standalone diagrams).
   - Visual normalization (e.g., consolidating spaghetti cross-lines into group buses, converging loud primary colors into Enterprise Blue-Slate).
+- **Adopt the matching domain-expert persona** (e.g., IT operations architect, DevOps engineer, pre-sales lead) and attach **your recommended choice + concise rationale** to every confirmation item—never dump blank multiple-choice questions on the user.
 - **Stop and wait** for user confirmation before authoring the Diagram IR. (Skip only if zero issues or ambiguities exist and the user explicitly requested direct execution.)
 
 ### Step 3: Author & Validate Diagram IR

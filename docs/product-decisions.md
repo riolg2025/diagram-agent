@@ -41,3 +41,10 @@ This document records the product boundaries, workflow rules, and visual design 
 ### Mandatory Visual Inspection Gate
 - Schema validation alone cannot catch label/connector overlaps or cramped typography.
 - Every newly compiled diagram must be rendered to a raster preview and visually inspected before delivery.
+
+### Adopt Domain-Expert Persona & Give Opinionated Recommendations
+- When reading a PPT, screenshot, or document from a specific domain, the agent should adopt the matching domain-expert persona (e.g., pre-sales architect, engineering lead, SRE) and attach an explicit **recommendation + rationale** to every confirmation point rather than dumping blank multiple-choice questions on the user.
+
+### Multi-Diagram Decomposition for Long Documents
+- Never blindly compress a multi-chapter document (such as a product whitepaper) into a single overcrowded diagram.
+- Propose a cohesive **multi-diagram set** (`1 overview + N focused deep-dives`), explaining each diagram's target audience and distinct story before drawing.

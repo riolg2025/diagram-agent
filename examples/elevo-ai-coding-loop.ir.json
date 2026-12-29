@@ -1,0 +1,472 @@
+{
+  "id": "d-elevo-ai-coding-001",
+  "title": "Elevo AI 编程团队级工程闭环",
+  "source_intent_ids": [
+    "i-elevo-ai-coding-001"
+  ],
+  "elements": [
+    {
+      "id": "l-pain",
+      "type": "container",
+      "label": "团队难题",
+      "layout": {
+        "x": 44,
+        "y": 32,
+        "width": 1512,
+        "height": 98
+      },
+      "style": {
+        "variant": "band_slate",
+        "accent_bar": true,
+        "accent_color": "#475569",
+        "title_offset_y": 55,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "pn-1",
+      "type": "node",
+      "label": "超级个体 ≠ 超级团队\n个人方差大，难以整体提效",
+      "layout": {
+        "x": 216,
+        "y": 50,
+        "width": 310,
+        "height": 62
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "pn-2",
+      "type": "node",
+      "label": "人机速率不匹配\nAI 分钟级产出，人小时级审查",
+      "layout": {
+        "x": 550,
+        "y": 50,
+        "width": 310,
+        "height": 62
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "pn-3",
+      "type": "node",
+      "label": "人成了 AI 的发动机\n跨实例搬运上下文与指令",
+      "layout": {
+        "x": 884,
+        "y": 50,
+        "width": 310,
+        "height": 62
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "pn-4",
+      "type": "node",
+      "label": "经验与账留不住\n方法散落脑海，投入难量化",
+      "layout": {
+        "x": 1218,
+        "y": 50,
+        "width": 310,
+        "height": 62
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-loop",
+      "type": "container",
+      "label": "五步工程闭环（Spec-Driven Engineering Loop · 从需求到合入）",
+      "layout": {
+        "x": 44,
+        "y": 154,
+        "width": 1512,
+        "height": 244
+      },
+      "style": {
+        "variant": "band_blue",
+        "accent_bar": true,
+        "accent_color": "#1D4ED8",
+        "title_offset_y": 30,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "st-1",
+      "type": "node",
+      "label": "1. 确认工程上下文\nContext Setup\n仓库 · 基础分支 · 工作分支",
+      "layout": {
+        "x": 80,
+        "y": 208,
+        "width": 256,
+        "height": 96
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "st-2",
+      "type": "node",
+      "label": "2. 四份规约逐份确认\nSpec Driven (SDD)\n需求 / 方案 / 实现 / 测试",
+      "layout": {
+        "x": 376,
+        "y": 208,
+        "width": 256,
+        "height": 96
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "人工关口",
+        "font_size": 13,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "st-3",
+      "type": "node",
+      "label": "3. 隔离副本执行\nWorktree Sandbox\n独立分支开发 · 运行测试",
+      "layout": {
+        "x": 672,
+        "y": 208,
+        "width": 256,
+        "height": 96
+      },
+      "style": {
+        "variant": "teal_header",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "st-4",
+      "type": "node",
+      "label": "4. 独立验证核验\nIndependent QA\n按测试计划 · 可复现证据",
+      "layout": {
+        "x": 968,
+        "y": 208,
+        "width": 256,
+        "height": 96
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "独立 AI",
+        "font_size": 13,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "st-5",
+      "type": "node",
+      "label": "5. 人工评审与合入\nMR Human Review\n不直接改主干 · 留痕可查",
+      "layout": {
+        "x": 1264,
+        "y": 208,
+        "width": 256,
+        "height": 96
+      },
+      "style": {
+        "variant": "portal",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "cs-1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [336, 256],
+          [369, 256]
+        ]
+      }
+    },
+    {
+      "id": "cs-2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [636, 256],
+          [668, 256]
+        ]
+      }
+    },
+    {
+      "id": "cs-3",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "points": [
+          [928, 256],
+          [961, 256]
+        ]
+      }
+    },
+    {
+      "id": "cs-4",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [1228, 256],
+          [1260, 256]
+        ]
+      }
+    },
+    {
+      "id": "wf-1",
+      "type": "node",
+      "label": "需求开发工作流（新功能 / 改造 / 重构）",
+      "layout": {
+        "x": 80,
+        "y": 328,
+        "width": 456,
+        "height": 46
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "wf-2",
+      "type": "node",
+      "label": "Bug 修复工作流（定向定位与回归验证）",
+      "layout": {
+        "x": 572,
+        "y": 328,
+        "width": 456,
+        "height": 46
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "wf-3",
+      "type": "node",
+      "label": "轻量优化工作流（低风险小步迭代）",
+      "layout": {
+        "x": 1064,
+        "y": 328,
+        "width": 456,
+        "height": 46
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-guard",
+      "type": "container",
+      "label": "三大保障",
+      "layout": {
+        "x": 44,
+        "y": 422,
+        "width": 1512,
+        "height": 138
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#0F766E",
+        "title_offset_y": 74,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "gd-1",
+      "type": "node",
+      "label": "Harness 施工环境\n规约模板 + 项目上下文 + 自动化测试\n让 AI 产出质量可控、可预期",
+      "layout": {
+        "x": 216,
+        "y": 442,
+        "width": 422,
+        "height": 98
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "gd-2",
+      "type": "node",
+      "label": "环境隔离与代码交付\n独立 Worktree 与专用分支开发\nGitLab / GitHub / Gitea MR 交付",
+      "layout": {
+        "x": 661,
+        "y": 442,
+        "width": 422,
+        "height": 98
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "gd-3",
+      "type": "node",
+      "label": "分阶段模型与过程可视\n方案 / 实现 / 验证 / 评审可配不同模型\n时间线 · 文件差异 · Token 消耗全可查",
+      "layout": {
+        "x": 1106,
+        "y": 442,
+        "width": 422,
+        "height": 98
+      },
+      "style": {
+        "variant": "indigo_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-method",
+      "type": "container",
+      "label": "方法论底座",
+      "layout": {
+        "x": 44,
+        "y": 584,
+        "width": 1512,
+        "height": 112
+      },
+      "style": {
+        "variant": "tech_layer",
+        "accent_bar": true,
+        "accent_color": "#334155",
+        "title_offset_y": 62,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "m-1",
+      "type": "node",
+      "label": "SDD 规约驱动\n先审方案，拦截方向偏差",
+      "layout": {
+        "x": 216,
+        "y": 604,
+        "width": 310,
+        "height": 72
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "m-2",
+      "type": "node",
+      "label": "HITL 人在环路\n低频高杠杆的关键决策",
+      "layout": {
+        "x": 550,
+        "y": 604,
+        "width": 310,
+        "height": 72
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "m-3",
+      "type": "node",
+      "label": "Loop Engineering\n发现 · 交付 · 验证 · 持久化 · 调度",
+      "layout": {
+        "x": 884,
+        "y": 604,
+        "width": 310,
+        "height": 72
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "m-4",
+      "type": "node",
+      "label": "团队资产定位\n发工具是支出，建能力才是资产",
+      "layout": {
+        "x": 1218,
+        "y": 604,
+        "width": 310,
+        "height": 72
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "c-v1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [872, 130],
+          [872, 150]
+        ]
+      }
+    },
+    {
+      "id": "c-v2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "bidirectional": true,
+        "points": [
+          [872, 398],
+          [872, 418]
+        ]
+      }
+    },
+    {
+      "id": "c-v3",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#334155",
+        "points": [
+          [872, 560],
+          [872, 580]
+        ]
+      }
+    }
+  ]
+}

@@ -46,6 +46,10 @@ All examples below are validated against `schemas/diagram-ir.schema.json` and co
 | **Agent Deployment Topology** | Split from a crowded 2-in-1 slide into an independent network topology | [agent-deployment-topology.ir.json](examples/agent-deployment-topology.ir.json) | ![Agent Topology](docs/assets/agent-deployment-topology.svg) |
 | **Automation Engine Architecture** | Split 4-layer engine with decision diamonds, parallel flows, and group buses | [automation-engine-architecture.ir.json](examples/automation-engine-architecture.ir.json) | ![Automation Engine](docs/assets/automation-engine-architecture.svg) |
 | **DevOps CI/CD Flow** | Duplicate nodes, orphan icon, mixed flow and UI screenshots | [devops-cicd-flow.ir.json](examples/devops-cicd-flow.ir.json) | ![DevOps CI/CD](docs/assets/devops-cicd-flow.svg) |
+| **diagram-agent Product Architecture** | Text-to-diagram pilot: dual core highlight, shipped vs. planned shells | [diagram-agent-architecture.ir.json](examples/diagram-agent-architecture.ir.json) | ![diagram-agent Architecture](docs/assets/diagram-agent-architecture.svg) |
+| **Elevo Functional Architecture (1/3)** | Long whitepaper -> multi-diagram set: customer-facing overview | [elevo-functional-architecture.ir.json](examples/elevo-functional-architecture.ir.json) | ![Elevo Overview](docs/assets/elevo-functional-architecture.svg) |
+| **Elevo AI Coding Engineering Loop (2/3)** | Team pain points, 5-step SDD loop, independent QA & Harness | [elevo-ai-coding-loop.ir.json](examples/elevo-ai-coding-loop.ir.json) | ![Elevo AI Coding Loop](docs/assets/elevo-ai-coding-loop.svg) |
+| **Elevo Deployment & Ecosystem (3/3)** | Containerized runtime, ports, plugins, MCP & offline RoXillo mirror | [elevo-deployment-ecosystem.ir.json](examples/elevo-deployment-ecosystem.ir.json) | ![Elevo Deployment](docs/assets/elevo-deployment-ecosystem.svg) |
 
 ## Quick Start
 
@@ -104,7 +108,8 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 ├── examples/                    # Real-world validated Diagram IR examples
 ├── knowledge/
 ├── skills/
-│   └── diagram-reconstruct/     # Reusable Agent Skill (SKILL.md + visual primitives guide)
+│   ├── diagram-reconstruct/     # Scenario 1 Skill: PPTX/screenshot -> clean diagram
+│   └── diagram-generate/        # Scenario 2 Skill: text/long doc -> single or multi-diagram set
 └── benchmark/
 ```
 
@@ -114,6 +119,6 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 - **V0.2 Working Skill & Engine (Active)**:
   - [x] PPTX evidence extractor & automated diagram health checker (`tools/extract_ppt_evidence.py`)
   - [x] Deterministic SVG renderer with unified visual building blocks (`renderers/svg_renderer.py`)
-  - [x] 7 real-world enterprise diagram examples reconstructed and validated across a full 6-slide test deck (including pure-screenshot reconstruction and 2-in-1 slide splitting)
+  - [x] 11 real-world enterprise diagrams validated & rendered (7 from Scenario 1 full 6-slide PPTX + 4 from Scenario 2 text/whitepaper multi-diagram sets)
   - [x] Packaged Scenario 1 workflow as a reusable Agent Skill (`skills/diagram-reconstruct/SKILL.md`)
-  - [ ] Scenario 2 Skill (`diagram-generate`: Text / Document -> Diagram IR -> SVG/PNG)
+  - [x] Packaged Scenario 2 workflow as a reusable Agent Skill (`skills/diagram-generate/SKILL.md`) with domain-expert recommendations & multi-diagram decomposition

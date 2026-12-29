@@ -1,0 +1,390 @@
+{
+  "id": "d-elevo-deploy-eco-001",
+  "title": "Elevo 企业级部署与开放生态架构",
+  "source_intent_ids": [
+    "i-elevo-deploy-eco-001"
+  ],
+  "elements": [
+    {
+      "id": "l-access",
+      "type": "container",
+      "label": "接入与认证",
+      "layout": {
+        "x": 44,
+        "y": 32,
+        "width": 1512,
+        "height": 100
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#2563EB",
+        "title_offset_y": 55,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "ac-1",
+      "type": "node",
+      "label": "Web 控制台 (React SPA)\n经 Nginx SSL 终止与反向代理",
+      "layout": {
+        "x": 216,
+        "y": 50,
+        "width": 422,
+        "height": 64
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ac-2",
+      "type": "node",
+      "label": "企业 SSO 单点登录 (elevoone :8080)\nOIDC / SAML 2.0 · 多 IdP 兼容",
+      "layout": {
+        "x": 661,
+        "y": 50,
+        "width": 422,
+        "height": 64
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ac-3",
+      "type": "node",
+      "label": "IM 机器人与 API 接入\n钉钉 / 飞书 (Webhook / Stream) · Bearer Key",
+      "layout": {
+        "x": 1106,
+        "y": 50,
+        "width": 422,
+        "height": 64
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-k8s",
+      "type": "container",
+      "label": "容器化平台服务层（Docker Compose / Kubernetes 多副本 HA · 支持离线部署）",
+      "layout": {
+        "x": 44,
+        "y": 156,
+        "width": 1512,
+        "height": 204
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "title_offset_y": 30,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "sv-1",
+      "type": "node",
+      "label": "elevo-service (:3010)\n平台核心 API 与业务编排",
+      "layout": {
+        "x": 80,
+        "y": 202,
+        "width": 342,
+        "height": 70
+      },
+      "style": {
+        "variant": "portal",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sv-2",
+      "type": "node",
+      "label": "agent-service (:3020)\nAgent 运行时与沙箱编排",
+      "layout": {
+        "x": 446,
+        "y": 202,
+        "width": 342,
+        "height": 70
+      },
+      "style": {
+        "variant": "teal_header",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sv-3",
+      "type": "node",
+      "label": "Cortexa (:8332)\nAI Agent 核心调度引擎",
+      "layout": {
+        "x": 812,
+        "y": 202,
+        "width": 342,
+        "height": 70
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心引擎",
+        "font_size": 14,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "sv-4",
+      "type": "node",
+      "label": "Sandbox Pods (K8s)\n每会话独立隔离执行环境",
+      "layout": {
+        "x": 1178,
+        "y": 202,
+        "width": 342,
+        "height": 70
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "st-pg",
+      "type": "node",
+      "label": "PostgreSQL (:5432)  ·  主业务数据库",
+      "layout": {
+        "x": 80,
+        "y": 290,
+        "width": 464,
+        "height": 50
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "st-rd",
+      "type": "node",
+      "label": "Redis  ·  缓存与会话状态",
+      "layout": {
+        "x": 568,
+        "y": 290,
+        "width": 464,
+        "height": 50
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "st-fs",
+      "type": "node",
+      "label": "RustFS (:9000)  ·  对象存储 (RWX 共享存储)",
+      "layout": {
+        "x": 1056,
+        "y": 290,
+        "width": 464,
+        "height": 50
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-eco",
+      "type": "container",
+      "label": "开放生态",
+      "layout": {
+        "x": 44,
+        "y": 384,
+        "width": 1512,
+        "height": 138
+      },
+      "style": {
+        "variant": "band_teal",
+        "accent_bar": true,
+        "accent_color": "#0F766E",
+        "title_offset_y": 74,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "pl-1",
+      "type": "node",
+      "label": "三类插件体系（elevo.json）\nPlugin (AI 扩展) · Extension (UI) · App (应用)\nZIP 上传 · 安全扫描状态校验",
+      "layout": {
+        "x": 216,
+        "y": 404,
+        "width": 422,
+        "height": 98
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "pl-2",
+      "type": "node",
+      "label": "MCP 工具与平台 SDK\nPlugin SDK / Config SDK · 平台工具\nask_human · present_result · Token Exchange",
+      "layout": {
+        "x": 661,
+        "y": 404,
+        "width": 422,
+        "height": 98
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "pl-3",
+      "type": "node",
+      "label": "插件市场与内网镜像 (RoXillo)\n直连官方市场 / 内网 roxillo-mirror\n定时增量同步 · 离线环境可用",
+      "layout": {
+        "x": 1106,
+        "y": 404,
+        "width": 422,
+        "height": 98
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-ext",
+      "type": "container",
+      "label": "外部系统",
+      "layout": {
+        "x": 44,
+        "y": 546,
+        "width": 1512,
+        "height": 108
+      },
+      "style": {
+        "variant": "band_slate",
+        "accent_bar": true,
+        "accent_color": "#475569",
+        "title_offset_y": 60,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "ex-1",
+      "type": "node",
+      "label": "协作与办公\nSlack / 钉钉 / 飞书 / 企微",
+      "layout": {
+        "x": 216,
+        "y": 566,
+        "width": 310,
+        "height": 68
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ex-2",
+      "type": "node",
+      "label": "邮件日历与知识\nGmail / 腾讯邮 / 日历 / Notion",
+      "layout": {
+        "x": 550,
+        "y": 566,
+        "width": 310,
+        "height": 68
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ex-3",
+      "type": "node",
+      "label": "运维与云平台\nEasyOps / SkyWalking / AWS / 阿里云",
+      "layout": {
+        "x": 884,
+        "y": 566,
+        "width": 310,
+        "height": 68
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ex-4",
+      "type": "node",
+      "label": "代码源与自定义\nGitLab / GitHub / Gitea / 自定义 MCP",
+      "layout": {
+        "x": 1218,
+        "y": 566,
+        "width": 310,
+        "height": 68
+      },
+      "style": {
+        "variant": "external",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "c-d1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [872, 132],
+          [872, 152]
+        ]
+      }
+    },
+    {
+      "id": "c-d2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "bidirectional": true,
+        "points": [
+          [872, 360],
+          [872, 380]
+        ]
+      }
+    },
+    {
+      "id": "c-d3",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "bidirectional": true,
+        "points": [
+          [872, 522],
+          [872, 542]
+        ]
+      }
+    }
+  ]
+}

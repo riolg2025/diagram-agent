@@ -1,0 +1,476 @@
+{
+  "id": "d-elevo-func-arch-001",
+  "title": "Elevo 产品功能架构（面向客户）",
+  "source_intent_ids": [
+    "i-elevo-func-arch-001"
+  ],
+  "elements": [
+    {
+      "id": "l-channels",
+      "type": "container",
+      "label": "交互入口",
+      "layout": {
+        "x": 44,
+        "y": 32,
+        "width": 1512,
+        "height": 110
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#2563EB",
+        "title_offset_y": 62,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "ch-1",
+      "type": "node",
+      "label": "AI 助手对话 (AI Copilot)\n@提及上下文 · 快捷指令 · ask_human",
+      "layout": {
+        "x": 216,
+        "y": 50,
+        "width": 310,
+        "height": 74
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ch-2",
+      "type": "node",
+      "label": "数字人 / 分身 (Digital Twin)\n独立数字人 · 空间数字分身",
+      "layout": {
+        "x": 550,
+        "y": 50,
+        "width": 310,
+        "height": 74
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ch-3",
+      "type": "node",
+      "label": "IM 机器人 (IM Bots)\n钉钉 / 飞书 · 多数字员工路由",
+      "layout": {
+        "x": 884,
+        "y": 50,
+        "width": 310,
+        "height": 74
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ch-4",
+      "type": "node",
+      "label": "多形态工作空间 (Workspaces)\n通用协作 · WebIDE · 知识库",
+      "layout": {
+        "x": 1218,
+        "y": 50,
+        "width": 310,
+        "height": 74
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-apps",
+      "type": "container",
+      "label": "业务应用",
+      "layout": {
+        "x": 44,
+        "y": 164,
+        "width": 1512,
+        "height": 150
+      },
+      "style": {
+        "variant": "band_slate",
+        "accent_bar": true,
+        "accent_color": "#0F766E",
+        "title_offset_y": 80,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "g-coding",
+      "type": "container",
+      "label": "标杆应用：AI 编程（AI Coding · 团队级软件工厂）",
+      "layout": {
+        "x": 216,
+        "y": 180,
+        "width": 820,
+        "height": 118
+      },
+      "style": {
+        "variant": "sub_group",
+        "title_offset_y": 28,
+        "title_size": 15,
+        "title_color": "#1E3A8A"
+      }
+    },
+    {
+      "id": "cd-1",
+      "type": "node",
+      "label": "1. 规约确认\nSpec Driven (SDD)",
+      "layout": {
+        "x": 234,
+        "y": 222,
+        "width": 172,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "cd-2",
+      "type": "node",
+      "label": "2. 隔离执行\nWorktree Sandbox",
+      "layout": {
+        "x": 438,
+        "y": 222,
+        "width": 172,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "cd-3",
+      "type": "node",
+      "label": "3. 独立验证\nIndependent QA",
+      "layout": {
+        "x": 642,
+        "y": 222,
+        "width": 172,
+        "height": 58
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "cd-4",
+      "type": "node",
+      "label": "4. MR 合入\nHuman Review",
+      "layout": {
+        "x": 846,
+        "y": 222,
+        "width": 172,
+        "height": 58
+      },
+      "style": {
+        "variant": "teal_header",
+        "font_size": 13,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "c-cd1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [406, 251],
+          [432, 251]
+        ]
+      }
+    },
+    {
+      "id": "c-cd2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [610, 251],
+          [636, 251]
+        ]
+      }
+    },
+    {
+      "id": "c-cd3",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "points": [
+          [814, 251],
+          [840, 251]
+        ]
+      }
+    },
+    {
+      "id": "ap-auto",
+      "type": "node",
+      "label": "自动化运转 (Automation)\n定时任务 (Cron / 周期) · Webhook 事件驱动",
+      "layout": {
+        "x": 1058,
+        "y": 180,
+        "width": 470,
+        "height": 53
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ap-custom",
+      "type": "node",
+      "label": "企业定制应用 (Custom Apps & Extensions)\n领域专属工作空间 · UI 扩展 · 全屏应用",
+      "layout": {
+        "x": 1058,
+        "y": 245,
+        "width": 470,
+        "height": 53
+      },
+      "style": {
+        "variant": "indigo_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-core",
+      "type": "container",
+      "label": "核心能力",
+      "layout": {
+        "x": 44,
+        "y": 338,
+        "width": 1512,
+        "height": 150
+      },
+      "style": {
+        "variant": "band_blue",
+        "accent_bar": true,
+        "accent_color": "#1D4ED8",
+        "title_offset_y": 80,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "co-context",
+      "type": "node",
+      "label": "组织上下文（Organization Context）\n动态 / 静态 / 任务上下文 · 知识图谱 · Agentic Search\n核心公式：AI 价值 = AI 能力 × 组织上下文²",
+      "layout": {
+        "x": 216,
+        "y": 357,
+        "width": 544,
+        "height": 112
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心资产",
+        "font_size": 14,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "co-ws",
+      "type": "node",
+      "label": "工作空间管理（Workspace）\n文件上下文 · 多视图任务 · 人机团队协作\nGit 仓库同步 · 环境变量隔离",
+      "layout": {
+        "x": 784,
+        "y": 357,
+        "width": 360,
+        "height": 112
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "co-hitl",
+      "type": "node",
+      "label": "人机协同治理（HITL & Approval）\n工具审批（Once / Always / Reject）\n权限分级（无工具 / 只读 / 读写）",
+      "layout": {
+        "x": 1168,
+        "y": 357,
+        "width": 360,
+        "height": 112
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-runtime",
+      "type": "container",
+      "label": "核心引擎",
+      "layout": {
+        "x": 44,
+        "y": 512,
+        "width": 1512,
+        "height": 124
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#1D4ED8",
+        "title_offset_y": 67,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "rt-os",
+      "type": "node",
+      "label": "Cortexa AgentOS（AI Agent Operating System）\n智能调度 (Dynamic Planning)  ·  分层上下文 (Tiered Context)  ·  人机协同反馈 (HITL)  ·  模型无关 (Multi-LLM)  ·  开放生态 (MCP)",
+      "layout": {
+        "x": 216,
+        "y": 530,
+        "width": 1312,
+        "height": 88
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心引擎",
+        "font_size": 15,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "l-eco",
+      "type": "container",
+      "label": "生态底座",
+      "layout": {
+        "x": 44,
+        "y": 660,
+        "width": 1512,
+        "height": 132
+      },
+      "style": {
+        "variant": "tech_layer",
+        "accent_bar": true,
+        "accent_color": "#334155",
+        "title_offset_y": 71,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "ec-1",
+      "type": "node",
+      "label": "连接器与 MCP 生态 (Connectors & MCP)\nSlack / 钉钉 / 飞书 / 企微 / Gmail / Notion\nEasyOps / SkyWalking / 云服务 / 自定义 MCP",
+      "layout": {
+        "x": 216,
+        "y": 678,
+        "width": 422,
+        "height": 96
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ec-2",
+      "type": "node",
+      "label": "插件体系与市场 (Plugin & RoXillo)\nAI 扩展 (Plugin) · UI 扩展 · 全屏应用 (App)\n官方市场 / 内网 Mirror · 安全扫描",
+      "layout": {
+        "x": 661,
+        "y": 678,
+        "width": 422,
+        "height": 96
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "ec-3",
+      "type": "node",
+      "label": "企业级安全与底座 (Enterprise Ready)\n组织 RBAC · SSO (OIDC / SAML 2.0) · API 密钥\n加密存储 · 私有化 / 离线部署 (Docker / K8s)",
+      "layout": {
+        "x": 1106,
+        "y": 678,
+        "width": 422,
+        "height": 96
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "c-12",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [872, 142],
+          [872, 160]
+        ]
+      }
+    },
+    {
+      "id": "c-23",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [872, 314],
+          [872, 334]
+        ]
+      }
+    },
+    {
+      "id": "c-34",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "bidirectional": true,
+        "points": [
+          [872, 488],
+          [872, 508]
+        ]
+      }
+    },
+    {
+      "id": "c-45",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#334155",
+        "bidirectional": true,
+        "points": [
+          [872, 636],
+          [872, 656]
+        ]
+      }
+    }
+  ]
+}
