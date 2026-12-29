@@ -1,0 +1,540 @@
+{
+  "id": "d-diagram-agent-arch-001",
+  "title": "diagram-agent 产品架构与核心工作流",
+  "source_intent_ids": [
+    "i-diagram-agent-arch-001"
+  ],
+  "elements": [
+    {
+      "id": "l-shells",
+      "type": "container",
+      "label": "交互形态",
+      "layout": {
+        "x": 44,
+        "y": 32,
+        "width": 1512,
+        "height": 116
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#2563EB",
+        "title_offset_y": 64,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "sh-skill",
+      "type": "node",
+      "label": "可复用技能包（Agent Skill）\ndiagram-reconstruct / diagram-generate",
+      "layout": {
+        "x": 216,
+        "y": 54,
+        "width": 392,
+        "height": 72
+      },
+      "style": {
+        "variant": "teal_header",
+        "badge": "已落地",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sh-agent-zone",
+      "type": "container",
+      "label": "独立智能体（Standalone Agent）",
+      "layout": {
+        "x": 636,
+        "y": 52,
+        "width": 424,
+        "height": 76
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "fill": "#F8FAFC",
+        "stroke": "#94A3B8",
+        "title_align": "center",
+        "title_offset_y": 32,
+        "title_size": 15,
+        "title_color": "#334155",
+        "z_index": 2
+      }
+    },
+    {
+      "id": "sh-agent-sub",
+      "type": "text",
+      "label": "规划中 · Web / 桌面端对话式交互",
+      "layout": {
+        "x": 848,
+        "y": 108
+      },
+      "style": {
+        "anchor": "middle",
+        "font_size": 13,
+        "font_weight": "500",
+        "color": "#64748B"
+      }
+    },
+    {
+      "id": "sh-plugin-zone",
+      "type": "container",
+      "label": "软件内嵌插件（Office / Figma Plugin）",
+      "layout": {
+        "x": 1088,
+        "y": 52,
+        "width": 424,
+        "height": 76
+      },
+      "style": {
+        "variant": "dashed_zone",
+        "fill": "#F8FAFC",
+        "stroke": "#94A3B8",
+        "title_align": "center",
+        "title_offset_y": 32,
+        "title_size": 15,
+        "title_color": "#334155",
+        "z_index": 2
+      }
+    },
+    {
+      "id": "sh-plugin-sub",
+      "type": "text",
+      "label": "规划中 · PPT 内一键重绘与回填",
+      "layout": {
+        "x": 1300,
+        "y": 108
+      },
+      "style": {
+        "anchor": "middle",
+        "font_size": 13,
+        "font_weight": "500",
+        "color": "#64748B"
+      }
+    },
+    {
+      "id": "l-scenarios",
+      "type": "container",
+      "label": "核心场景",
+      "layout": {
+        "x": 44,
+        "y": 172,
+        "width": 1512,
+        "height": 104
+      },
+      "style": {
+        "variant": "band_slate",
+        "accent_bar": true,
+        "accent_color": "#0F766E",
+        "title_offset_y": 57,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "sc-1",
+      "type": "node",
+      "label": "场景 1：旧图理解与规范重绘（Legacy Reconstruction）\nPPTX 架构图 / 流程图 / 拓扑图 / 静态截图",
+      "layout": {
+        "x": 216,
+        "y": 190,
+        "width": 636,
+        "height": 68
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "sc-2",
+      "type": "node",
+      "label": "场景 2：文字 / 文档直接生图（Text to Diagram）\n产品方案 / 设计文档 / 业务需求描述",
+      "layout": {
+        "x": 876,
+        "y": 190,
+        "width": 636,
+        "height": 68
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-pipeline",
+      "type": "container",
+      "label": "证据驱动工作流（Evidence-Grounded Pipeline）",
+      "layout": {
+        "x": 44,
+        "y": 302,
+        "width": 1512,
+        "height": 166
+      },
+      "style": {
+        "variant": "band_blue",
+        "accent_bar": true,
+        "accent_color": "#1D4ED8",
+        "title_offset_y": 30,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "p-1",
+      "type": "node",
+      "label": "1. 忠实观察与提取\nObserve & Extract",
+      "layout": {
+        "x": 102,
+        "y": 354,
+        "width": 196,
+        "height": 86
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "p-2",
+      "type": "node",
+      "label": "2. 自动体检与推断\nAudit & Infer",
+      "layout": {
+        "x": 342,
+        "y": 354,
+        "width": 196,
+        "height": 86
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "p-3",
+      "type": "node",
+      "label": "3. 人工确认闸门\nClarification Gate",
+      "layout": {
+        "x": 582,
+        "y": 354,
+        "width": 196,
+        "height": 86
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心",
+        "font_size": 14,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "p-4",
+      "type": "node",
+      "label": "4. 标准设计底稿\nDiagram IR",
+      "layout": {
+        "x": 822,
+        "y": 354,
+        "width": 196,
+        "height": 86
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心",
+        "font_size": 14,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "p-5",
+      "type": "node",
+      "label": "5. 确定性画图引擎\nSVG Renderer",
+      "layout": {
+        "x": 1062,
+        "y": 354,
+        "width": 196,
+        "height": 86
+      },
+      "style": {
+        "variant": "core_focus",
+        "badge": "核心",
+        "font_size": 14,
+        "font_weight": "700"
+      }
+    },
+    {
+      "id": "p-6",
+      "type": "node",
+      "label": "6. 视觉目检交付\nVisual QA",
+      "layout": {
+        "x": 1302,
+        "y": 354,
+        "width": 196,
+        "height": 86
+      },
+      "style": {
+        "variant": "sub_card",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "cp-1",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [298, 397],
+          [336, 397]
+        ]
+      }
+    },
+    {
+      "id": "cp-2",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [538, 397],
+          [576, 397]
+        ]
+      }
+    },
+    {
+      "id": "cp-3",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [778, 397],
+          [816, 397]
+        ]
+      }
+    },
+    {
+      "id": "cp-4",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [1018, 397],
+          [1056, 397]
+        ]
+      }
+    },
+    {
+      "id": "cp-5",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [1258, 397],
+          [1296, 397]
+        ]
+      }
+    },
+    {
+      "id": "l-kernel",
+      "type": "container",
+      "label": "稳定内核与规范（Stable Kernel）",
+      "layout": {
+        "x": 44,
+        "y": 494,
+        "width": 1512,
+        "height": 124
+      },
+      "style": {
+        "variant": "tech_layer",
+        "accent_bar": true,
+        "accent_color": "#334155",
+        "title_offset_y": 30,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "k-1",
+      "type": "node",
+      "label": "结构规范契约（JSON Schemas）\nEvidence / IR / Validation",
+      "layout": {
+        "x": 80,
+        "y": 540,
+        "width": 342,
+        "height": 58
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "k-2",
+      "type": "node",
+      "label": "PPT 拆解与体检器\nextract_ppt_evidence.py",
+      "layout": {
+        "x": 446,
+        "y": 540,
+        "width": 342,
+        "height": 58
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "k-3",
+      "type": "node",
+      "label": "确定性画图引擎\nsvg_renderer.py",
+      "layout": {
+        "x": 812,
+        "y": 540,
+        "width": 342,
+        "height": 58
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "k-4",
+      "type": "node",
+      "label": "通用视觉积木与配色体系\nEnterprise Blue-Slate",
+      "layout": {
+        "x": 1178,
+        "y": 540,
+        "width": 342,
+        "height": 58
+      },
+      "style": {
+        "variant": "tech",
+        "font_size": 13,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "l-out",
+      "type": "container",
+      "label": "交付产物",
+      "layout": {
+        "x": 44,
+        "y": 642,
+        "width": 1512,
+        "height": 96
+      },
+      "style": {
+        "variant": "layer",
+        "accent_bar": true,
+        "accent_color": "#0F766E",
+        "title_offset_y": 53,
+        "title_size": 16
+      }
+    },
+    {
+      "id": "o-1",
+      "type": "node",
+      "label": "高清矢量图（SVG）\n无损缩放 · 可直接嵌入 PPT / 文档",
+      "layout": {
+        "x": 216,
+        "y": 658,
+        "width": 412,
+        "height": 64
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "o-2",
+      "type": "node",
+      "label": "高清位图（PNG）\n所见即所得 · 便于汇报与分享",
+      "layout": {
+        "x": 656,
+        "y": 658,
+        "width": 412,
+        "height": 64
+      },
+      "style": {
+        "variant": "standard",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "o-3",
+      "type": "node",
+      "label": "AI 可编辑设计底稿（*.ir.json）\n结构稳定 · 支持后续对话持续修改",
+      "layout": {
+        "x": 1096,
+        "y": 658,
+        "width": 416,
+        "height": 64
+      },
+      "style": {
+        "variant": "teal_card",
+        "font_size": 14,
+        "font_weight": "600"
+      }
+    },
+    {
+      "id": "c-sh-sc",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#475569",
+        "points": [
+          [800, 148],
+          [800, 168]
+        ]
+      }
+    },
+    {
+      "id": "c-sc-pl",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#1E40AF",
+        "points": [
+          [800, 276],
+          [800, 298]
+        ]
+      }
+    },
+    {
+      "id": "c-pl-kl",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#334155",
+        "bidirectional": true,
+        "points": [
+          [800, 470],
+          [800, 490]
+        ]
+      }
+    },
+    {
+      "id": "c-kl-ou",
+      "type": "connector",
+      "style": {
+        "kind": "polyline",
+        "color": "#0F766E",
+        "points": [
+          [800, 618],
+          [800, 638]
+        ]
+      }
+    }
+  ]
+}
