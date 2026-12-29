@@ -48,3 +48,7 @@ This document records the product boundaries, workflow rules, and visual design 
 ### Multi-Diagram Decomposition for Long Documents
 - Never blindly compress a multi-chapter document (such as a product whitepaper) into a single overcrowded diagram.
 - Propose a cohesive **multi-diagram set** (`1 overview + N focused deep-dives`), explaining each diagram's target audience and distinct story before drawing.
+
+### Never Skip the Confirmation Gate on "Continue"
+- Saying "continue" or "next slide" after accepting a previous diagram only authorizes moving to **evidence extraction and the confirmation checklist** for the next diagram—never jumping straight to drawing.
+- Any typo fix, added Chinese/English subtitle, semantic assumption, or layout restructuring must still be surfaced with a domain-expert recommendation and approved by the user before rendering.

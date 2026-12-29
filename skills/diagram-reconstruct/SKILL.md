@@ -15,7 +15,7 @@ Observe faithfully -> Audit & confirm -> Author Diagram IR -> Compile SVG -> Vis
 
 1. **Diagram-Only Scope**: Redraw only the diagram itself as a clean standalone image. Use surrounding slide titles, bullets, and captions strictly as context evidence—do not redesign the full slide.
 2. **No Slide Title Inside Canvas by Default**: Store the slide/diagram title in Diagram IR metadata (`"title"`), and keep `--show-title` OFF unless the user explicitly asks to render a title inside the diagram.
-3. **Confirm Before Fixing**: Never silently fix typos, duplicated labels, orphan arrows/icons, ambiguous visual highlights, or overloaded 2-in-1 slides. Always surface detected issues and confirm decisions with the user before generating the final diagram.
+3. **Mandatory Confirmation Gate (Never Skip on "Continue")**: Never silently fix typos, add explanatory annotations, resolve duplicated labels/orphan arrows, adjust ambiguous visual highlights, or split overloaded slides. Even when the user says "continue" / "next page" after approving a prior diagram, **always stop at Step 2**, present your domain-expert recommendations with rationale, and wait for explicit approval before generating the next diagram.
 4. **Unified Visual Building Blocks**: Do not force diagrams into rigid textbook categories. Compose every diagram from unified primitives (layers, containers, dashed zones, brackets, cards, diamonds, circles, icons, and routed connectors) using the Enterprise Blue-Slate visual system.
 5. **Mandatory Visual Inspection Gate**: Schema validation alone cannot catch text wrapping or connector-label overlaps. Always render the compiled SVG to a raster preview (PNG) and visually inspect it before delivering to the user.
 
