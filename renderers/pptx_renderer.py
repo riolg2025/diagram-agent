@@ -522,7 +522,7 @@ def render_connector_pptx(slide: Any, m: Mapper, el: dict[str, Any], theme: dict
                 lx, ly = (lp[0], lp[1]) if lp else ((pts[0][0] + pts[-1][0]) / 2.0, (pts[0][1] + pts[-1][1]) / 2.0)
                 fs = float(style.get("font_size", 13))
                 lines = label.split("\n")
-                min_line_w = max(sum(fs * (1.12 if ord(ch) > 127 else 0.65) for ch in l) for l in lines) + 14
+                min_line_w = max(sum(fs * (1.28 if ord(ch) > 127 else 0.72) for ch in l) for l in lines) + 24
                 pw = max(float(style.get("label_width") or 0.0), min_line_w, 40.0)
                 ph = len(lines) * (fs * 1.45) + 10
                 pill = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, m.x(lx - pw / 2), m.y(ly - ph / 2), m.w(pw), m.h(ph))
