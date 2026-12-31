@@ -55,9 +55,11 @@ Observe faithfully -> Audit & confirm -> Author Diagram IR -> Compile SVG -> Vis
   .venv/bin/python tools/validate-fixtures.py
   ```
 
-### Step 4: Compile Deterministic SVG & Review Lint Hints
+### Step 4: Compile Deterministic SVG (and Optional Editable PPTX) & Review Lint Hints
 ```bash
 .venv/bin/python renderers/svg_renderer.py examples/<diagram-slug>.ir.json -o dist/<diagram-slug>.svg
+# Optional: export the exact same Diagram IR as a native editable 16:9 PowerPoint slide
+.venv/bin/python renderers/pptx_renderer.py examples/<diagram-slug>.ir.json -o dist/<diagram-slug>.pptx
 ```
 - Pass `--width <px>` if the layout requires a custom width (default `1600`); height auto-computes from the bottom-most element.
 - Only pass `--show-title` if the user explicitly requested an in-diagram title.

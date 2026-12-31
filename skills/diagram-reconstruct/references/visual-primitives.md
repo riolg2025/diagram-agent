@@ -71,6 +71,7 @@ Useful node style options:
 
 - `renderers/svg_renderer.py` and `tools/lint_diagram.py` emit non-blocking stderr warnings for:
   - Out-of-bounds elements (`out_of_bounds`), peer node overlaps (`node_overlap`), likely card text overflow (`text_overflow`), polyline interiors crossing unrelated cards (`connector_crosses_node`), and wide-canvas tiny fonts (`< 11px` when `width >= 1500`).
+- `renderers/pptx_renderer.py` compiles the exact same Diagram IR JSON (single or multi-file) into a native editable 16:9 PowerPoint (`.pptx`) deck with editable containers, cards, connectors, badges, callout cards, legends, and embedded screenshots.
 - `tools/extract_ppt_evidence.py` automatically:
   - Unpacks embedded Visio OLE objects (`.vsdx` ZIP inside `ppt/embeddings/*.bin`) to extract exact labels.
   - Reports dashed/faint connectors with start/end coordinates so none are silently dropped.

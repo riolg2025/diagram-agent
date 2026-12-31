@@ -46,9 +46,11 @@ Read faithfully -> Adopt domain expert -> Propose diagram set & opinionated choi
   .venv/bin/python tools/validate-fixtures.py
   ```
 
-### Step 4: Compile Deterministic SVG
+### Step 4: Compile Deterministic SVG (and Optional Editable PPTX)
 ```bash
 .venv/bin/python renderers/svg_renderer.py examples/<diagram-slug>.ir.json -o dist/<diagram-slug>.svg
+# Optional: export single or multi-diagram sets into one editable 16:9 PowerPoint deck
+.venv/bin/python renderers/pptx_renderer.py examples/<diagram-1>.ir.json examples/<diagram-2>.ir.json -o dist/<deck-slug>.pptx
 ```
 
 ### Step 5: Render Preview & Mandatory Visual QA
