@@ -522,9 +522,11 @@ def render_connector_pptx(slide: Any, m: Mapper, el: dict[str, Any], theme: dict
                 lx, ly = (lp[0], lp[1]) if lp else ((pts[0][0] + pts[-1][0]) / 2.0, (pts[0][1] + pts[-1][1]) / 2.0)
                 fs = float(style.get("font_size", 13))
                 lines = label.split("\n")
-                pw = float(style.get("label_width") or max(96.0, max(len(l) for l in lines) * (fs * 0.95) + 22))
-                ph = len(lines) * (fs * 1.45) + 14
+                min_line_w = max(sum(fs * (1.12 if ord(ch) > 127 else 0.65) for ch in l) for l in lines) + 14
+                pw = max(float(style.get("label_width") or 0.0), min_line_w, 40.0)
+                ph = len(lines) * (fs * 1.45) + 10
                 pill = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, m.x(lx - pw / 2), m.y(ly - ph / 2), m.w(pw), m.h(ph))
+                pill.shadow.inherit = False
                 set_shape_rx(pill, 8.0, pw, ph)
                 pill.fill.solid()
                 pill.fill.fore_color.rgb = parse_hex(style.get("pill_fill", "#FFFFFF"), "#FFFFFF")
@@ -536,6 +538,8 @@ def render_connector_pptx(slide: Any, m: Mapper, el: dict[str, Any], theme: dict
                     m.pt(fs),
                     parse_hex(style.get("pill_text_color", "#334155"), "#334155"),
                     bold=True,
+                    margin_lr=0.01,
+                    margin_tb=0.0,
                 )
     elif kind == "span_bar":
         bar = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, m.x(x), m.y(y), m.w(w), m.h(h))
