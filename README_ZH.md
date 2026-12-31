@@ -21,17 +21,17 @@
 
 ## 两大核心场景
 
-1. **场景 1：旧图理解与规范重绘（当前 MVP 重点）**
-   输入现有 PPT 中的各类架构图、流程图、拓扑图或静态截图，忠实理解原意并纠错后，输出可直接放回汇报材料的独立高清规范图。
-2. **场景 2：文字/文档直接生图（下一阶段）**
-   输入一段文字描述或设计文档，基于同一套标准底稿与画图引擎，直接生成风格统一、结构严谨的规范架构图。
+1. **场景 1：旧图理解与规范重绘（已落地）**
+   输入现有 PPT 中的各类架构图、流程图、拓扑图（含纯截图与嵌入式 Visio 图），忠实理解原意并纠错后，输出可直接放回汇报材料的高清矢量图或**原生可编辑 PPT**。
+2. **场景 2：文字/文档直接生图（已落地）**
+   输入一段文字描述或长篇方案白皮书，基于同一套标准底稿与画图引擎，直接规划并生成单张或成套规范架构图。
 
 ## 已确认的产品原则
 
-- **聚焦“图本身”**：专注把图理解并重画为独立高质量图片，页面上的其他文字仅作为理解上下文的证据，不做整页 PPT 美化。
+- **聚焦“图本身”**：专注把图理解并重画为独立高质量图表，页面上的其他文字仅作为理解上下文的证据，不做整页 PPT 美化。
 - **图内默认不画页面标题**：PPT 页面标题保留在底稿元数据中作为背景信息，默认不渲染进画布，避免贴回 PPT 时出现双标题。
-- **统一视觉积木**：不按教科书式图型硬分类，所有图统一抽象为通用视觉积木（节点卡片、分层/泳道容器、虚线分区、连线、视觉强调、图标与标注）。
-- **面向 AI 可持续修改**：优先保证标准底稿清晰、可校验、可由 AI 精准局部修改，而不是依赖人工拖拽微调。
+- **统一视觉积木**：不按教科书式图型硬分类，所有图统一抽象为通用视觉积木（节点卡片、数据库圆柱、胶囊标签、说明卡、图例框、步骤角标、带左侧竖向色带的泳道容器、真实截图卡、连线、图标与标注）。
+- **AI 可持续修改 + 原生可编辑 PPT 双轨输出**：以标准底稿（Diagram IR）为唯一真相源，既支持 AI 精准修改并输出高清矢量图，也支持一键编译为 16:9 原生可编辑 PowerPoint（`.pptx`）用于汇报前最后一公里微调。
 
 ## 真实样本成果展示
 
@@ -43,7 +43,7 @@
 | **CMDB 功能架构** | 保留组内核心高亮（`应用管理`）、清理重复与错字 | [cmdb-functional-architecture.ir.json](examples/cmdb-functional-architecture.ir.json) | ![CMDB 功能架构](docs/assets/cmdb-functional-architecture.svg) |
 | **CMDB 模型设计** | 纯静态截图（占页面 38% 面积）全量还原、核心模型高亮、杂乱连线分组收敛 | [cmdb-model-design.ir.json](examples/cmdb-model-design.ir.json) | ![CMDB 模型设计](docs/assets/cmdb-model-design.svg) |
 | **超融合监控功能架构** | 四层功能矩阵、亮黄/荧光绿配色收敛、修正副标题折行与命名规范 | [hyperconverged-monitoring-architecture.ir.json](examples/hyperconverged-monitoring-architecture.ir.json) | ![超融合监控功能架构](docs/assets/hyperconverged-monitoring-architecture.svg) |
-| **Agent 部署拓扑架构** | 从拥挤的“一页两图”拆分为独立网络拓扑图，清晰区分代理隔离区与直连区 | [agent-deployment-topology.ir.json](examples/agent-deployment-topology.ir.json) | ![Agent 部署拓扑](docs/assets/agent-deployment-topology.svg) |
+| **Agent 部署拓扑架构** | 从拥挤的“一页两图”拆分为独立网络拓扑图，清晰区分 Proxy 纳管区与直连区 | [agent-deployment-topology.ir.json](examples/agent-deployment-topology.ir.json) | ![Agent 部署拓扑](docs/assets/agent-deployment-topology.svg) |
 | **自动化平台四层引擎架构** | 四层联动、判断菱形、并行分支与分组总线，修正拼写并移除多余孤立箭头 | [automation-engine-architecture.ir.json](examples/automation-engine-architecture.ir.json) | ![自动化引擎架构](docs/assets/automation-engine-architecture.svg) |
 | **DevOps 持续集成/部署流程** | 清理重复节点与孤立图标、剥离右侧界面截图、保留双向流转 | [devops-cicd-flow.ir.json](examples/devops-cicd-flow.ir.json) | ![DevOps CI/CD 流程](docs/assets/devops-cicd-flow.svg) |
 | **diagram-agent 产品架构** | 场景 2 样板：双核心高亮、已落地 Skill 与规划外壳虚线区分 | [diagram-agent-architecture.ir.json](examples/diagram-agent-architecture.ir.json) | ![diagram-agent 架构](docs/assets/diagram-agent-architecture.svg) |
@@ -57,7 +57,7 @@
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install jsonschema python-pptx
+.venv/bin/pip install jsonschema python-pptx pillow
 ```
 
 ### 2. 校验所有规范与样例底稿
@@ -72,24 +72,36 @@ python3 -m venv .venv
 .venv/bin/python tools/extract_ppt_evidence.py 你的文件.pptx -o tmp/evidence.json
 ```
 
-脚本会自动提取页面元素、位置关系、颜色高亮与嵌入式图片，并输出体检报告（错别字、重复文案、孤立图形、静态截图占比等）。
+脚本会自动提取页面元素、位置关系、颜色高亮、嵌入式 Visio 对象、浅色/虚线连线与嵌入式图片，并输出体检报告（错别字、重复文案、孤立图形、静态截图占比等）。
 
-### 4. 将标准底稿渲染为高清矢量图
+### 4. 运行几何与可读性体检器
 
 ```bash
-.venv/bin/python renderers/svg_renderer.py examples/cmdb-functional-architecture.ir.json -o dist/cmdb-functional-architecture.svg
+.venv/bin/python tools/lint_diagram.py examples/cmdb-functional-architecture.ir.json
 ```
 
-如需在图内显示标题，可额外加上 `--show-title` 参数。
+低误报、非阻断地检查越界元素、节点重叠、文本溢出、连线穿节点以及宽画布下的小字号可读性（`< 11px`）。
+
+### 5. 渲染为高清矢量图和/或原生可编辑 PPT（`.pptx`）
+
+```bash
+# 导出高清矢量图
+.venv/bin/python renderers/svg_renderer.py examples/cmdb-functional-architecture.ir.json -o dist/cmdb-functional-architecture.svg
+
+# 导出原生可编辑 16:9 PPT（支持单张或多张底稿，每份底稿自动生成一页）
+.venv/bin/python renderers/pptx_renderer.py examples/cmdb-model-design.ir.json examples/automation-engine-architecture.ir.json -o dist/architecture-deck.pptx
+```
+
+如需在图内显示标题，可额外加上 `--show-title` 参数；自定义宽画布可搭配 `--width` 和 `--height`。
 
 ## 当前进度
 
 - **V0.1 规范定义**：已完成核心概念、Agent 循环、置信度闸门与 7 份核心规范定义。
-- **V0.2 可复用 Skill 与画图引擎（当前）**：
-  - [x] PPT 自动证据提取与架构图体检器（`tools/extract_ppt_evidence.py`）
-  - [x] 企业蓝灰配色体系与通用视觉积木画图引擎（`renderers/svg_renderer.py`）
-  - [x] 场景 1 & 2 双闭环验收：累计产出 11 张企业级架构/流程图（PPT 旧图重绘 7 张 + 文字/长白皮书成套生图 4 张）
-  - [x] 将场景 1 全套工作流封装为标准可复用 Skill（[`skills/diagram-reconstruct/SKILL.md`](skills/diagram-reconstruct/SKILL.md)）
-  - [x] 封装场景 2 Skill（[`skills/diagram-generate/SKILL.md`](skills/diagram-generate/SKILL.md)）：含领域专家推荐与长文档成套拆图规则
+- **V0.2 可复用 Skill 与画图引擎**：已完成 PPT 证据提取器、企业蓝灰矢量画图引擎、11 张企业级架构/流程图验收，以及场景 1/2 两大可复用 Skill（`diagram-reconstruct`、`diagram-generate`）。
+- **V0.3 视觉积木扩充、几何体检器与原生可编辑 PPT（当前）**：
+  - [x] 扩充通用视觉积木：`image_card`、`cylinder`、`span_bar`、`pill`、`callout_card`、`legend_box`、`step_badge`、容器左侧竖向阶段色带、带样式连线胶囊及工业/通用图标
+  - [x] 增强 PPT 证据提取：支持嵌入式 Visio（`.vsdx`）、虚线/浅色连线坐标以及 `.wmf`/`.emf` 矢量截图识别（`tools/extract_ppt_evidence.py`）
+  - [x] 低误报几何与可读性体检器（`tools/lint_diagram.py`，并内置于渲染器中）
+  - [x] 确定性原生可编辑 16:9 PPT 导出器（`renderers/pptx_renderer.py`），支持单页与多页成套输出
 
 更多已确认的产品边界与视觉规范，请查看 [docs/product-decisions.md](docs/product-decisions.md)。

@@ -21,17 +21,17 @@ Rather than guessing a redraw in one black-box step, the agent follows an audita
 
 ## Target Scenarios
 
-1. **Legacy Diagram Reconstruction & Standardization (MVP — Active)**:
-   Take inconsistent or hand-drawn PPT architecture, flow, topology, or swimlane diagrams (including static screenshots), understand them faithfully, confirm fixes with the user, and output clean standalone diagrams ready to drop back into slides or docs.
-2. **Text / Document to Diagram (Next)**:
-   Generate standardized architecture and process diagrams directly from text descriptions or design docs using the same Diagram IR and deterministic renderer.
+1. **Legacy Diagram Reconstruction & Standardization (Active)**:
+   Take inconsistent or hand-drawn PPT architecture, flow, topology, or swimlane diagrams (including static screenshots and embedded Visio objects), understand them faithfully, confirm fixes with the user, and output clean standalone SVG diagrams or native editable PowerPoint slides.
+2. **Text / Document to Diagram (Active)**:
+   Generate standardized single or multi-diagram sets directly from text descriptions or long design docs / whitepapers using the same Diagram IR and deterministic renderers.
 
 ## Confirmed Product Principles
 
 - **Diagram-only scope**: Focus on reconstructing the diagram itself as a clean standalone asset; surrounding slide bullets and titles are treated as context evidence, not full-slide beautification.
 - **No duplicate titles inside diagrams**: Slide titles stay in IR metadata for context and are not rendered inside the diagram by default (`--show-title` is opt-in), avoiding double titles when pasted back into presentations.
-- **Unified visual building blocks**: Instead of rigid textbook diagram categories, all diagrams compose from unified primitives (cards, layers/containers, dashed zones, connectors, emphasis, icons, and annotations).
-- **AI-editable first**: Prioritize a clean, schema-validated Diagram IR + deterministic SVG rendering so future edits can be performed reliably by AI without manual drag-and-drop.
+- **Unified visual building blocks**: Instead of rigid textbook diagram categories, all diagrams compose from unified primitives (cards, cylinders, pills, callout cards, legend boxes, step badges, layers/swimlanes with left vertical bands, image cards, connectors, icons, and annotations).
+- **AI-editable IR + Native Editable `.pptx`**: Keep a clean, schema-validated Diagram IR as the single source of truth for reliable AI edits and crisp SVG output, and deterministically compile the exact same IR into native editable 16:9 PowerPoint (`.pptx`) slides for last-mile presentation tweaks.
 
 ## Showcase (Compiled from Real Enterprise Slides)
 
@@ -57,7 +57,7 @@ All examples below are validated against `schemas/diagram-ir.schema.json` and co
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install jsonschema python-pptx
+.venv/bin/pip install jsonschema python-pptx pillow
 ```
 
 ### 2. Validate All Schemas & Fixtures
@@ -72,15 +72,27 @@ python3 -m venv .venv
 .venv/bin/python tools/extract_ppt_evidence.py path/to/deck.pptx -o tmp/evidence.json
 ```
 
-Outputs schema-validated evidence (`schemas/evidence.schema.json`) and automatically flags typos, duplicate labels, isolated shapes, in-group highlights, and large embedded screenshots.
+Outputs schema-validated evidence (`schemas/evidence.schema.json`) and automatically flags typos, duplicate labels, isolated shapes, in-group highlights, Visio OLE objects, faint/dashed connectors, and large embedded screenshots.
 
-### 4. Render a Diagram IR to SVG
+### 4. Run Geometry & Readability Linter
 
 ```bash
-.venv/bin/python renderers/svg_renderer.py examples/cmdb-functional-architecture.ir.json -o dist/cmdb-functional-architecture.svg
+.venv/bin/python tools/lint_diagram.py examples/cmdb-functional-architecture.ir.json
 ```
 
-Add `--show-title` only if you want the metadata title rendered inside the canvas.
+Runs low-false-positive non-blocking checks for out-of-bounds elements, node overlaps, text overflow, connector crossings, and wide-canvas font readability (`< 11px`).
+
+### 5. Render to SVG and/or Native Editable PowerPoint (`.pptx`)
+
+```bash
+# Crisp vector SVG
+.venv/bin/python renderers/svg_renderer.py examples/cmdb-functional-architecture.ir.json -o dist/cmdb-functional-architecture.svg
+
+# Native editable 16:9 PowerPoint (pass 1 or multiple IR files; each becomes a slide)
+.venv/bin/python renderers/pptx_renderer.py examples/cmdb-model-design.ir.json examples/automation-engine-architecture.ir.json -o dist/architecture-deck.pptx
+```
+
+Add `--show-title` only if you want the metadata title rendered inside the canvas, and `--width / --height` when rendering custom wide canvases.
 
 ## Project Structure
 
@@ -101,14 +113,16 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 │   └── assets/                  # Rendered SVG previews for showcase
 ├── schemas/                     # Stable JSON Schema contracts (evidence -> IR -> validation)
 ├── tools/
-│   ├── extract_ppt_evidence.py  # PPTX evidence extractor & diagram health checker
+│   ├── extract_ppt_evidence.py  # PPTX/Visio evidence extractor & diagram health checker
+│   ├── lint_diagram.py          # Low-false-positive geometry & readability linter
 │   └── validate-fixtures.py     # Schema validation harness
 ├── renderers/
-│   └── svg_renderer.py          # Deterministic Enterprise Blue-Slate SVG renderer
+│   ├── svg_renderer.py          # Deterministic Enterprise Blue-Slate SVG renderer
+│   └── pptx_renderer.py         # Deterministic native editable 16:9 PowerPoint (.pptx) renderer
 ├── examples/                    # Real-world validated Diagram IR examples
 ├── knowledge/
 ├── skills/
-│   ├── diagram-reconstruct/     # Scenario 1 Skill: PPTX/screenshot -> clean diagram
+│   ├── diagram-reconstruct/     # Scenario 1 Skill: PPTX/screenshot -> clean SVG + editable PPTX
 │   └── diagram-generate/        # Scenario 2 Skill: text/long doc -> single or multi-diagram set
 └── benchmark/
 ```
@@ -116,9 +130,9 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 ## Current Status
 
 - **V0.1 Spec**: Completed — core concepts, agent loop, confidence gate, and 7 draft JSON Schemas.
-- **V0.2 Working Skill & Engine (Active)**:
-  - [x] PPTX evidence extractor & automated diagram health checker (`tools/extract_ppt_evidence.py`)
-  - [x] Deterministic SVG renderer with unified visual building blocks (`renderers/svg_renderer.py`)
-  - [x] 11 real-world enterprise diagrams validated & rendered (7 from Scenario 1 full 6-slide PPTX + 4 from Scenario 2 text/whitepaper multi-diagram sets)
-  - [x] Packaged Scenario 1 workflow as a reusable Agent Skill (`skills/diagram-reconstruct/SKILL.md`)
-  - [x] Packaged Scenario 2 workflow as a reusable Agent Skill (`skills/diagram-generate/SKILL.md`) with domain-expert recommendations & multi-diagram decomposition
+- **V0.2 Working Skill & Engine**: Completed — PPTX evidence extractor, deterministic SVG renderer, 11 real-world enterprise showcase diagrams, and reusable Agent Skills (`diagram-reconstruct` & `diagram-generate`).
+- **V0.3 Rich Primitives, Geometry Linter & Native Editable PPTX (Active)**:
+  - [x] Expanded visual building blocks: `image_card`, `cylinder`, `span_bar`, `pill`, `callout_card`, `legend_box`, `step_badge`, container `left_band_color`/`left_band_label`, styled connector pills, and industrial/generic icons
+  - [x] Visio OLE (`.vsdx`), faint/dashed connector, and `.wmf`/`.emf` screenshot detection in `tools/extract_ppt_evidence.py`
+  - [x] Low-false-positive non-blocking geometry & readability linter (`tools/lint_diagram.py` & built into renderers)
+  - [x] Deterministic native editable 16:9 PowerPoint exporter (`renderers/pptx_renderer.py`) supporting single and multi-slide decks from Diagram IR

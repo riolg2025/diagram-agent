@@ -32,11 +32,18 @@ This document records the product boundaries, workflow rules, and visual design 
 
 ### Unified Visual Building Blocks Over Rigid Diagram Types
 - Real enterprise diagrams rarely fit cleanly into textbook categories (e.g., "pure flowchart" vs. "pure layered architecture").
-- Rule: Represent every diagram with unified visual primitives—nodes (standard, core focus, sub-card, tech tile, diamond, circle), containers (layers, dashed zones, slate bands, bracket groups), connectors (polylines, bidirectional/dashed/bus lines, labeled pills), icons, and annotations.
+- Rule: Represent every diagram with unified visual primitives—nodes (standard, core focus, sub-card, tech tile, diamond, circle, cylinder, pill, callout card, legend box, image card, step badge), containers (layers, dashed zones, slate/teal bands, left vertical phase bands, bracket groups), connectors (polylines, bidirectional/dashed/bus lines, span bars, styled labeled pills), icons, and annotations.
 
-### AI-Editable First
-- Rather than prioritizing manual drag-and-drop PPTX shape editing in early milestones, prioritize a clean, schema-validated Diagram IR (`*.ir.json`) compiled by a deterministic SVG renderer (`renderers/svg_renderer.py`).
+### Dual Output: AI-Editable IR + Native Editable `.pptx`
+- Keep a clean, schema-validated Diagram IR (`*.ir.json`) as the single source of truth for reliable AI-driven structural edits and deterministic SVG rendering (`renderers/svg_renderer.py`).
+- Starting in V0.3, compile the exact same Diagram IR deterministically into native editable 16:9 PowerPoint decks (`renderers/pptx_renderer.py`) with native shapes, connectors, badges, legends, and embedded screenshots so users can also perform last-mile manual tweaks directly in PowerPoint or Keynote.
 - Visual baseline: **Enterprise Blue-Slate** palette with clear visual hierarchy (`core_focus` deep blue for primary emphasis, teal/indigo/slate accents for secondary tiers, generous whitespace, and strict non-overlapping connector routing).
+
+### Preserve Real UI Screenshots & Native Highlights
+- When a source slide embeds real product UI screenshots or overlays native callout/highlight frames (e.g., red highlight boxes) on top of them, preserve the real screenshot inside an `image_card` and carry over the highlight overlays faithfully rather than inventing fake UI mockups.
+
+### Low-False-Positive Automated Geometry Linting
+- Run `tools/lint_diagram.py` (checking canvas bounds, node overlap, text overflow, connector crossings, and `< 11px` readability on wide canvases) before visual QA. Warnings are non-blocking and calibrated for zero false positives on clean showcase layouts.
 
 ### Mandatory Visual Inspection Gate
 - Schema validation alone cannot catch label/connector overlaps or cramped typography.
