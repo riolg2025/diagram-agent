@@ -241,6 +241,25 @@ def render_container(el: dict[str, Any], theme: dict[str, Any]) -> str:
             f'L {x + w} {y + bh} L {x} {y + bh} Z" fill="{bc}"/>'
         )
 
+    if style.get("left_band_color"):
+        bw = style.get("left_band_width", 32)
+        bc = style["left_band_color"]
+        parts.append(
+            f'<path d="M {x + rx} {y} Q {x} {y} {x} {y + rx} L {x} {y + h - rx} Q {x} {y + h} {x + rx} {y + h} '
+            f'L {x + bw} {y + h} L {x + bw} {y} Z" fill="{bc}"/>'
+        )
+        lb_text = style.get("left_band_label", "")
+        if lb_text:
+            lb_fg = style.get("left_band_text_color", "#FFFFFF")
+            lb_fs = style.get("left_band_font_size", 13)
+            cx_lb = x + bw / 2
+            cy_lb = y + h / 2
+            parts.append(
+                f'<text x="{cx_lb:.1f}" y="{cy_lb:.1f}" text-anchor="middle" dominant-baseline="central" '
+                f'transform="rotate(-90 {cx_lb:.1f} {cy_lb:.1f})" font-family="{FONT_FAMILY}" '
+                f'font-size="{lb_fs}" font-weight="700" fill="{lb_fg}">{esc(lb_text)}</text>'
+            )
+
     label = el.get("label", "")
     ty = y + style.get("title_offset_y", 29)
     if style.get("accent_bar"):
@@ -346,6 +365,96 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
                 f'font-family="{FONT_FAMILY}" font-size="{style.get("font_size", 11.5)}" font-weight="600" fill="{cap_fg}">{esc(cap)}</text>'
             )
         return "\n  ".join(parts)
+    elif shape_kind == "pill":
+        pill_rx = h / 2
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{pill_rx:.1f}" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="1.4"{shadow_attr}/>'
+        )
+    elif shape_kind == "callout_card":
+        accent_map = {
+            "blue": ("#F0F7FF", "#93C5FD", "#1E3A8A", "#1D4ED8", "#1E293B"),
+            "teal": ("#F0FDFA", "#5EEAD4", "#115E59", "#0F766E", "#134E4A"),
+            "amber": ("#FFFBEB", "#FCD34D", "#92400E", "#D97706", "#78350F"),
+            "slate": ("#F8FAFC", "#CBD5E1", "#0F172A", "#475569", "#334155"),
+        }
+        a_bg, a_stroke, a_title, a_badge, a_body = accent_map.get(
+            style.get("accent_theme", "blue"), accent_map["blue"]
+        )
+        c_fill = style.get("fill", a_bg)
+        c_stroke = style.get("stroke", a_stroke)
+        c_title_fg = style.get("title_color", a_title)
+        c_body_fg = style.get("text_color", a_body)
+        c_badge_bg = style.get("step_badge_color", a_badge)
+        raw_lines = el.get("label", "").split("\n")
+        title_txt = style.get("title", raw_lines[0] if raw_lines else "")
+        body_lines = style.get("body_lines", raw_lines[1:] if len(raw_lines) > 1 else [])
+        num = str(style.get("step_badge", style.get("num", ""))).strip()
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c_fill}" '
+            f'stroke="{c_stroke}" stroke-width="1.5"{shadow_attr}/>'
+        )
+        if num:
+            parts.append(f'<circle cx="{x + 22}" cy="{y + 24}" r="11" fill="{c_badge_bg}"/>')
+            parts.append(
+                f'<text x="{x + 22}" y="{y + 24}" text-anchor="middle" dominant-baseline="central" '
+                f'font-family="{FONT_FAMILY}" font-size="11.5" font-weight="700" fill="#FFFFFF">{esc(num)}</text>'
+            )
+            tx = x + 41
+        else:
+            tx = x + 16
+        parts.append(
+            f'<text x="{tx}" y="{y + 24}" dominant-baseline="central" font-family="{FONT_FAMILY}" '
+            f'font-size="{style.get("title_size", 13.5)}" font-weight="700" fill="{c_title_fg}">{esc(title_txt)}</text>'
+        )
+        body_fs = style.get("font_size", 12)
+        step_y = body_fs * 1.72
+        for idx, bline in enumerate(body_lines):
+            parts.append(
+                f'<text x="{x + 16}" y="{y + 49 + idx * step_y:.1f}" dominant-baseline="central" '
+                f'font-family="{FONT_FAMILY}" font-size="{body_fs}" font-weight="500" fill="{c_body_fg}">{esc(bline)}</text>'
+            )
+        return "\n  ".join(parts)
+    elif shape_kind == "legend_box":
+        c_fill = style.get("fill", "#FFFFFF")
+        c_stroke = style.get("stroke", "#CBD5E1")
+        title_txt = el.get("label", "图例")
+        items = style.get("items", [])
+        direction = style.get("direction", "vertical")
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c_fill}" '
+            f'stroke="{c_stroke}" stroke-width="1.3"/>'
+        )
+        parts.append(
+            f'<text x="{x + 18}" y="{y + 22}" dominant-baseline="central" font-family="{FONT_FAMILY}" '
+            f'font-size="{style.get("title_size", 12.5)}" font-weight="700" fill="#475569">{esc(title_txt)}</text>'
+        )
+        item_fs = style.get("font_size", 12)
+        if direction == "horizontal" and items:
+            col_w = (w - 36) / len(items)
+            for idx, it in enumerate(items):
+                ix = x + 18 + idx * col_w
+                iy = y + 44
+                parts.append(
+                    f'<rect x="{ix:.1f}" y="{iy}" width="15" height="15" rx="4" '
+                    f'fill="{it.get("fill", "#EFF6FF")}" stroke="{it.get("stroke", "#1D4ED8")}" stroke-width="1.5"/>'
+                )
+                parts.append(
+                    f'<text x="{ix + 22:.1f}" y="{iy + 7.5:.1f}" dominant-baseline="central" font-family="{FONT_FAMILY}" '
+                    f'font-size="{item_fs}" font-weight="500" fill="#1E293B">{esc(it.get("label", ""))}</text>'
+                )
+        else:
+            for idx, it in enumerate(items):
+                iy = y + 42 + idx * 24
+                parts.append(
+                    f'<rect x="{x + 18}" y="{iy}" width="15" height="15" rx="4" '
+                    f'fill="{it.get("fill", "#EFF6FF")}" stroke="{it.get("stroke", "#1D4ED8")}" stroke-width="1.5"/>'
+                )
+                parts.append(
+                    f'<text x="{x + 41}" y="{iy + 7.5:.1f}" dominant-baseline="central" font-family="{FONT_FAMILY}" '
+                    f'font-size="{item_fs}" font-weight="500" fill="#1E293B">{esc(it.get("label", ""))}</text>'
+                )
+        return "\n  ".join(parts)
     else:
         parts.append(
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
@@ -401,10 +510,37 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
             f'font-family="{FONT_FAMILY}" font-size="11" font-weight="700" fill="#1D4ED8">{esc(badge)}</text>'
         )
 
+    step_badge = style.get("step_badge")
+    if step_badge is not None and str(step_badge).strip():
+        sb_pos = style.get("step_badge_pos", "top_right")
+        sb_color = style.get("step_badge_color", "#1D4ED8")
+        if sb_pos == "top_left":
+            scx, scy = x + 6, y + 2
+        elif sb_pos == "top_center":
+            scx, scy = x + w / 2, y
+        else:
+            scx, scy = x + w - 6, y + 2
+        parts.append(
+            f'<circle cx="{scx:.1f}" cy="{scy:.1f}" r="12" fill="{sb_color}" stroke="#FFFFFF" stroke-width="2"/>'
+        )
+        parts.append(
+            f'<text x="{scx:.1f}" y="{scy:.1f}" text-anchor="middle" dominant-baseline="central" '
+            f'font-family="{FONT_FAMILY}" font-size="12" font-weight="700" fill="#FFFFFF">{esc(str(step_badge))}</text>'
+        )
+
     return "\n  ".join(parts)
 
 
-def render_pill_label(label: str, cx: float, cy: float, width: float | None = None, font_size: int = 13) -> str:
+def render_pill_label(
+    label: str,
+    cx: float,
+    cy: float,
+    width: float | None = None,
+    font_size: int = 13,
+    pill_fill: str = "#FFFFFF",
+    pill_stroke: str = "#CBD5E1",
+    pill_text_color: str = "#334155",
+) -> str:
     lines = label.split("\n")
     max_chars = max(len(line) for line in lines)
     w = width if width is not None else max(96, max_chars * (font_size * 0.92) + 22)
@@ -412,14 +548,14 @@ def render_pill_label(label: str, cx: float, cy: float, width: float | None = No
     x = cx - w / 2
     y = cy - h / 2
     parts = [
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>'
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="8" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1.2"/>'
     ]
     line_h = font_size * 1.4
     start_y = cy - (len(lines) - 1) * line_h / 2
     for idx, line in enumerate(lines):
         parts.append(
             f'<text x="{cx:.1f}" y="{start_y + idx * line_h:.1f}" text-anchor="middle" dominant-baseline="central" '
-            f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="600" fill="#334155">{esc(line)}</text>'
+            f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="600" fill="{pill_text_color}">{esc(line)}</text>'
         )
     return "\n  ".join(parts)
 
@@ -510,7 +646,18 @@ def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
                 else:
                     lx = (pts[0][0] + pts[-1][0]) / 2
                     ly = (pts[0][1] + pts[-1][1]) / 2
-                parts.append(render_pill_label(label, lx, ly, width=style.get("label_width"), font_size=style.get("font_size", 13)))
+                parts.append(
+                    render_pill_label(
+                        label,
+                        lx,
+                        ly,
+                        width=style.get("label_width"),
+                        font_size=style.get("font_size", 13),
+                        pill_fill=style.get("pill_fill", "#FFFFFF"),
+                        pill_stroke=style.get("pill_stroke", "#CBD5E1"),
+                        pill_text_color=style.get("pill_text_color", "#334155"),
+                    )
+                )
     elif kind == "span_bar":
         fill = style.get("fill", "#EFF6FF")
         stroke = style.get("stroke", "#93C5FD")
@@ -543,6 +690,144 @@ def check_readability(ir: dict[str, Any], width: int) -> list[str]:
                 f"[readability] 画布宽度 {width}px 上「{lbl}」字号为 {fs}px（< 11px），"
                 "建议改用不定宽紧凑排版或拆分为总览+详图。"
             )
+    return warnings
+
+
+def _estimate_line_width(line: str, font_size: float) -> float:
+    total = 0.0
+    for ch in line:
+        if ord(ch) > 127:
+            total += font_size * 1.02
+        elif ch.isupper():
+            total += font_size * 0.64
+        else:
+            total += font_size * 0.54
+    return total
+
+
+def _segment_intersects_rect(
+    x1: float, y1: float, x2: float, y2: float,
+    rx1: float, ry1: float, rx2: float, ry2: float,
+) -> bool:
+    """Liang-Barsky line segment vs axis-aligned rectangle intersection."""
+    dx = x2 - x1
+    dy = y2 - y1
+    p = (-dx, dx, -dy, dy)
+    q = (x1 - rx1, rx2 - x1, y1 - ry1, ry2 - y1)
+    u1, u2 = 0.0, 1.0
+    for pi, qi in zip(p, q):
+        if pi == 0:
+            if qi < 0:
+                return False
+        else:
+            t = qi / pi
+            if pi < 0:
+                if t > u2:
+                    return False
+                if t > u1:
+                    u1 = t
+            else:
+                if t < u1:
+                    return False
+                if t < u2:
+                    u2 = t
+    return u1 <= u2
+
+
+def lint_geometry(ir: dict[str, Any], width: int = 1600, height: int | None = None) -> list[str]:
+    """Low-false-positive, non-blocking geometry linter for Diagram IR."""
+    warnings: list[str] = []
+    elements = ir.get("elements", [])
+    if height is None:
+        max_bottom = max(
+            (e["layout"]["y"] + e["layout"].get("height", 0) for e in elements if "layout" in e),
+            default=858,
+        )
+        height = int(max_bottom + 32)
+
+    nodes: list[tuple[str, str, float, float, float, float, dict[str, Any]]] = []
+
+    for el in elements:
+        etype = el.get("type")
+        layout = el.get("layout")
+        style = el.get("style", {})
+        eid = el.get("id", "unknown")
+        lbl = (el.get("label") or eid).replace("\n", " ")[:22]
+
+        if layout and etype in ("container", "node", "connector"):
+            x = layout.get("x", 0)
+            y = layout.get("y", 0)
+            w = layout.get("width", 0)
+            h = layout.get("height", 0)
+            if w > 0 and h > 0:
+                if x < -2 or y < -2 or x + w > width + 2 or y + h > height + 2:
+                    warnings.append(
+                        f"[lint:out_of_bounds] 元素「{lbl}」({eid}) 超出画布范围 ({width}x{height})。"
+                    )
+
+        if etype == "node" and layout:
+            x, y, w, h = layout["x"], layout["y"], layout.get("width", 0), layout.get("height", 0)
+            if w > 0 and h > 0:
+                nodes.append((eid, lbl, x, y, x + w, y + h, style))
+                shape_kind = style.get("shape", "rect")
+                if shape_kind not in ("image_card", "legend_box", "callout_card", "diamond") and el.get("label"):
+                    variant = style.get("variant", "standard")
+                    fs = float(style.get("font_size", 15 if variant != "core_focus" else 16))
+                    max_line_w = max(_estimate_line_width(ln, fs) for ln in el["label"].split("\n"))
+                    if max_line_w > w - 4:
+                        warnings.append(
+                            f"[lint:text_overflow] 卡片「{lbl}」({eid}) 估算字宽 {max_line_w:.0f}px 超过卡片宽度 {w:.0f}px，可能溢出或挤压换行。"
+                        )
+
+    # Peer node overlap check (skip intentional containment or allow_overlap)
+    for i in range(len(nodes)):
+        id1, l1, ax1, ay1, ax2, ay2, s1 = nodes[i]
+        if s1.get("allow_overlap"):
+            continue
+        for j in range(i + 1, len(nodes)):
+            id2, l2, bx1, by1, bx2, by2, s2 = nodes[j]
+            if s2.get("allow_overlap"):
+                continue
+            ox = min(ax2, bx2) - max(ax1, bx1)
+            oy = min(ay2, by2) - max(ay1, by1)
+            if ox > 6 and oy > 6:
+                a_contains_b = ax1 <= bx1 + 2 and ay1 <= by1 + 2 and ax2 >= bx2 - 2 and ay2 >= by2 - 2
+                b_contains_a = bx1 <= ax1 + 2 and by1 <= ay1 + 2 and bx2 >= ax2 - 2 and by2 >= ay2 - 2
+                if not a_contains_b and not b_contains_a:
+                    warnings.append(
+                        f"[lint:node_overlap] 同级卡片「{l1}」({id1}) 与「{l2}」({id2}) 存在明显重叠（{ox:.0f}x{oy:.0f}px）。"
+                    )
+
+    # Polyline interior crossing unrelated node check
+    for el in elements:
+        if el.get("type") != "connector":
+            continue
+        style = el.get("style", {})
+        if style.get("kind") != "polyline":
+            continue
+        pts = style.get("points", [])
+        if len(pts) < 2:
+            continue
+        eid = el.get("id", "unknown")
+        start_pt, end_pt = pts[0], pts[-1]
+        for seg_idx in range(len(pts) - 1):
+            x1, y1 = float(pts[seg_idx][0]), float(pts[seg_idx][1])
+            x2, y2 = float(pts[seg_idx + 1][0]), float(pts[seg_idx + 1][1])
+            for nid, nlbl, nx1, ny1, nx2, ny2, nstyle in nodes:
+                if nstyle.get("allow_overlap"):
+                    continue
+                if (nx1 - 12 <= start_pt[0] <= nx2 + 12 and ny1 - 12 <= start_pt[1] <= ny2 + 12):
+                    continue
+                if (nx1 - 12 <= end_pt[0] <= nx2 + 12 and ny1 - 12 <= end_pt[1] <= ny2 + 12):
+                    continue
+                if nx2 - nx1 <= 10 or ny2 - ny1 <= 10:
+                    continue
+                if _segment_intersects_rect(x1, y1, x2, y2, nx1 + 4, ny1 + 4, nx2 - 4, ny2 - 4):
+                    warnings.append(
+                        f"[lint:connector_crosses_node] 连线 {eid} 中段穿过无关卡片「{nlbl}」({nid})，建议绕行。"
+                    )
+                    break
+
     return warnings
 
 
@@ -636,7 +921,7 @@ def main() -> int:
     args = parser.parse_args()
 
     ir = json.loads(args.input_ir.read_text(encoding="utf-8"))
-    for w_msg in check_readability(ir, args.width):
+    for w_msg in check_readability(ir, args.width) + lint_geometry(ir, width=args.width, height=args.height):
         print(w_msg, file=sys.stderr)
     svg = render_svg(ir, width=args.width, height=args.height, show_title=args.show_title)
     args.output.parent.mkdir(parents=True, exist_ok=True)

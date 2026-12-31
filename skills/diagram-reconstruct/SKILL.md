@@ -55,12 +55,13 @@ Observe faithfully -> Audit & confirm -> Author Diagram IR -> Compile SVG -> Vis
   .venv/bin/python tools/validate-fixtures.py
   ```
 
-### Step 4: Compile Deterministic SVG
+### Step 4: Compile Deterministic SVG & Review Lint Hints
 ```bash
 .venv/bin/python renderers/svg_renderer.py examples/<diagram-slug>.ir.json -o dist/<diagram-slug>.svg
 ```
 - Pass `--width <px>` if the layout requires a custom width (default `1600`); height auto-computes from the bottom-most element.
 - Only pass `--show-title` if the user explicitly requested an in-diagram title.
+- Review any non-blocking `[lint:*]` or `[readability]` warnings emitted to stderr (or run `.venv/bin/python tools/lint_diagram.py examples/<diagram-slug>.ir.json`) to spot obvious overlaps, overflows, or connector crossings early.
 
 ### Step 5: Render Preview & Mandatory Visual QA
 - Convert `dist/<diagram-slug>.svg` to a high-resolution PNG (`dist/<diagram-slug>.png`) and inspect the image visually.

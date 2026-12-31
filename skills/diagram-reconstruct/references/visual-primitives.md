@@ -25,6 +25,7 @@ Useful container style options:
 - `"accent_bar": true`, `"accent_color": "#2563EB"` — vertical accent bar beside layer title.
 - `"title_offset_y": 29`, `"title_size": 15`, `"title_align": "left" | "center"`, `"title_color": "#1E3A8A"`.
 - `"top_band_color": "#1E3A8A"`, `"top_band_height": 44` — solid colored header strip.
+- `"left_band_color": "#1E3A8A"`, `"left_band_width": 32`, `"left_band_label": "阶段名称"` — vertical left phase header strip for swimlanes.
 
 ## 2. Node Variants (`type: "node"`)
 
@@ -43,9 +44,13 @@ Useful container style options:
 | `object_tile` / `vm_tile` | Soft neutral tile (`#F8FAFC`) | Icon-topped tiles (hosts, subflows, objects) |
 
 Useful node style options:
-- `"shape": "rect" | "diamond" | "circle" | "cylinder" | "image_card"` (default `"rect"`).
+- `"shape": "rect" | "diamond" | "circle" | "pill" | "cylinder" | "image_card" | "callout_card" | "legend_box"` (default `"rect"`).
+  - `"pill"` — full-rounded stadium pill (`rx = h / 2`) for start/end nodes or floating tags.
   - `"cylinder"` — vertical cylinder for warehouses, storage bins, or databases.
   - `"image_card"` — rounded frame for real product UI screenshots or reference graphics (`"image_href"`, optional `"caption"`, `"dark_caption": true/false`).
+  - `"callout_card"` — structured annotation/keypoint card with circular numbered badge (`"step_badge"`), bold title (line 1 of `label`), and left-aligned body lines (`"body_lines"` or subsequent lines of `label`); supports `"accent_theme": "blue" | "teal" | "amber" | "slate"`.
+  - `"legend_box"` — compact legend panel with title (`label`), `"items": [{"label": "...", "fill": "...", "stroke": "..."}]`, and `"direction": "vertical" | "horizontal"`.
+- `"step_badge": "1"` — overlays a circular numbered badge on any node (`"step_badge_pos": "top_right" | "top_center" | "top_left"`, `"step_badge_color": "#1D4ED8"`).
 - `"icon"`:
   - Software & IT: `"business" | "middleware" | "application" | "database" | "cloud" | "vmware" | "server" | "user_check" | "wrench" | "subflow"`.
   - Industrial & generic schematic: `"equipment" | "storage_box" | "ring" | "double_ring" | "grid_tray" | "chip_array" | "alert_badge"`.
@@ -55,16 +60,17 @@ Useful node style options:
 ## 3. Connector Kinds (`type: "connector"`)
 
 - `"kind": "polyline"` — orthogonal or multi-segment routed line using `"points": [[x1, y1], [x2, y2], ...]`.
-  - Options: `"color"`, `"stroke_width"`, `"bidirectional": true/false`, `"dashed": true/false`, `"no_arrow": true/false`, `"label_pos": [x, y]`, `"label_width": 138`, `"font_size": 12`.
+  - Options: `"color"`, `"stroke_width"`, `"bidirectional": true/false`, `"dashed": true/false`, `"no_arrow": true/false`, `"label_pos": [x, y]`, `"label_width": 138`, `"font_size": 12`, `"pill_fill"`, `"pill_stroke"`, `"pill_text_color"`.
 - `"kind": "span_bar"` — horizontal pill bar spanning columns in a matrix/timeline (uses `layout.x`, `y`, `width`, `height`, optional `"fill"`, `"stroke"`, `"text_color"`, `"font_size"`).
 - `"kind": "bracket"` — left-facing grouping bracket with centered multi-line label.
 - `"kind": "up_arrow"` — bold upward layer-to-layer arrow.
 - `"kind": "bidirectional_pair"` — parallel two-way horizontal arrows with centered label.
 - `"kind": "cycle"` — dual curved feedback loop with centered label.
 
-## 4. Readability & PPT Evidence Checks
+## 4. Readability, Geometry Lint & PPT Evidence Checks
 
-- `renderers/svg_renderer.py` emits a non-blocking stderr warning when a wide canvas (`width >= 1500`) contains elements with `font_size < 11`, prompting a variable-width compact layout or multi-diagram split.
+- `renderers/svg_renderer.py` and `tools/lint_diagram.py` emit non-blocking stderr warnings for:
+  - Out-of-bounds elements (`out_of_bounds`), peer node overlaps (`node_overlap`), likely card text overflow (`text_overflow`), polyline interiors crossing unrelated cards (`connector_crosses_node`), and wide-canvas tiny fonts (`< 11px` when `width >= 1500`).
 - `tools/extract_ppt_evidence.py` automatically:
   - Unpacks embedded Visio OLE objects (`.vsdx` ZIP inside `ppt/embeddings/*.bin`) to extract exact labels.
   - Reports dashed/faint connectors with start/end coordinates so none are silently dropped.
