@@ -26,7 +26,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from renderers.svg_renderer import check_readability, lint_geometry
-from renderers.themes import THEMES, resolve_theme
+from renderers.template_shell import create_slide_from_live_template
+from renderers.themes import THEMES, derive_theme_from_hex, resolve_theme
 
 SLIDE_W_IN = 13.333
 SLIDE_H_IN = 7.5
@@ -107,14 +108,23 @@ def style_text_frame(
 
 
 class Mapper:
-    """Maps Diagram IR pixel coordinates onto a 16:9 widescreen PowerPoint slide."""
+    """Maps Diagram IR pixel coordinates onto a 16:9 slide or custom Safe Area box (in inches)."""
 
-    def __init__(self, ir_w: float, ir_h: float) -> None:
-        avail_w = SLIDE_W_IN - SLIDE_PAD_IN * 2
-        avail_h = SLIDE_H_IN - SLIDE_PAD_IN * 2
+    def __init__(
+        self,
+        ir_w: float,
+        ir_h: float,
+        box: tuple[float, float, float, float] | None = None,
+    ) -> None:
+        if box is not None:
+            bx, by, avail_w, avail_h = box
+        else:
+            bx, by = SLIDE_PAD_IN, SLIDE_PAD_IN
+            avail_w = SLIDE_W_IN - SLIDE_PAD_IN * 2
+            avail_h = SLIDE_H_IN - SLIDE_PAD_IN * 2
         self.scale = min(avail_w / max(1.0, ir_w), avail_h / max(1.0, ir_h))
-        self.ox = (SLIDE_W_IN - ir_w * self.scale) / 2.0
-        self.oy = (SLIDE_H_IN - ir_h * self.scale) / 2.0
+        self.ox = bx + (avail_w - ir_w * self.scale) / 2.0
+        self.oy = by + (avail_h - ir_h * self.scale) / 2.0
 
     def x(self, px: float) -> int:
         return Inches(self.ox + px * self.scale)
@@ -615,6 +625,8 @@ def render_ir_to_slide(
     show_title: bool = False,
     base_dir: Path | None = None,
     theme_dict: dict[str, Any] | None = None,
+    target_slide: Any = None,
+    safe_area: tuple[float, float, float, float] | None = None,
 ) -> None:
     theme = theme_dict if theme_dict is not None else THEMES[theme_name]
     elements = ir.get("elements", [])
@@ -635,12 +647,15 @@ def render_ir_to_slide(
     for w_msg in check_readability(ir, width) + lint_geometry(ir, width=width, height=height):
         print(w_msg, file=sys.stderr)
 
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    bg_fill = slide.background.fill
-    bg_fill.solid()
-    bg_fill.fore_color.rgb = parse_hex(theme["canvas_bg"], "#F8FAFC")
+    if target_slide is not None:
+        slide = target_slide
+    else:
+        slide = prs.slides.add_slide(prs.slide_layouts[6])
+        bg_fill = slide.background.fill
+        bg_fill.solid()
+        bg_fill.fore_color.rgb = parse_hex(theme["canvas_bg"], "#F8FAFC")
 
-    m = Mapper(float(width), float(height))
+    m = Mapper(float(width), float(height), box=safe_area)
 
     if show_title and ir.get("title"):
         bar = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, m.x(48), m.y(34), m.w(6), m.h(30))
@@ -678,14 +693,29 @@ def main() -> int:
     parser.add_argument("--theme-file", type=Path, default=None, help="Path to custom theme JSON file.")
     parser.add_argument("--brand-color", type=str, default=None, help="Derive safe theme from hex color (e.g. '#C8102E' or '#C8102E,#0F766E').")
     parser.add_argument("--brand-logo", type=Path, default=None, help="Derive safe theme from a brand Logo image.")
+    parser.add_argument("--section-accent", type=str, default=None, help="Optional per-section accent hex override.")
+    parser.add_argument("--template", type=Path, default=None, help="Finished reference PPTX to clone chrome/header/logo from.")
+    parser.add_argument("--template-slide", type=int, default=None, help="1-based slide index in --template to clone (default: auto).")
+    parser.add_argument("--safe-area", type=str, default=None, help="Optional manual Safe Area 'x,y,w,h' in inches (or 0..1 ratios).")
+    parser.add_argument("--update-title", action="store_true", help="Update cloned template header title to each IR's title.")
     args = parser.parse_args()
 
     theme_dict = resolve_theme(
         theme_name=args.theme,
         theme_file=args.theme_file,
-        brand_color=args.brand_color,
-        brand_logo=args.brand_logo,
+        brand_color=args.section_accent or args.brand_color,
+        brand_logo=args.brand_logo if not args.section_accent else None,
     )
+
+    manual_box: tuple[float, float, float, float] | None = None
+    if args.safe_area:
+        vals = [float(v.strip()) for v in args.safe_area.split(",")]
+        if len(vals) != 4:
+            raise ValueError("--safe-area must have 4 comma-separated numbers: x,y,w,h")
+        if all(v <= 1.0 for v in vals):
+            manual_box = (vals[0] * SLIDE_W_IN, vals[1] * SLIDE_H_IN, vals[2] * SLIDE_W_IN, vals[3] * SLIDE_H_IN)
+        else:
+            manual_box = (vals[0], vals[1], vals[2], vals[3])
 
     prs = Presentation()
     prs.slide_width = Inches(SLIDE_W_IN)
@@ -695,6 +725,17 @@ def main() -> int:
         ir = json.loads(ir_path.read_text(encoding="utf-8"))
         if "elements" not in ir and isinstance(ir.get("diagram_ir"), dict):
             ir = ir["diagram_ir"]
+        target_slide = None
+        safe_area = manual_box
+        if args.template is not None:
+            new_title = ir.get("title") if args.update_title else None
+            target_slide, safe_area = create_slide_from_live_template(
+                prs,
+                template_path=args.template,
+                template_slide_1based=args.template_slide,
+                new_title=new_title,
+                manual_safe_area=manual_box,
+            )
         render_ir_to_slide(
             prs,
             ir,
@@ -703,6 +744,8 @@ def main() -> int:
             show_title=args.show_title,
             base_dir=ir_path.parent,
             theme_dict=theme_dict,
+            target_slide=target_slide,
+            safe_area=safe_area,
         )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
