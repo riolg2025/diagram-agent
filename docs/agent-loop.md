@@ -1,100 +1,50 @@
 # Agent Loop
 
-The agent loop is the core behavior model for V0.1.
-
-The agent should not behave as:
+`diagram-agent` replaces black-box "guess and draw" prompting with an auditable, evidence-grounded loop:
 
 ```text
-input diagram -> guess -> output diagram
+Ingest & Triage (.pptx / .ppt / .pdf / images; filter watermarks, isolate diagram slides)
+  ↓
+Extract Evidence & Audit Health (native shapes, Visio, screenshots, typos, duplicates, highlights)
+  ↓
+Confidence Gate & Interactive Confirmation (choice dialogs where supported; expert recommendation first)
+  ├── Continue (high confidence, zero ambiguity)
+  ├── Clarify  (targeted 1–3 bounded questions)
+  └── Block    (missing critical source information)
+  ↓
+Author Schema-Validated Diagram IR (unified visual primitives, optional multi-diagram split)
+  ↓
+Automated Lint (JSON Schema + low-false-positive geometry & readability checks)
+  ↓
+Deterministic Compile (Standalone SVG + Native Editable 16:9 PPTX; optional theme & Safe Area)
+  ↓
+Visual Inspection QA (render PNG preview & inspect layout, spacing, wrapping, crossings)
+  ↓
+Repair / Deliver
 ```
 
-It should behave as an evidence-grounded loop:
+## Stage Details
 
-```text
-Observe
-  ↓
-Extract Evidence
-  ↓
-Infer
-  ↓
-Validate
-  ↓
-Confidence Gate
-  ├── Continue
-  ├── Clarify
-  └── Block
-  ↓
-Semantic Model
-  ↓
-Intent Model
-  ↓
-Diagram IR
-  ↓
-Compile / Render
-  ↓
-Validate Result
-  ↓
-Repair / Done
-```
+### 1. Ingest & Triage
+Read the raw input without prematurely guessing intent. Whole decks (`.pptx`, legacy `.ppt`, `.pdf`) or screenshot bundles pass through `diagram-agent ingest` (`tools/ingest_source.py`), which filters diagonal/confidential watermarks and separates diagram slides from non-diagram covers and text pages.
 
-## Observe
+### 2. Extract Evidence & Audit Health
+Record observable facts with provenance and confidence: native text, geometry, fill/stroke highlights, dashed/faint connectors, embedded Visio objects, surrounding slide context, and large UI screenshots. Surface concrete defects (typos, duplicate labels, orphaned shapes, ambiguous color emphasis) automatically.
 
-Observe the raw material without prematurely interpreting it.
+### 3. Confidence Gate & Interactive Confirmation
+Never silently rewrite author intent or hide typo fixes. When ambiguities, errors, or structural split options exist:
+- Adopt the matching domain-expert persona and attach an explicit **recommendation + rationale** to every confirmation item.
+- In Agent hosts with native choice-dialog UIs (e.g., Gemini `ask_question`, Claude Code `AskUserQuestion`, Codex/WorkBuddy), present bounded decisions as 1–3 concise multiple-choice questions; fall back to a numbered text checklist in CLI/text-only hosts.
+- Saying "continue" after one slide only authorizes moving to evidence extraction and confirmation for the next slide—never skipping the confirmation gate.
 
-The material may include a diagram image, native presentation structure, OCR text, surrounding slide content, or user-provided context.
+### 4. Author Diagram IR
+Translate confirmed structure and intent into a schema-validated `*.ir.json` file using the unified visual primitives (containers, swimlanes, cards, cylinders, pills, callout cards, legends, step badges, real UI `image_card` frames, and routed connectors). For long documents or overcrowded 2-in-1 slides, decompose into a cohesive multi-diagram set (`1 overview + N deep-dives`).
 
-## Extract Evidence
+### 5. Automated Lint
+Run `diagram-agent lint` (`tools/lint_diagram.py`) to verify JSON Schema compliance and catch out-of-bounds elements, peer node overlaps, text overflow, connector crossings through unrelated nodes, and `< 11px` font readability issues on wide canvases.
 
-Extract observable facts from the source.
+### 6. Deterministic Compile
+Compile the validated Diagram IR via `diagram-agent render` into standalone SVG and/or native editable 16:9 PowerPoint (`.pptx`), applying the selected enterprise theme or WCAG-checked brand palette and optional Safe Area / reference template shell.
 
-Evidence should preserve source, confidence, and provenance.
-
-## Infer
-
-Build explicit hypotheses from evidence.
-
-Inference is allowed, but inferred claims must not be confused with directly observed evidence.
-
-## Validate
-
-Validate hypotheses against the available evidence, visual grammar, context, and domain knowledge.
-
-## Confidence Gate
-
-The confidence gate decides what the agent should do next.
-
-- Continue: confidence is sufficient to keep building the model.
-- Clarify: a targeted user question can resolve meaningful ambiguity.
-- Block: the agent cannot proceed responsibly with the available information.
-
-See `docs/confidence-gate.md` for the V0.1 rule of thumb.
-
-## Semantic Model
-
-The semantic model represents interpreted meaning while preserving evidence links.
-
-## Intent Model
-
-The intent model represents the likely communication goal of the diagram.
-
-## Diagram IR
-
-Diagram IR is the structured intermediate representation that downstream renderers can consume.
-
-V0.1 names this layer but does not yet define a complete IR schema.
-
-## Compile / Render
-
-Compilation should be deterministic once the Diagram IR is fixed.
-
-Renderers may eventually target SVG, PPTX, or other formats.
-
-## Validate Result
-
-The loop ends only after result validation, not after generation.
-
-The generated output should be checked against the intended semantic and visual structure.
-
-## Repair / Done
-
-If validation fails, the agent should repair the result and validate again. If validation passes, the task is done.
+### 7. Visual Inspection QA & Repair
+Render the output to PNG (`diagram-agent preview`) and visually inspect typography, wrapping, alignment, connector routing, and whitespace before delivery. If any visual defect appears, patch the Diagram IR or renderer, re-compile, and re-inspect until clean.
