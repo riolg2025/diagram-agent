@@ -632,11 +632,18 @@ def render_ir_to_slide(
     elements = ir.get("elements", [])
 
     if width is None:
+        min_left = min(
+            (e["layout"]["x"] for e in elements if "layout" in e and "x" in e["layout"]),
+            default=32,
+        )
         max_right = max(
-            (e["layout"]["x"] + e["layout"].get("width", 0) for e in elements if "layout" in e),
+            (e["layout"]["x"] + e["layout"].get("width", 0) for e in elements if "layout" in e and "x" in e["layout"]),
             default=1600,
         )
-        width = max(1600, int(max_right + 32))
+        if safe_area is not None:
+            width = max(600, int(max_right + max(24, min_left)))
+        else:
+            width = max(1600, int(max_right + 32))
     if height is None:
         max_bottom = max(
             (e["layout"]["y"] + e["layout"].get("height", 0) for e in elements if "layout" in e),

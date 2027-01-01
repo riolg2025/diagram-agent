@@ -57,6 +57,12 @@ def is_full_bleed_background(shp: Any, slide_w: float, slide_h: float) -> bool:
     return (w * h) / max(1.0, slide_w * slide_h) >= 0.82
 
 
+FOOTER_TEXT_PATTERN = re.compile(
+    r"(^\d+(\s*/\s*\d+)?$|www\.|https?://|©|copyright|版权|有限公司|科技|集团|all\s+rights)",
+    re.IGNORECASE,
+)
+
+
 def is_chrome_shape(shp: Any, slide_w: float, slide_h: float) -> bool:
     """Heuristic classifier for slide chrome (header bar, title, logo, footer, page number)."""
     if is_watermark_shape(shp, slide_w, slide_h):
@@ -77,22 +83,47 @@ def is_chrome_shape(shp: Any, slide_w: float, slide_h: float) -> bool:
     right_r = (left + w) / max(1.0, slide_w)
     h_r = h / max(1.0, slide_h)
     w_r = w / max(1.0, slide_w)
+    stype = int(getattr(shp, "shape_type", 0) or 0)
+    is_line = stype == 9  # MSO_SHAPE_TYPE.LINE
+    is_pic = stype == 13  # MSO_SHAPE_TYPE.PICTURE
+    txt = _shape_text(shp)
 
-    # Top header zone (header bar, title, logo, subtitle line)
-    if bot_r <= 0.19:
+    # Lines / connectors are ONLY chrome if they are wide horizontal dividers or tall edge bars
+    if is_line:
+        if w_r >= 0.55 and h_r <= 0.025 and (bot_r <= 0.22 or top_r >= 0.88):
+            return True
+        if h_r >= 0.55 and w_r <= 0.025 and (left_r <= 0.03 or right_r >= 0.97):
+            return True
+        return False
+
+    # Primary top header band (title, header banner, top-corner logo)
+    if bot_r <= 0.135:
         return True
-    # Bottom footer zone (copyright, URL, page number, bottom line)
-    if top_r >= 0.90:
-        return True
-    # Thin horizontal accent/divider lines near top or bottom
-    if h_r <= 0.03 and (bot_r <= 0.22 or top_r >= 0.88):
+    # Secondary top header band (wide subtitle / full-width header bar / corner picture logo)
+    if bot_r <= 0.20:
+        if w_r >= 0.45:
+            return True
+        if is_pic and w_r <= 0.25 and (left_r <= 0.08 or right_r >= 0.92):
+            return True
+    # Thin wide horizontal accent/divider bar near top or bottom
+    if h_r <= 0.03 and w_r >= 0.55 and (bot_r <= 0.22 or top_r >= 0.88):
         return True
     # Thin vertical edge accent bars pinned to left or right edge
-    if w_r <= 0.03 and (left_r <= 0.03 or right_r >= 0.97):
+    if w_r <= 0.03 and h_r >= 0.40 and (left_r <= 0.03 or right_r >= 0.97):
         return True
-    # Small corner logo/badge near top corners (allowing slightly taller logos up to 22% height)
-    if bot_r <= 0.22 and w_r <= 0.25 and (left_r <= 0.08 or right_r >= 0.92):
+    # Corner logo picture near top corners (up to 22% height)
+    if is_pic and bot_r <= 0.22 and w_r <= 0.25 and (left_r <= 0.08 or right_r >= 0.92):
         return True
+    # Bottom footer zone (wide bar, semantic footer text, page number, or corner logo)
+    if top_r >= 0.90:
+        if w_r >= 0.40:
+            return True
+        if is_pic and (left_r <= 0.10 or right_r >= 0.90):
+            return True
+        if txt and FOOTER_TEXT_PATTERN.search(txt):
+            return True
+        if txt and top_r >= 0.92 and (left_r <= 0.08 or right_r >= 0.88):
+            return True
     return False
 
 
