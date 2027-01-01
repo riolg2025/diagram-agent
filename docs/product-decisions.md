@@ -59,3 +59,17 @@ This document records the product boundaries, workflow rules, and visual design 
 ### Never Skip the Confirmation Gate on "Continue"
 - Saying "continue" or "next slide" after accepting a previous diagram only authorizes moving to **evidence extraction and the confirmation checklist** for the next diagram—never jumping straight to drawing.
 - Any typo fix, added Chinese/English subtitle, semantic assumption, or layout restructuring must still be surfaced with a domain-expert recommendation and approved by the user before rendering.
+
+## 4. V0.4 Validated Scope Decisions
+
+### Ingest Whole Documents, Reconstruct Diagrams Only (No Full-Deck Conversion)
+- Users may feed an entire multi-slide `.pptx`, legacy `.ppt`, `.pdf`, or screenshot bundle into `tools/ingest_source.py` so they never have to manually screenshot diagram pages.
+- However, `diagram-agent` **does not** own full-deck conversion or beautification of covers, directories, and text slides. Real-world deck testing confirmed that preserving plain legacy text slides beside publication-grade diagrams lowers perceived quality, while competing on general slide layout design dilutes the core diagram moat.
+- Default output for multi-slide inputs is strictly the reconstructed diagrams: standalone SVGs and/or a **diagram-only native editable 16:9 `.pptx` pack** (plus optional `--template` / `--safe-area` parameters when invoked by external AI-PPT tools or corporate templates).
+
+### Watermark Immunity Without Watermark Removal
+- Automatically detect and ignore diagonal, tiled, or confidential watermarks during text/node extraction, duplicate checks, chrome detection, and brand color sampling.
+- Never attempt to erase watermarks from preserved real product screenshots (`image_card`).
+
+### Prefer Interactive Choice Dialogs for Confirmation
+- In Agent hosts with native choice-dialog UIs, present bounded confirmation items (1–3 concise questions, expert recommendation first) as structured multiple-choice dialogs so users do not miss questions in long text replies; fall back to a numbered text checklist in CLI/text-only hosts.

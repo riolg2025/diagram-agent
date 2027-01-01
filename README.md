@@ -110,19 +110,24 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 │   ├── confidence-gate.md
 │   ├── evidence-grounding.md
 │   ├── product-decisions.md
+│   ├── v0.4-roadmap.md
 │   └── assets/                  # Rendered SVG previews for showcase
 ├── schemas/                     # Stable JSON Schema contracts (evidence -> IR -> validation)
 ├── tools/
-│   ├── extract_ppt_evidence.py  # PPTX/Visio evidence extractor & diagram health checker
+│   ├── ingest_source.py         # Unified ingress (.pptx / legacy .ppt / .pdf / images) & diagram triage
+│   ├── extract_ppt_evidence.py  # PPTX/Visio evidence extractor, watermark filter & diagram health checker
+│   ├── theme_from_brand.py      # Brand color extraction (Logo / PPTX / hex) & safe palette generator
 │   ├── lint_diagram.py          # Low-false-positive geometry & readability linter
 │   └── validate-fixtures.py     # Schema validation harness
 ├── renderers/
-│   ├── svg_renderer.py          # Deterministic Enterprise Blue-Slate SVG renderer
-│   └── pptx_renderer.py         # Deterministic native editable 16:9 PowerPoint (.pptx) renderer
+│   ├── themes.py                # 4 enterprise themes + WCAG-checked brand palette derivation
+│   ├── template_shell.py        # Optional reference-shell & Safe Area adapter for external templates
+│   ├── svg_renderer.py          # Deterministic multi-theme SVG renderer
+│   └── pptx_renderer.py         # Deterministic native editable 16:9 PowerPoint (.pptx) diagram exporter
 ├── examples/                    # Real-world validated Diagram IR examples
 ├── knowledge/
 ├── skills/
-│   ├── diagram-reconstruct/     # Scenario 1 Skill: PPTX/screenshot -> clean SVG + editable PPTX
+│   ├── diagram-reconstruct/     # Scenario 1 Skill: PPTX/PDF/screenshot -> clean SVG + editable PPTX
 │   └── diagram-generate/        # Scenario 2 Skill: text/long doc -> single or multi-diagram set
 └── benchmark/
 ```
@@ -132,7 +137,7 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 - **V0.1 Spec**: Completed — core concepts, agent loop, confidence gate, and 7 draft JSON Schemas.
 - **V0.2 Working Skill & Engine**: Completed — PPTX evidence extractor, deterministic SVG renderer, 11 real-world enterprise showcase diagrams, and reusable Agent Skills (`diagram-reconstruct` & `diagram-generate`).
 - **V0.3 Rich Primitives, Geometry Linter & Native Editable PPTX**: Completed — expanded visual building blocks, Visio OLE / faint connector / WMF-EMF extraction, low-false-positive geometry linter (`tools/lint_diagram.py`), and native editable 16:9 `.pptx` exporter (`renderers/pptx_renderer.py`).
-- **V0.4 Multi-Theme Engine, Live-Template Reuse & Full-Deck Modernization (Active — M1/M2/M3 Shipped)**:
+- **V0.4 Multi-Theme Engine, Multi-Format Ingress & Template Integration (Active — M1/M2/M3 Shipped)**:
   - [x] **M1**: 4 enterprise themes (`enterprise_blue`, `consult_minimal`, `industrial_teal`, `dark_exec`), safe WCAG-checked brand palette derivation from Logo / PPTX header / hex (`renderers/themes.py`, `tools/theme_from_brand.py`), interactive choice-dialog confirmation rules, and watermark immunity in Skills
-  - [x] **M2**: Live-template chrome reuse (`renderers/template_shell.py`), automatic Safe Area rendering, edge-anchored 4:3 -> 16:9 adaptation without aspect-ratio distortion, and `--template` / `--update-title` / `--section-accent` flags
-  - [x] **M3**: Unified ingress adapter (`tools/ingest_source.py`) supporting `.pptx`, legacy `.ppt`, `.pdf`, and standalone images; automated watermark filtering & slide triage; and in-place full-deck upgrade with AI-friendly `.deck.json` blueprints (`tools/upgrade_deck.py`)
+  - [x] **M2**: Optional Safe-Area & reference-shell adapter (`renderers/template_shell.py`) with `--template` / `--safe-area` / `--update-title` / `--section-accent` for external AI-PPT tools and corporate templates
+  - [x] **M3**: Unified multi-format ingress (`tools/ingest_source.py` for `.pptx`, legacy `.ppt`, `.pdf`, and images), automated watermark filtering, and diagram-slide triage (ingests whole decks to isolate and reconstruct diagrams only, without owning non-diagram text slide layouts)

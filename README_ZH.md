@@ -99,9 +99,9 @@ python3 -m venv .venv
 - **V0.1 规范定义**：已完成核心概念、Agent 循环、置信度闸门与 7 份核心规范定义。
 - **V0.2 可复用 Skill 与画图引擎**：已完成 PPT 证据提取器、企业蓝灰矢量画图引擎、11 张企业级架构/流程图验收，以及场景 1/2 两大可复用 Skill（`diagram-reconstruct`、`diagram-generate`）。
 - **V0.3 视觉积木扩充、几何体检器与原生可编辑 PPT**：已完成全套企业积木扩充、Visio/虚线连线证据提取、低误报几何体检器（`tools/lint_diagram.py`）与原生可编辑 16:9 PPT 导出器（`renderers/pptx_renderer.py`）。
-- **V0.4 多主题皮肤、活模板复用与整份 PPT 原地升级（当前 — M1/M2/M3 已落地）**：
+- **V0.4 多主题皮肤、多格式统一入口与外部模板安全区适配（当前 — M1/M2/M3 已落地）**：
   - [x] **M1**：4 套企业主题皮肤（企业蓝 / 咨询极简 / 工业青灰 / 深色大屏）、Logo / 成品页眉 / 主色安全色板派生（`renderers/themes.py`、`tools/theme_from_brand.py`），以及 Skill 弹出式选择题确认与防水印规则
-  - [x] **M2**：成品页“活模板”外壳复用（`renderers/template_shell.py`）、自动内容安全区绘图与 4:3 → 16:9 无变形边缘锚点适配（`--template` / `--update-title` / `--section-accent`）
-  - [x] **M3**：统一入口适配器（`tools/ingest_source.py`，支持 `.pptx`/老 `.ppt`/`.pdf`/图片）、水印自动过滤与图页分诊，以及整份旧 PPT 原地升级与 AI 友好结构化蓝图导出（`tools/upgrade_deck.py`）
+  - [x] **M2**：面向外部 AI-PPT 工具与企业模板的可选安全区/外壳适配（`renderers/template_shell.py`，支持 `--template` / `--safe-area` / `--update-title` / `--section-accent`）
+  - [x] **M3**：多格式统一入口（`tools/ingest_source.py`，支持直接输入整份 `.pptx`/老 `.ppt`/`.pdf`/图片）、水印自动过滤与图页自动分诊（只挑架构图页批量重绘，不做全文文字页排版）
 
-更多已确认的产品边界与视觉规范，请查看 [docs/product-decisions.md](docs/product-decisions.md)。
+更多已确认的产品边界与视觉规范，请查看 [docs/product-decisions.md](docs/product-decisions.md) 与 [docs/v0.4-roadmap.md](docs/v0.4-roadmap.md)。
