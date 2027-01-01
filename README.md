@@ -131,8 +131,8 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 
 - **V0.1 Spec**: Completed — core concepts, agent loop, confidence gate, and 7 draft JSON Schemas.
 - **V0.2 Working Skill & Engine**: Completed — PPTX evidence extractor, deterministic SVG renderer, 11 real-world enterprise showcase diagrams, and reusable Agent Skills (`diagram-reconstruct` & `diagram-generate`).
-- **V0.3 Rich Primitives, Geometry Linter & Native Editable PPTX (Active)**:
-  - [x] Expanded visual building blocks: `image_card`, `cylinder`, `span_bar`, `pill`, `callout_card`, `legend_box`, `step_badge`, container `left_band_color`/`left_band_label`, styled connector pills, and industrial/generic icons
-  - [x] Visio OLE (`.vsdx`), faint/dashed connector, and `.wmf`/`.emf` screenshot detection in `tools/extract_ppt_evidence.py`
-  - [x] Low-false-positive non-blocking geometry & readability linter (`tools/lint_diagram.py` & built into renderers)
-  - [x] Deterministic native editable 16:9 PowerPoint exporter (`renderers/pptx_renderer.py`) supporting single and multi-slide decks from Diagram IR
+- **V0.3 Rich Primitives, Geometry Linter & Native Editable PPTX**: Completed — expanded visual building blocks, Visio OLE / faint connector / WMF-EMF extraction, low-false-positive geometry linter (`tools/lint_diagram.py`), and native editable 16:9 `.pptx` exporter (`renderers/pptx_renderer.py`).
+- **V0.4 Multi-Theme Engine, Live-Template Reuse & Full-Deck Modernization (Active — M1/M2/M3 Shipped)**:
+  - [x] **M1**: 4 enterprise themes (`enterprise_blue`, `consult_minimal`, `industrial_teal`, `dark_exec`), safe WCAG-checked brand palette derivation from Logo / PPTX header / hex (`renderers/themes.py`, `tools/theme_from_brand.py`), interactive choice-dialog confirmation rules, and watermark immunity in Skills
+  - [x] **M2**: Live-template chrome reuse (`renderers/template_shell.py`), automatic Safe Area rendering, edge-anchored 4:3 -> 16:9 adaptation without aspect-ratio distortion, and `--template` / `--update-title` / `--section-accent` flags
+  - [x] **M3**: Unified ingress adapter (`tools/ingest_source.py`) supporting `.pptx`, legacy `.ppt`, `.pdf`, and standalone images; automated watermark filtering & slide triage; and in-place full-deck upgrade with AI-friendly `.deck.json` blueprints (`tools/upgrade_deck.py`)

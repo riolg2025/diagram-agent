@@ -98,10 +98,10 @@ python3 -m venv .venv
 
 - **V0.1 规范定义**：已完成核心概念、Agent 循环、置信度闸门与 7 份核心规范定义。
 - **V0.2 可复用 Skill 与画图引擎**：已完成 PPT 证据提取器、企业蓝灰矢量画图引擎、11 张企业级架构/流程图验收，以及场景 1/2 两大可复用 Skill（`diagram-reconstruct`、`diagram-generate`）。
-- **V0.3 视觉积木扩充、几何体检器与原生可编辑 PPT（当前）**：
-  - [x] 扩充通用视觉积木：`image_card`、`cylinder`、`span_bar`、`pill`、`callout_card`、`legend_box`、`step_badge`、容器左侧竖向阶段色带、带样式连线胶囊及工业/通用图标
-  - [x] 增强 PPT 证据提取：支持嵌入式 Visio（`.vsdx`）、虚线/浅色连线坐标以及 `.wmf`/`.emf` 矢量截图识别（`tools/extract_ppt_evidence.py`）
-  - [x] 低误报几何与可读性体检器（`tools/lint_diagram.py`，并内置于渲染器中）
-  - [x] 确定性原生可编辑 16:9 PPT 导出器（`renderers/pptx_renderer.py`），支持单页与多页成套输出
+- **V0.3 视觉积木扩充、几何体检器与原生可编辑 PPT**：已完成全套企业积木扩充、Visio/虚线连线证据提取、低误报几何体检器（`tools/lint_diagram.py`）与原生可编辑 16:9 PPT 导出器（`renderers/pptx_renderer.py`）。
+- **V0.4 多主题皮肤、活模板复用与整份 PPT 原地升级（当前 — M1/M2/M3 已落地）**：
+  - [x] **M1**：4 套企业主题皮肤（企业蓝 / 咨询极简 / 工业青灰 / 深色大屏）、Logo / 成品页眉 / 主色安全色板派生（`renderers/themes.py`、`tools/theme_from_brand.py`），以及 Skill 弹出式选择题确认与防水印规则
+  - [x] **M2**：成品页“活模板”外壳复用（`renderers/template_shell.py`）、自动内容安全区绘图与 4:3 → 16:9 无变形边缘锚点适配（`--template` / `--update-title` / `--section-accent`）
+  - [x] **M3**：统一入口适配器（`tools/ingest_source.py`，支持 `.pptx`/老 `.ppt`/`.pdf`/图片）、水印自动过滤与图页分诊，以及整份旧 PPT 原地升级与 AI 友好结构化蓝图导出（`tools/upgrade_deck.py`）
 
 更多已确认的产品边界与视觉规范，请查看 [docs/product-decisions.md](docs/product-decisions.md)。

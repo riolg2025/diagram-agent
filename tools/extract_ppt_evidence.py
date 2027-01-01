@@ -29,6 +29,10 @@ COMMON_TYPOS = {
     "apigateway": "API Gateway",
     "exector": "Executor",
 }
+WATERMARK_PATTERNS = (
+    re.compile(r"(内部资料|机密|绝密|保密|严禁外传|仅供内部|草稿)", re.IGNORECASE),
+    re.compile(r"\b(CONFIDENTIAL|INTERNAL\s*ONLY|DO\s*NOT\s*DISTRIBUTE|DRAFT)\b", re.IGNORECASE),
+)
 
 
 def emu_to_in(value: int | None) -> float:
@@ -82,11 +86,13 @@ def flatten_shapes(shapes: Any, offset_x: int = 0, offset_y: int = 0, group_path
         height = emu_to_in(shape.height)
         area = round(width * height, 3)
 
+        rotation = round(float(getattr(shape, "rotation", 0.0) or 0.0), 1)
         entry: dict[str, Any] = {
             "name": name,
             "shape_type": stype,
             "region": {"x": left, "y": top, "width": width, "height": height},
             "area": area,
+            "rotation": rotation,
             "fill": get_fill_rgb(shape),
             "line": get_line_info(shape),
             "in_group": bool(group_path),
@@ -189,6 +195,7 @@ def analyze_slide(
         return f"e-s{slide_num}-{seq:03d}"
 
     slide_title = ""
+    watermarks_ignored = 0
     large_pictures: list[dict[str, Any]] = []
     text_items: list[tuple[str, str, dict[str, Any]]] = []  # (evidence_id, text, item)
     peer_boxes: list[tuple[str, str, str | None, dict[str, Any]]] = []  # (eid, text, fill, item)
@@ -198,6 +205,11 @@ def analyze_slide(
         region = item["region"]
         text = item["text"]
         line_info = item["line"]
+        rot = abs(float(item.get("rotation", 0.0))) % 360.0
+        is_diag = (8.0 <= rot <= 82.0) or (98.0 <= rot <= 172.0) or (188.0 <= rot <= 262.0) or (278.0 <= rot <= 352.0)
+        if text and (is_diag or (any(pat.search(text) for pat in WATERMARK_PATTERNS) and 0.18 * slide_h <= region["y"] <= 0.85 * slide_h)):
+            watermarks_ignored += 1
+            continue
 
         # 1. Slide title (top banner) -> context evidence, not diagram body
         if not slide_title and text and region["y"] < 0.75 and region["width"] > 3.0:
@@ -493,14 +505,37 @@ def analyze_slide(
                 "evidence_ids": [],
             })
 
+    if watermarks_ignored:
+        checks.append({
+            "kind": "watermarks_ignored",
+            "severity": "info",
+            "message": f"已自动识别并忽略 {watermarks_ignored} 个斜向/机密水印元素，避免干扰节点提取与体检。",
+            "evidence_ids": [],
+        })
+
+    # Slide triage: diagram_reconstruct vs preserve_non_diagram
+    connector_count = sum(1 for e in evidence if e["type"] == "connector")
+    shape_node_count = sum(1 for e in evidence if e["type"] == "shape" and e.get("content", "") != "")
+    has_visio = any(c["kind"] in ("embedded_visio_object", "wmf_or_emf_images") for c in checks)
+    is_diagram_slide = (
+        mode in ("screenshot_dominant", "mixed")
+        or has_visio
+        or connector_count >= 1
+        or shape_node_count >= 3
+        or len(peer_boxes) >= 3
+    )
+    triage = "diagram_reconstruct" if is_diagram_slide else "preserve_non_diagram"
+
     return {
         "slide_number": slide_num,
         "slide_title": slide_title,
         "mode": mode,
+        "triage": triage,
         "stats": {
             "evidence_count": len(evidence),
             "text_count": len(text_items),
             "large_screenshots": len(large_pictures),
+            "watermarks_ignored": watermarks_ignored,
             "health_warnings": sum(1 for c in checks if c["severity"] in ("warn", "high")),
         },
         "health_checks": checks,
@@ -518,7 +553,8 @@ def print_summary(report: dict[str, Any]) -> None:
         }[s["mode"]]
         st = s["stats"]
         print(f"\n[第 {s['slide_number']} 页] {s['slide_title'] or '（无页标题）'}")
-        print(f"  构成：{mode_label} | 提取证据 {st['evidence_count']} 条 | 待确认问题 {st['health_warnings']} 项")
+        triage_label = "建议重绘（图页）" if s.get("triage") == "diagram_reconstruct" else "直接保留（非图页）"
+        print(f"  分诊：{triage_label} | 构成：{mode_label} | 提取证据 {st['evidence_count']} 条 | 待确认问题 {st['health_warnings']} 项")
         if s["health_checks"]:
             for chk in s["health_checks"]:
                 tag = {"high": "重点", "warn": "待确认", "info": "提示"}.get(chk["severity"], "提示")
@@ -544,10 +580,13 @@ def main() -> int:
             continue
         slides_out.append(analyze_slide(slide, idx, slide_w, slide_h, args.pptx_path.name, pptx_path=args.pptx_path))
 
+    ratio = slide_w / max(0.1, slide_h)
+    aspect_label = "16:9" if abs(ratio - 16 / 9) < 0.08 else ("4:3" if abs(ratio - 4 / 3) < 0.08 else f"{ratio:.2f}:1")
     report = {
         "source_file": args.pptx_path.name,
         "slide_count": len(prs.slides),
         "slide_size_in": {"width": slide_w, "height": slide_h},
+        "aspect_ratio": aspect_label,
         "slides": slides_out,
     }
 
