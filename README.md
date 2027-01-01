@@ -111,13 +111,20 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 │   ├── evidence-grounding.md
 │   ├── product-decisions.md
 │   ├── v0.4-roadmap.md
+│   ├── v0.5-roadmap.md
+│   ├── integration-guide.md     # Unified CLI & MCP Server setup for external AI-PPT & Agent hosts
 │   └── assets/                  # Rendered SVG previews for showcase
+├── diagram_agent/
+│   ├── api.py                   # Stable JSON-serializable Python API (5 core capabilities)
+│   ├── cli.py                   # Unified CLI (`diagram-agent` with --json envelope)
+│   └── mcp_server.py            # Zero-extra-dependency MCP JSON-RPC 2.0 stdio server
 ├── schemas/                     # Stable JSON Schema contracts (evidence -> IR -> validation)
 ├── tools/
 │   ├── ingest_source.py         # Unified ingress (.pptx / legacy .ppt / .pdf / images) & diagram triage
 │   ├── extract_ppt_evidence.py  # PPTX/Visio evidence extractor, watermark filter & diagram health checker
 │   ├── theme_from_brand.py      # Brand color extraction (Logo / PPTX / hex) & safe palette generator
 │   ├── lint_diagram.py          # Low-false-positive geometry & readability linter
+│   ├── test_v05_contract.py     # End-to-end CLI & MCP contract test suite
 │   └── validate-fixtures.py     # Schema validation harness
 ├── renderers/
 │   ├── themes.py                # 4 enterprise themes + WCAG-checked brand palette derivation
@@ -137,7 +144,8 @@ Add `--show-title` only if you want the metadata title rendered inside the canva
 - **V0.1 Spec**: Completed — core concepts, agent loop, confidence gate, and 7 draft JSON Schemas.
 - **V0.2 Working Skill & Engine**: Completed — PPTX evidence extractor, deterministic SVG renderer, 11 real-world enterprise showcase diagrams, and reusable Agent Skills (`diagram-reconstruct` & `diagram-generate`).
 - **V0.3 Rich Primitives, Geometry Linter & Native Editable PPTX**: Completed — expanded visual building blocks, Visio OLE / faint connector / WMF-EMF extraction, low-false-positive geometry linter (`tools/lint_diagram.py`), and native editable 16:9 `.pptx` exporter (`renderers/pptx_renderer.py`).
-- **V0.4 Multi-Theme Engine, Multi-Format Ingress & Template Integration (Active — M1/M2/M3 Shipped)**:
-  - [x] **M1**: 4 enterprise themes (`enterprise_blue`, `consult_minimal`, `industrial_teal`, `dark_exec`), safe WCAG-checked brand palette derivation from Logo / PPTX header / hex (`renderers/themes.py`, `tools/theme_from_brand.py`), interactive choice-dialog confirmation rules, and watermark immunity in Skills
-  - [x] **M2**: Optional Safe-Area & reference-shell adapter (`renderers/template_shell.py`) with `--template` / `--safe-area` / `--update-title` / `--section-accent` for external AI-PPT tools and corporate templates
-  - [x] **M3**: Unified multi-format ingress (`tools/ingest_source.py` for `.pptx`, legacy `.ppt`, `.pdf`, and images), automated watermark filtering, and diagram-slide triage (ingests whole decks to isolate and reconstruct diagrams only, without owning non-diagram text slide layouts)
+- **V0.4 Multi-Theme Engine, Multi-Format Ingress & Template Integration**: Completed — 4 enterprise themes + WCAG-checked brand palette derivation (`renderers/themes.py`, `tools/theme_from_brand.py`), optional Safe-Area & reference-shell adapter (`renderers/template_shell.py`), unified multi-format ingress (`tools/ingest_source.py` for `.pptx`/`.ppt`/`.pdf`/images), automated watermark filtering, and diagram-slide triage.
+- **V0.5 Standard External Integration Interface (Active — Shipped)**:
+  - Installable package (`pyproject.toml`) exposing `diagram-agent` (Unified CLI with `--json` envelope) and `diagram-agent-mcp` (zero-extra-dependency MCP JSON-RPC 2.0 stdio server)
+  - 5 standard external tools (`diagram_ingest`, `diagram_derive_theme`, `diagram_lint`, `diagram_render`, `diagram_preview`) + 3 read-only MCP resources + automated contract test suite (`tools/test_v05_contract.py`)
+  - Ready-to-paste integration guide for Claude Code, Cursor, Codex, Gemini CLI, and external AI-PPT pipelines: [docs/integration-guide.md](docs/integration-guide.md)

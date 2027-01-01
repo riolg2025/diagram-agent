@@ -99,9 +99,10 @@ python3 -m venv .venv
 - **V0.1 规范定义**：已完成核心概念、Agent 循环、置信度闸门与 7 份核心规范定义。
 - **V0.2 可复用 Skill 与画图引擎**：已完成 PPT 证据提取器、企业蓝灰矢量画图引擎、11 张企业级架构/流程图验收，以及场景 1/2 两大可复用 Skill（`diagram-reconstruct`、`diagram-generate`）。
 - **V0.3 视觉积木扩充、几何体检器与原生可编辑 PPT**：已完成全套企业积木扩充、Visio/虚线连线证据提取、低误报几何体检器（`tools/lint_diagram.py`）与原生可编辑 16:9 PPT 导出器（`renderers/pptx_renderer.py`）。
-- **V0.4 多主题皮肤、多格式统一入口与外部模板安全区适配（当前 — M1/M2/M3 已落地）**：
-  - [x] **M1**：4 套企业主题皮肤（企业蓝 / 咨询极简 / 工业青灰 / 深色大屏）、Logo / 成品页眉 / 主色安全色板派生（`renderers/themes.py`、`tools/theme_from_brand.py`），以及 Skill 弹出式选择题确认与防水印规则
-  - [x] **M2**：面向外部 AI-PPT 工具与企业模板的可选安全区/外壳适配（`renderers/template_shell.py`，支持 `--template` / `--safe-area` / `--update-title` / `--section-accent`）
-  - [x] **M3**：多格式统一入口（`tools/ingest_source.py`，支持直接输入整份 `.pptx`/老 `.ppt`/`.pdf`/图片）、水印自动过滤与图页自动分诊（只挑架构图页批量重绘，不做全文文字页排版）
+- **V0.4 多主题皮肤、多格式统一入口与外部模板安全区适配**：已完成 4 套企业主题皮肤与品牌色安全派生（`renderers/themes.py`、`tools/theme_from_brand.py`）、外部模板安全区适配（`renderers/template_shell.py`）、多格式统一入口（`tools/ingest_source.py`，支持 `.pptx`/老 `.ppt`/`.pdf`/图片）、水印自动过滤与图页分诊。
+- **V0.5 对外标准对接接口：统一 CLI + 零重依赖 MCP 服务（当前 — 已落地）**：
+  - 提供标准打包配置（`pyproject.toml`），暴露统一命令行 `diagram-agent`（支持 `--json` 机器可读返回）与本地 stdio MCP 服务 `diagram-agent-mcp`
+  - 对外开放 5 个标准核心工具（`diagram_ingest`、`diagram_derive_theme`、`diagram_lint`、`diagram_render`、`diagram_preview`）与 3 项只读规范资源，并附带自动化契约测试（`tools/test_v05_contract.py`）
+  - 面向 Claude Code、Cursor、Codex、Gemini CLI 及外部 AI-PPT 工具的接入指南：[docs/integration-guide.md](docs/integration-guide.md)
 
-更多已确认的产品边界与视觉规范，请查看 [docs/product-decisions.md](docs/product-decisions.md) 与 [docs/v0.4-roadmap.md](docs/v0.4-roadmap.md)。
+更多已确认的产品边界与视觉规范，请查看 [docs/product-decisions.md](docs/product-decisions.md)、[docs/v0.4-roadmap.md](docs/v0.4-roadmap.md) 与 [docs/v0.5-roadmap.md](docs/v0.5-roadmap.md)。

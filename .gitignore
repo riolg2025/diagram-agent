@@ -16,6 +16,8 @@ node_modules/
 # Build and generated outputs
 dist/
 build/
+*.egg-info/
+__pycache__/
 coverage/
 .cache/
 tmp/
