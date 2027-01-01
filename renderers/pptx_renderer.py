@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from renderers.svg_renderer import THEMES, check_readability, lint_geometry
+from renderers.svg_renderer import check_readability, lint_geometry
+from renderers.themes import THEMES, resolve_theme
 
 SLIDE_W_IN = 13.333
 SLIDE_H_IN = 7.5
@@ -265,7 +266,7 @@ def render_node_pptx(
     cfg = theme["nodes"].get(variant, theme["nodes"]["standard"])
 
     fill_raw = style.get("fill", cfg["fill"])
-    fill = parse_hex("#1D4ED8" if str(fill_raw).startswith("url(") else fill_raw, "#EFF6FF")
+    fill = parse_hex(theme.get("core_grad_start", "#1D4ED8") if str(fill_raw).startswith("url(") else fill_raw, "#EFF6FF")
     stroke = parse_hex(style.get("stroke", cfg["stroke"]), "#BFDBFE")
     text_color = parse_hex(style.get("text_color", cfg["text"]), "#1E3A8A")
     bold = str(style.get("font_weight", cfg["font_weight"])) in ("600", "700", "bold")
@@ -383,8 +384,8 @@ def render_node_pptx(
         card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, m.x(x), m.y(y), m.w(w), m.h(h))
         set_shape_rx(card, rx, w, h)
         card.fill.solid()
-        card.fill.fore_color.rgb = parse_hex(style.get("fill", "#FFFFFF"), "#FFFFFF")
-        card.line.color.rgb = parse_hex(style.get("stroke", "#CBD5E1"), "#CBD5E1")
+        card.fill.fore_color.rgb = parse_hex(style.get("fill", theme.get("legend_fill", "#FFFFFF")), "#FFFFFF")
+        card.line.color.rgb = parse_hex(style.get("stroke", theme.get("legend_stroke", "#CBD5E1")), "#CBD5E1")
         card.line.width = Pt(1.0)
 
         tb_t = slide.shapes.add_textbox(m.x(x + 14), m.y(y + 8), m.w(w - 24), m.h(24))
@@ -392,7 +393,7 @@ def render_node_pptx(
             tb_t.text_frame,
             el.get("label", "图例"),
             m.pt(float(style.get("title_size", 12.5))),
-            parse_hex("#475569"),
+            parse_hex(theme.get("legend_title", "#475569")),
             bold=True,
             align=PP_ALIGN.LEFT,
             margin_lr=0.02,
@@ -421,7 +422,7 @@ def render_node_pptx(
                 tb_i.text_frame,
                 it.get("label", ""),
                 m.pt(item_fs),
-                parse_hex("#1E293B"),
+                parse_hex(theme.get("legend_text", "#1E293B")),
                 bold=False,
                 align=PP_ALIGN.LEFT,
                 margin_lr=0.01,
@@ -529,14 +530,14 @@ def render_connector_pptx(slide: Any, m: Mapper, el: dict[str, Any], theme: dict
                 pill.shadow.inherit = False
                 set_shape_rx(pill, 8.0, pw, ph)
                 pill.fill.solid()
-                pill.fill.fore_color.rgb = parse_hex(style.get("pill_fill", "#FFFFFF"), "#FFFFFF")
-                pill.line.color.rgb = parse_hex(style.get("pill_stroke", "#CBD5E1"), "#CBD5E1")
+                pill.fill.fore_color.rgb = parse_hex(style.get("pill_fill", theme.get("pill_fill", "#FFFFFF")), "#FFFFFF")
+                pill.line.color.rgb = parse_hex(style.get("pill_stroke", theme.get("pill_stroke", "#CBD5E1")), "#CBD5E1")
                 pill.line.width = Pt(1.0)
                 style_text_frame(
                     pill.text_frame,
                     label,
                     m.pt(fs),
-                    parse_hex(style.get("pill_text_color", "#334155"), "#334155"),
+                    parse_hex(style.get("pill_text_color", theme.get("pill_text", "#334155")), "#334155"),
                     bold=True,
                     margin_lr=0.01,
                     margin_tb=0.0,
@@ -566,14 +567,14 @@ def render_connector_pptx(slide: Any, m: Mapper, el: dict[str, Any], theme: dict
         add_connector_seg(slide, m, x + w - pad, y2, x + pad, y2, color=color, width_pt=1.8, tail=True)
         if label:
             tb = slide.shapes.add_textbox(m.x(x), m.y(y + h * 0.3), m.w(w), m.h(h * 0.4))
-            style_text_frame(tb.text_frame, label, m.pt(13), parse_hex("#334155"), bold=True)
+            style_text_frame(tb.text_frame, label, m.pt(13), parse_hex(theme["title_color"]), bold=True)
     elif kind == "cycle":
         y1, y2 = y + h * 0.25, y + h * 0.75
         add_connector_seg(slide, m, x + w * 0.12, y1, x + w * 0.88, y1, color=color, width_pt=1.8, tail=True)
         add_connector_seg(slide, m, x + w * 0.88, y2, x + w * 0.12, y2, color=color, width_pt=1.8, tail=True)
         if label:
             tb = slide.shapes.add_textbox(m.x(x), m.y(y + h * 0.32), m.w(w), m.h(h * 0.36))
-            style_text_frame(tb.text_frame, label, m.pt(14), parse_hex("#1E3A8A"), bold=True)
+            style_text_frame(tb.text_frame, label, m.pt(14), parse_hex(theme["title_color"]), bold=True)
     elif kind == "bracket":
         bx = x + w - 4
         arm = 16.0
@@ -582,7 +583,7 @@ def render_connector_pptx(slide: Any, m: Mapper, el: dict[str, Any], theme: dict
         add_connector_seg(slide, m, bx - arm, y + h - 2, bx, y + h - 2, color=color, width_pt=2.0)
         if label:
             tb = slide.shapes.add_textbox(m.x(x), m.y(y), m.w(max(20.0, w - arm - 10)), m.h(h))
-            style_text_frame(tb.text_frame, label, m.pt(float(style.get("font_size", 18))), parse_hex("#0F172A"), bold=True)
+            style_text_frame(tb.text_frame, label, m.pt(float(style.get("font_size", 18))), parse_hex(theme["title_color"]), bold=True)
 
 
 def render_text_pptx(slide: Any, m: Mapper, el: dict[str, Any], theme: dict[str, Any]) -> None:
@@ -613,8 +614,9 @@ def render_ir_to_slide(
     theme_name: str = "enterprise_blue",
     show_title: bool = False,
     base_dir: Path | None = None,
+    theme_dict: dict[str, Any] | None = None,
 ) -> None:
-    theme = THEMES[theme_name]
+    theme = theme_dict if theme_dict is not None else THEMES[theme_name]
     elements = ir.get("elements", [])
 
     if width is None:
@@ -672,7 +674,18 @@ def main() -> int:
     parser.add_argument("--width", type=int, default=None, help="Optional fixed IR canvas width (default: auto-fit >= 1600).")
     parser.add_argument("--height", type=int, default=None, help="Optional fixed IR canvas height.")
     parser.add_argument("--show-title", action="store_true", help="Render diagram title inside slide canvas.")
+    parser.add_argument("--theme", type=str, default="enterprise_blue", help="Theme preset: enterprise_blue, consult_minimal, industrial_teal, dark_exec.")
+    parser.add_argument("--theme-file", type=Path, default=None, help="Path to custom theme JSON file.")
+    parser.add_argument("--brand-color", type=str, default=None, help="Derive safe theme from hex color (e.g. '#C8102E' or '#C8102E,#0F766E').")
+    parser.add_argument("--brand-logo", type=Path, default=None, help="Derive safe theme from a brand Logo image.")
     args = parser.parse_args()
+
+    theme_dict = resolve_theme(
+        theme_name=args.theme,
+        theme_file=args.theme_file,
+        brand_color=args.brand_color,
+        brand_logo=args.brand_logo,
+    )
 
     prs = Presentation()
     prs.slide_width = Inches(SLIDE_W_IN)
@@ -689,6 +702,7 @@ def main() -> int:
             height=args.height,
             show_title=args.show_title,
             base_dir=ir_path.parent,
+            theme_dict=theme_dict,
         )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -41,6 +41,8 @@ Observe faithfully -> Audit & confirm -> Author Diagram IR -> Compile SVG -> Vis
   - Overloaded slides containing two independent diagrams (propose splitting into two standalone diagrams).
   - Visual normalization (e.g., consolidating spaghetti cross-lines into group buses, converging loud primary colors into Enterprise Blue-Slate).
 - **Adopt the matching domain-expert persona** (e.g., IT operations architect, DevOps engineer, pre-sales lead) and attach **your recommended choice + concise rationale** to every confirmation item—never dump blank multiple-choice questions on the user.
+- **Prefer Interactive Choice Dialogs**: When the Agent host provides a structured choice-dialog tool (e.g., `ask_question`, `AskUserQuestion`, or equivalent UI prompt), **prefer presenting 1–3 bounded confirmation decisions via the choice dialog** (listing your expert recommendation as Option 1 with brief rationale, and batching minor typo/naming fixes into 1 confirmation item so users never miss a question). Automatically fall back to a concise numbered text checklist in CLI/text-only hosts.
+- **Watermark Immunity (Do Not Remove, Never Get Polluted)**: Ignore diagonal, low-opacity, tiled, or confidential/employee-ID watermark text and shapes in PPTX, PDF, or screenshots—never treat them as diagram nodes, duplicate-label errors, or brand color samples. When preserving real product UI screenshots inside `image_card`, keep the screenshot as-is without attempting watermark removal.
 - **Stop and wait** for user confirmation before authoring the Diagram IR. (Skip only if zero issues or ambiguities exist and the user explicitly requested direct execution.)
 
 ### Step 3: Author & Validate Diagram IR
@@ -60,6 +62,12 @@ Observe faithfully -> Audit & confirm -> Author Diagram IR -> Compile SVG -> Vis
 .venv/bin/python renderers/svg_renderer.py examples/<diagram-slug>.ir.json -o dist/<diagram-slug>.svg
 # Optional: export the exact same Diagram IR as a native editable 16:9 PowerPoint slide
 .venv/bin/python renderers/pptx_renderer.py examples/<diagram-slug>.ir.json -o dist/<diagram-slug>.pptx
+
+# Optional theming (works identically on both svg_renderer.py and pptx_renderer.py):
+#   --theme enterprise_blue | consult_minimal | industrial_teal | dark_exec
+#   --brand-color "#C8102E"        (auto-derives a contrast-safe enterprise palette)
+#   --brand-logo path/to/logo.png  (extracts dominant brand colors from a Logo)
+#   --theme-file path/to/theme.json (generated via tools/theme_from_brand.py)
 ```
 - Pass `--width <px>` if the layout requires a custom width (default `1600`); height auto-computes from the bottom-most element.
 - Only pass `--show-title` if the user explicitly requested an in-diagram title.

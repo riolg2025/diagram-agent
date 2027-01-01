@@ -11,48 +11,11 @@ from pathlib import Path
 from typing import Any
 
 
-THEMES: dict[str, dict[str, Any]] = {
-    "enterprise_blue": {
-        "canvas_bg": "#F8FAFC",
-        "title_color": "#0F172A",
-        "subtitle_color": "#64748B",
-        "accent": "#2563EB",
-        "arrow_color": "#334155",
-        "containers": {
-            "layer": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 14, "title_color": "#0F172A"},
-            "dashed_zone": {"fill": "#F0F7FF", "stroke": "#93C5FD", "stroke_width": 1.6, "dash": "7 5", "rx": 14, "title_color": "#1E3A8A"},
-            "sub_group": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "stroke_width": 1.3, "rx": 10, "title_color": "#1E293B"},
-            "sidebar": {"fill": "#F1F5F9", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 14, "title_color": "#0F172A"},
-            "tech_layer": {"fill": "#F1F5F9", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 14, "title_color": "#0F172A"},
-            "band_blue": {"fill": "#F0F7FF", "stroke": "#BFDBFE", "stroke_width": 1.5, "rx": 12, "title_color": "#1E3A8A"},
-            "band_slate": {"fill": "#F8FAFC", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 12, "title_color": "#0F172A"},
-            "band_teal": {"fill": "#F0FDFA", "stroke": "#99F6E4", "stroke_width": 1.5, "rx": 12, "title_color": "#115E59"},
-            "band_indigo": {"fill": "#EEF2FF", "stroke": "#C7D2FE", "stroke_width": 1.5, "rx": 12, "title_color": "#312E81"},
-            "channel_bar": {"fill": "#0F766E", "stroke": "#0F766E", "stroke_width": 1.5, "rx": 14, "title_color": "#FFFFFF"},
-            "env_box": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "stroke_width": 1.5, "rx": 14, "title_color": "#0F172A"},
-        },
-        "nodes": {
-            "portal": {"fill": "#1E3A8A", "stroke": "#1E3A8A", "text": "#FFFFFF", "font_weight": "600", "rx": 8, "shadow": True},
-            "standard": {"fill": "#EFF6FF", "stroke": "#BFDBFE", "text": "#1E3A8A", "font_weight": "500", "rx": 8, "shadow": False},
-            "core_focus": {"fill": "url(#coreFocusGrad)", "stroke": "#1D4ED8", "ring": "#93C5FD", "text": "#FFFFFF", "font_weight": "700", "rx": 10, "shadow": True},
-            "tech": {"fill": "#334155", "stroke": "#334155", "text": "#FFFFFF", "font_weight": "600", "rx": 8, "shadow": True},
-            "external": {"fill": "#475569", "stroke": "#475569", "text": "#FFFFFF", "font_weight": "600", "rx": 8, "shadow": True},
-            "object_tile": {"fill": "#F8FAFC", "stroke": "#E2E8F0", "text": "#1E293B", "font_weight": "600", "rx": 10, "shadow": False},
-            "header_bar": {"fill": "#1D4ED8", "stroke": "#1D4ED8", "text": "#FFFFFF", "font_weight": "700", "rx": 8, "shadow": False},
-            "side_label": {"fill": "#1E3A8A", "stroke": "#1E3A8A", "text": "#FFFFFF", "font_weight": "700", "rx": 10, "shadow": False},
-            "sub_card": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "text": "#1E293B", "font_weight": "600", "rx": 8, "shadow": False},
-            "teal_header": {"fill": "#0F766E", "stroke": "#0F766E", "text": "#FFFFFF", "font_weight": "700", "rx": 8, "shadow": False},
-            "teal_card": {"fill": "#FFFFFF", "stroke": "#99F6E4", "text": "#115E59", "font_weight": "600", "rx": 8, "shadow": False},
-            "channel_item": {"fill": "#F0FDFA", "stroke": "#5EEAD4", "text": "#115E59", "font_weight": "700", "rx": 8, "shadow": False},
-            "indigo_card": {"fill": "#FFFFFF", "stroke": "#C7D2FE", "text": "#312E81", "font_weight": "600", "rx": 8, "shadow": False},
-            "foundation_bar": {"fill": "#1E40AF", "stroke": "#1E40AF", "text": "#FFFFFF", "font_weight": "600", "rx": 7, "shadow": False},
-            "system_primary": {"fill": "#1D4ED8", "stroke": "#1D4ED8", "text": "#FFFFFF", "font_weight": "700", "rx": 12, "shadow": True},
-            "system_cmdb": {"fill": "#0F766E", "stroke": "#0F766E", "text": "#FFFFFF", "font_weight": "700", "rx": 12, "shadow": True},
-            "system_itsm": {"fill": "#475569", "stroke": "#475569", "text": "#FFFFFF", "font_weight": "700", "rx": 12, "shadow": True},
-            "vm_tile": {"fill": "#F8FAFC", "stroke": "#E2E8F0", "text": "#1E293B", "font_weight": "600", "rx": 10, "shadow": False},
-        },
-    }
-}
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from renderers.themes import THEMES, resolve_theme
 
 FONT_FAMILY = "'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif"
 
@@ -416,8 +379,8 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
             )
         return "\n  ".join(parts)
     elif shape_kind == "legend_box":
-        c_fill = style.get("fill", "#FFFFFF")
-        c_stroke = style.get("stroke", "#CBD5E1")
+        c_fill = style.get("fill", theme.get("legend_fill", "#FFFFFF"))
+        c_stroke = style.get("stroke", theme.get("legend_stroke", "#CBD5E1"))
         title_txt = el.get("label", "图例")
         items = style.get("items", [])
         direction = style.get("direction", "vertical")
@@ -427,7 +390,7 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
         )
         parts.append(
             f'<text x="{x + 18}" y="{y + 22}" dominant-baseline="central" font-family="{FONT_FAMILY}" '
-            f'font-size="{style.get("title_size", 12.5)}" font-weight="700" fill="#475569">{esc(title_txt)}</text>'
+            f'font-size="{style.get("title_size", 12.5)}" font-weight="700" fill="{theme.get("legend_title", "#475569")}">{esc(title_txt)}</text>'
         )
         item_fs = style.get("font_size", 12)
         if direction == "horizontal" and items:
@@ -441,7 +404,7 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
                 )
                 parts.append(
                     f'<text x="{ix + 22:.1f}" y="{iy + 7.5:.1f}" dominant-baseline="central" font-family="{FONT_FAMILY}" '
-                    f'font-size="{item_fs}" font-weight="500" fill="#1E293B">{esc(it.get("label", ""))}</text>'
+                    f'font-size="{item_fs}" font-weight="500" fill="{theme.get("legend_text", "#1E293B")}">{esc(it.get("label", ""))}</text>'
                 )
         else:
             for idx, it in enumerate(items):
@@ -452,7 +415,7 @@ def render_node(el: dict[str, Any], theme: dict[str, Any]) -> str:
                 )
                 parts.append(
                     f'<text x="{x + 41}" y="{iy + 7.5:.1f}" dominant-baseline="central" font-family="{FONT_FAMILY}" '
-                    f'font-size="{item_fs}" font-weight="500" fill="#1E293B">{esc(it.get("label", ""))}</text>'
+                    f'font-size="{item_fs}" font-weight="500" fill="{theme.get("legend_text", "#1E293B")}">{esc(it.get("label", ""))}</text>'
                 )
         return "\n  ".join(parts)
     else:
@@ -583,7 +546,7 @@ def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
         if label:
             parts.append(
                 f'<text x="{cx}" y="{cy}" text-anchor="middle" dominant-baseline="central" '
-                f'font-family="{FONT_FAMILY}" font-size="14" font-weight="700" fill="#1E3A8A">{esc(label)}</text>'
+                f'font-family="{FONT_FAMILY}" font-size="14" font-weight="700" fill="{theme["title_color"]}">{esc(label)}</text>'
             )
     elif kind == "bidirectional_pair":
         cx = x + w / 2
@@ -601,7 +564,7 @@ def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
         if label:
             parts.append(
                 f'<text x="{cx}" y="{y + h / 2}" text-anchor="middle" dominant-baseline="central" '
-                f'font-family="{FONT_FAMILY}" font-size="13" font-weight="700" fill="#334155">{esc(label)}</text>'
+                f'font-family="{FONT_FAMILY}" font-size="13" font-weight="700" fill="{theme["title_color"]}">{esc(label)}</text>'
             )
     elif kind == "up_arrow":
         cx = x + w / 2
@@ -626,7 +589,7 @@ def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
             for idx, line in enumerate(lines):
                 parts.append(
                     f'<text x="{tx:.1f}" y="{start_y + idx * line_h:.1f}" text-anchor="middle" dominant-baseline="central" '
-                    f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="700" fill="#0F172A">{esc(line)}</text>'
+                    f'font-family="{FONT_FAMILY}" font-size="{font_size}" font-weight="700" fill="{theme["title_color"]}">{esc(line)}</text>'
                 )
     elif kind == "polyline":
         pts = style.get("points", [])
@@ -653,9 +616,9 @@ def render_connector(el: dict[str, Any], theme: dict[str, Any]) -> str:
                         ly,
                         width=style.get("label_width"),
                         font_size=style.get("font_size", 13),
-                        pill_fill=style.get("pill_fill", "#FFFFFF"),
-                        pill_stroke=style.get("pill_stroke", "#CBD5E1"),
-                        pill_text_color=style.get("pill_text_color", "#334155"),
+                        pill_fill=style.get("pill_fill", theme.get("pill_fill", "#FFFFFF")),
+                        pill_stroke=style.get("pill_stroke", theme.get("pill_stroke", "#CBD5E1")),
+                        pill_text_color=style.get("pill_text_color", theme.get("pill_text", "#334155")),
                     )
                 )
     elif kind == "span_bar":
@@ -851,8 +814,9 @@ def render_svg(
     height: int | None = None,
     theme_name: str = "enterprise_blue",
     show_title: bool = False,
+    theme_dict: dict[str, Any] | None = None,
 ) -> str:
-    theme = THEMES[theme_name]
+    theme = theme_dict if theme_dict is not None else THEMES[theme_name]
     elements = ir.get("elements", [])
 
     containers = [e for e in elements if e["type"] == "container"]
@@ -877,17 +841,17 @@ def render_svg(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         "  <defs>",
         '    <linearGradient id="coreFocusGrad" x1="0%" y1="0%" x2="100%" y2="100%">',
-        '      <stop offset="0%" stop-color="#1D4ED8"/>',
-        '      <stop offset="100%" stop-color="#2563EB"/>',
+        f'      <stop offset="0%" stop-color="{theme.get("core_grad_start", "#1D4ED8")}"/>',
+        f'      <stop offset="100%" stop-color="{theme.get("core_grad_end", "#2563EB")}"/>',
         "    </linearGradient>",
         '    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="132%">',
         '      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>',
         "    </filter>",
         '    <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">',
-        '      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E40AF"/>',
+        f'      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="{theme.get("arrow_head", "#1E40AF")}"/>',
         "    </marker>",
         '    <marker id="arrowHeadLarge" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">',
-        '      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>',
+        f'      <path d="M 1 1 L 9 5 L 1 9 z" fill="{theme["arrow_color"]}"/>',
         "    </marker>",
         "  </defs>",
         f'  <rect width="{width}" height="{height}" fill="{theme["canvas_bg"]}"/>',
@@ -918,12 +882,22 @@ def main() -> int:
     parser.add_argument("--width", type=int, default=1600)
     parser.add_argument("--height", type=int, default=None)
     parser.add_argument("--show-title", action="store_true", help="Render diagram title inside canvas.")
+    parser.add_argument("--theme", type=str, default="enterprise_blue", help="Theme preset: enterprise_blue, consult_minimal, industrial_teal, dark_exec.")
+    parser.add_argument("--theme-file", type=Path, default=None, help="Path to custom theme JSON file.")
+    parser.add_argument("--brand-color", type=str, default=None, help="Derive safe theme from hex color (e.g. '#C8102E' or '#C8102E,#0F766E').")
+    parser.add_argument("--brand-logo", type=Path, default=None, help="Derive safe theme from a brand Logo image.")
     args = parser.parse_args()
 
+    theme_dict = resolve_theme(
+        theme_name=args.theme,
+        theme_file=args.theme_file,
+        brand_color=args.brand_color,
+        brand_logo=args.brand_logo,
+    )
     ir = json.loads(args.input_ir.read_text(encoding="utf-8"))
     for w_msg in check_readability(ir, args.width) + lint_geometry(ir, width=args.width, height=args.height):
         print(w_msg, file=sys.stderr)
-    svg = render_svg(ir, width=args.width, height=args.height, show_title=args.show_title)
+    svg = render_svg(ir, width=args.width, height=args.height, show_title=args.show_title, theme_dict=theme_dict)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(svg, encoding="utf-8")
     print(f"Rendered {args.output}")

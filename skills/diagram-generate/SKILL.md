@@ -30,7 +30,8 @@ Read faithfully -> Adopt domain expert -> Propose diagram set & opinionated choi
 - Present a concise, scannable proposal:
   - **Recommended diagram set**: 1 diagram (focused short input) or 2–4 complementary diagrams (long multi-chapter doc), with a 1-line purpose and audience for each.
   - **Key exclusions**: Explicitly mention low-value details deliberately omitted (e.g., keeping ports/DB names out of a customer-facing overview).
-  - **2–3 confirmation points**, each formatted with **your recommended choice + concise rationale**.
+  - **1–3 confirmation points**, each formatted with **your recommended choice + concise rationale**.
+- **Prefer Interactive Choice Dialogs**: When the Agent host provides a structured choice-dialog tool (e.g., `ask_question`, `AskUserQuestion`, or equivalent UI prompt), **prefer presenting bounded confirmation decisions via the choice dialog** (expert recommendation as Option 1 with brief rationale) so users never miss a question; fall back to a concise numbered text checklist in CLI/text-only hosts.
 - **Stop and wait** for user approval before authoring Diagram IR.
 
 ### Step 3: Author & Validate Diagram IR
@@ -51,6 +52,12 @@ Read faithfully -> Adopt domain expert -> Propose diagram set & opinionated choi
 .venv/bin/python renderers/svg_renderer.py examples/<diagram-slug>.ir.json -o dist/<diagram-slug>.svg
 # Optional: export single or multi-diagram sets into one editable 16:9 PowerPoint deck
 .venv/bin/python renderers/pptx_renderer.py examples/<diagram-1>.ir.json examples/<diagram-2>.ir.json -o dist/<deck-slug>.pptx
+
+# Optional theming (works identically on both svg_renderer.py and pptx_renderer.py):
+#   --theme enterprise_blue | consult_minimal | industrial_teal | dark_exec
+#   --brand-color "#C8102E"        (auto-derives a contrast-safe enterprise palette)
+#   --brand-logo path/to/logo.png  (extracts dominant brand colors from a Logo)
+#   --theme-file path/to/theme.json (generated via tools/theme_from_brand.py)
 ```
 
 ### Step 5: Render Preview & Mandatory Visual QA
